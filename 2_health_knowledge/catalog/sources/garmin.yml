@@ -1,0 +1,70 @@
+version: 2
+
+sources:
+  - name: garmin
+    description: |
+      Garmin Connect exports covering activity, sleep, stress, floors climbed,
+      and pilates training. Provides weekly aggregates for most signals and
+      monthly aggregates for activity counts/durations.
+    loader: "Manual export from Garmin Connect web → Reports → CSV download"
+    meta:
+      origin_path: "1_health_data/raw/garmin/"
+      ontology_domain: "sleep, lifestyle (multiple domains)"
+      device_model: "Garmin smartwatch (model not specified)"
+      owner: "Eduardo Crivelli"
+      export_frequency: "ad-hoc, typically monthly"
+    freshness:
+      warn_after: { count: 14, period: day }
+      error_after: { count: 30, period: day }
+    tables:
+      - name: steps
+        description: "Weekly step totals"
+        meta:
+          row_count_estimate: 52
+          downstream: ["garmin_steps"]
+        columns:
+          - name: week_ending_date
+            tests: [not_null, unique]
+          - name: weekly_steps
+            description: "Total steps in the week"
+
+      - name: stress
+        description: "Weekly average stress scores (0-100)"
+        meta:
+          row_count_estimate: 52
+          downstream: ["garmin_stress"]
+        columns:
+          - name: week_ending_date
+            tests: [not_null, unique]
+          - name: avg_stress_score
+            description: "Garmin stress score (0-25 rest, 26-50 low, 51-75 medium, 76-100 high)"
+
+      - name: floors_climbed
+        description: "Weekly floors climbed and descended"
+        meta:
+          row_count_estimate: 52
+          downstream: ["garmin_floors"]
+
+      - name: sleep
+        description: "Weekly sleep quality metrics — score, duration, sleep need, deficit"
+        meta:
+          row_count_estimate: 52
+          downstream: ["garmin_sleep"]
+
+      - name: activities
+        description: "Monthly activity counts grouped by activity type (Running, Cycling, Gym, etc.)"
+        meta:
+          row_count_estimate: 45
+          downstream: ["garmin_activities"]
+
+      - name: total_activity_time
+        description: "Monthly activity duration (minutes) grouped by activity type"
+        meta:
+          row_count_estimate: 45
+          downstream: ["garmin_activity_time"]
+
+      - name: pilates
+        description: "Monthly pilates session count and average session duration"
+        meta:
+          row_count_estimate: 10
+          downstream: ["garmin_pilates"]

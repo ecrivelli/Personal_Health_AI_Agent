@@ -1,0 +1,150 @@
+version: 2
+
+models:
+  - name: sleep_studies
+    description: |
+      Polysomnography and home sleep test results. One row per study —
+      wide-format with sleep architecture (N1-N3 / REM percentages),
+      respiratory event counts (apneas, hypopneas, AHI), oxygenation
+      (SpO2 mean/min, time below 90%), and arousal/movement indices.
+    meta:
+      ontology_domain: "sleep"
+      ontology_imports: ["ontology/domains/sleep.ttl"]
+      lineage:
+        upstream: ["fleury.psg_pdf_reports"]
+        cleaning_step: "MANUAL: human transcription from polysomnography PDF → cleaned/sleep_studies.csv"
+        loading_step: "scripts/load_csv.py → load_sleep_studies()"
+      grain: "one row per (date, study_type)"
+      row_count_estimate: 1
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: date
+        description: "Date of the sleep study"
+        data_type: DATE
+        tests: [not_null]
+      - name: study_type
+        description: "polysomnography or HST (home sleep test)"
+        data_type: TEXT
+        tests:
+          - accepted_values: { values: ["polysomnography", "HST"] }
+      - name: location
+        data_type: TEXT
+        tests:
+          - accepted_values: { values: ["home", "lab"] }
+      - name: equipment
+        data_type: TEXT
+      - name: total_recording_time_min
+        data_type: REAL
+        meta: { unit: "min" }
+      - name: total_sleep_time_min
+        data_type: REAL
+        meta: { unit: "min" }
+      - name: sleep_efficiency_pct
+        data_type: REAL
+        meta: { ontology_class: "crv-slp:SleepEfficiency", unit: "%", optimal_min: 85 }
+      - name: sleep_latency_min
+        description: "Time to sleep onset"
+        data_type: REAL
+        meta: { unit: "min" }
+      - name: rem_latency_min
+        description: "Time from sleep onset to first REM episode"
+        data_type: REAL
+        meta: { unit: "min" }
+      - name: wake_after_sleep_onset_min
+        data_type: REAL
+        meta: { unit: "min" }
+      - name: n1_pct
+        description: "% of total sleep time in N1 (lightest non-REM)"
+        data_type: REAL
+        meta: { ontology_class: "crv-slp:N1_Pct", unit: "%" }
+      - name: n2_pct
+        data_type: REAL
+        meta: { ontology_class: "crv-slp:N2_Pct", unit: "%" }
+      - name: n3_pct
+        description: "% of TST in N3 slow-wave sleep — critical for hormonal recovery"
+        data_type: REAL
+        meta: { ontology_class: "crv-slp:N3_Pct", unit: "%", optimal_min: 13 }
+      - name: rem_pct
+        data_type: REAL
+        meta: { ontology_class: "crv-slp:REM_Pct", unit: "%", optimal_range: "20-25" }
+      - name: obstructive_apneas
+        description: "Count of obstructive apnea events"
+        data_type: INTEGER
+      - name: central_apneas
+        data_type: INTEGER
+      - name: mixed_apneas
+        data_type: INTEGER
+      - name: hypopneas
+        data_type: INTEGER
+      - name: ahi
+        description: "Apnea-Hypopnea Index — events per hour of sleep"
+        data_type: REAL
+        meta:
+          ontology_class: "crv-slp:AHI"
+          unit: "events/h"
+          loinc: "82756-2"
+          severity_thresholds: { mild: 5, moderate: 15, severe: 30 }
+      - name: apnea_index
+        data_type: REAL
+        meta: { unit: "events/h" }
+      - name: hypopnea_index
+        data_type: REAL
+        meta: { unit: "events/h" }
+      - name: ahi_severity
+        description: "Auto-derived severity classification"
+        data_type: TEXT
+        tests:
+          - accepted_values: { values: ["normal", "mild", "moderate", "severe"] }
+      - name: spo2_awake_pct
+        data_type: REAL
+        meta: { unit: "%" }
+      - name: spo2_mean_pct
+        data_type: REAL
+        meta: { ontology_class: "crv-slp:SpO2_Mean", unit: "%", optimal_min: 94 }
+      - name: spo2_min_pct
+        description: "Minimum SpO2 during recording — nocturnal hypoxia depth"
+        data_type: REAL
+        meta: { ontology_class: "crv-slp:SpO2_Min", unit: "%", optimal_min: 90 }
+      - name: time_below_90_pct
+        description: "% of recording time with SpO2 below 90% (hypoxic burden)"
+        data_type: REAL
+        meta: { ontology_class: "crv-slp:TimeBelow90", unit: "%", optimal_max: 1 }
+      - name: microarousals_per_hour
+        data_type: REAL
+        meta: { ontology_class: "crv-slp:Microarousals_Idx", unit: "events/h" }
+      - name: full_awakenings
+        data_type: INTEGER
+      - name: plm_index
+        description: "Periodic limb movement index"
+        data_type: REAL
+        meta: { unit: "events/h" }
+      - name: snoring_severity
+        data_type: TEXT
+        tests:
+          - accepted_values: { values: ["none", "mild", "moderate", "severe"] }
+      - name: mean_heart_rate
+        data_type: REAL
+        meta: { unit: "bpm" }
+      - name: epworth_score
+        description: "Self-reported Epworth Sleepiness Scale (0-24)"
+        data_type: INTEGER
+        meta: { ontology_class: "crv-slp:EpworthScore" }
+      - name: lab
+        data_type: TEXT
+      - name: reporting_physician
+        data_type: TEXT
+      - name: reporting_physician_crm
+        data_type: TEXT
+      - name: ficha
+        data_type: TEXT
+      - name: source
+        data_type: TEXT
+      - name: notes
+        data_type: TEXT
+      - name: created_at
+        data_type: TIMESTAMP
+    tests:
+      - unique_combination_of_columns:
+          combination_of_columns: [date, study_type]

@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: clinical_observations
+    description: |
+      Free-form clinical events, supplements, medications, dietary changes,
+      symptoms, and notes. The narrative timeline complementing the
+      quantitative data tables. Sources are manual (raw/supplementation/,
+      raw/surgeries/) plus inline events derived from imaging/lab findings.
+    meta:
+      ontology_domain: "intervention (supplement, surgical), event (lifestyle)"
+      lineage:
+        upstream: ["manual.current_supplements", "manual.surgical_history"]
+        cleaning_step: "MANUAL: human curation → cleaned/clinical_observations.csv"
+        loading_step: "scripts/load_csv.py → load_generic_csv()"
+      grain: "one row per (date, type, description)"
+      row_count_estimate: 7
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: date
+        description: "Date of the event/observation"
+        data_type: DATE
+        tests: [not_null]
+      - name: type
+        description: "Category of observation"
+        data_type: TEXT
+        tests:
+          - not_null
+          - accepted_values: { values: ["medication", "supplement", "diet_change", "event", "symptom", "note"] }
+      - name: description
+        description: "Free-text description"
+        data_type: TEXT
+        tests: [not_null]
+      - name: start_date
+        description: "When the item started (for ongoing items like supplements)"
+        data_type: DATE
+      - name: end_date
+        description: "When the item ended (NULL if ongoing)"
+        data_type: DATE
+      - name: active
+        description: "Currently active (1) or historical (0)"
+        data_type: BOOLEAN
+      - name: created_at
+        data_type: TIMESTAMP

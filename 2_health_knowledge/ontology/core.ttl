@@ -1,0 +1,386 @@
+@prefix crv:    <https://crivelli.health/ontology/core#> .
+@prefix loinc:  <https://loinc.org/> .
+@prefix sct:    <http://snomed.info/id/> .
+@prefix fhir:   <http://hl7.org/fhir/> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+
+###############################################################################
+#
+# core.ttl — Eduardo Crivelli Health Ontology — Upper / Core Layer
+#
+# This file defines the shared vocabulary every domain ontology imports:
+#   - top-level classes (Observable, Condition, Intervention, Mechanism, ...)
+#   - top-level object properties (regulates, correlatesWith, hasEvidence, ...)
+#   - top-level data properties (hasReferenceRangeLow, hasLOINC, hasPMID, ...)
+#   - controlled vocabularies (evidence levels, severity scales)
+#
+# Keep this file STABLE. Domain-specific concepts go in ontology/domains/*.ttl.
+# Cross-domain axioms go in ontology/bridges.ttl.
+#
+###############################################################################
+
+<https://crivelli.health/ontology/core>
+    a owl:Ontology ;
+    dct:title "Crivelli Health Core Ontology" ;
+    dct:creator "Eduardo Crivelli" ;
+    dct:description "Upper ontology for personal health knowledge management. Provides the shared vocabulary for domain-specific health ontologies (metabolic, sleep, cardiovascular, etc.)." ;
+    owl:versionInfo "2.0.0-alpha" ;
+    dct:created "2026-04-15"^^xsd:date ;
+    rdfs:comment "Designed for OWL 2 DL profile so reasoners (HermiT, Pellet, ELK) can verify consistency. References LOINC for laboratory observations and SNOMED CT for clinical concepts." .
+
+###############################################################################
+# TOP-LEVEL CLASSES
+###############################################################################
+
+crv:ClinicalConcept
+    a owl:Class ;
+    rdfs:label "Clinical Concept" ;
+    rdfs:comment "Root class for everything in the ontology. Anything clinically relevant — observables, conditions, interventions, mechanisms, evidence — is a ClinicalConcept." .
+
+# ── OBSERVABLES ──────────────────────────────────────────────────────────────
+
+crv:Observable
+    a owl:Class ;
+    rdfs:subClassOf crv:ClinicalConcept ;
+    rdfs:label "Observable" ;
+    rdfs:comment "Anything we measure on the patient. Has units, reference ranges, and (usually) a LOINC code." .
+
+crv:Biomarker
+    a owl:Class ;
+    rdfs:subClassOf crv:Observable ;
+    rdfs:label "Biomarker" ;
+    rdfs:comment "Quantitative or qualitative analyte measured in blood, urine, saliva, etc. Should have a LOINC code via crv:hasLOINC." .
+
+crv:AnthropometricMeasure
+    a owl:Class ;
+    rdfs:subClassOf crv:Observable ;
+    rdfs:label "Anthropometric Measure" ;
+    rdfs:comment "Body composition or dimension measurements: weight, BMI, body fat %, segmental fat, etc." .
+
+crv:PhysiologicalSignal
+    a owl:Class ;
+    rdfs:subClassOf crv:Observable ;
+    rdfs:label "Physiological Signal" ;
+    rdfs:comment "Continuous or event-based physiological measurements: heart rate, SpO2, AHI, step count, sleep duration." .
+
+crv:CompositeScore
+    a owl:Class ;
+    rdfs:subClassOf crv:Observable ;
+    rdfs:label "Composite Clinical Score" ;
+    rdfs:comment "Derived score combining multiple observables according to a published formula. Examples: HOMA-IR, Metabolic Syndrome Score, Framingham Risk Score." ;
+    rdfs:seeAlso crv:hasFormulaCitation .
+
+# ── CONDITIONS ───────────────────────────────────────────────────────────────
+
+crv:Condition
+    a owl:Class ;
+    rdfs:subClassOf crv:ClinicalConcept ;
+    rdfs:label "Condition" ;
+    rdfs:comment "A clinical state — disease, syndrome, risk state, or life-stage modifier. Should have a SNOMED CT code via crv:hasSNOMED where applicable." .
+
+crv:Disease
+    a owl:Class ;
+    rdfs:subClassOf crv:Condition ;
+    rdfs:label "Disease" ;
+    rdfs:comment "An established pathological condition with a recognized diagnosis (e.g., Obstructive Sleep Apnea, Type 2 Diabetes, NAFLD)." .
+
+crv:RiskState
+    a owl:Class ;
+    rdfs:subClassOf crv:Condition ;
+    rdfs:label "Risk State" ;
+    rdfs:comment "A pre-pathological or sub-clinical state indicating elevated risk for disease (e.g., prediabetes, metabolic syndrome, sarcopenic obesity)." .
+
+crv:LifeStage
+    a owl:Class ;
+    rdfs:subClassOf crv:Condition ;
+    rdfs:label "Life Stage" ;
+    rdfs:comment "Demographic/biological context that modifies how observables and conditions should be interpreted (e.g., adult male over 50, postmenopausal female)." .
+
+# ── INTERVENTIONS ────────────────────────────────────────────────────────────
+
+crv:Intervention
+    a owl:Class ;
+    rdfs:subClassOf crv:ClinicalConcept ;
+    rdfs:label "Intervention" ;
+    rdfs:comment "Any deliberate action intended to change physiology — drug, supplement, surgery, device, behavior change, dietary protocol." .
+
+crv:Pharmacological
+    a owl:Class ;
+    rdfs:subClassOf crv:Intervention ;
+    rdfs:label "Pharmacological Intervention" ;
+    rdfs:comment "Prescription medication." .
+
+crv:Supplement
+    a owl:Class ;
+    rdfs:subClassOf crv:Intervention ;
+    rdfs:label "Supplement" ;
+    rdfs:comment "Non-prescription nutritional supplement (whey protein, creatine, vitamins)." .
+
+crv:Surgical
+    a owl:Class ;
+    rdfs:subClassOf crv:Intervention ;
+    rdfs:label "Surgical Intervention" ;
+    rdfs:comment "Surgical procedure (e.g., arthroscopic toilette, bariatric surgery)." .
+
+crv:DeviceTherapy
+    a owl:Class ;
+    rdfs:subClassOf crv:Intervention ;
+    rdfs:label "Device Therapy" ;
+    rdfs:comment "Therapeutic medical device (CPAP, mandibular advancement device, continuous glucose monitor)." .
+
+crv:Behavioral
+    a owl:Class ;
+    rdfs:subClassOf crv:Intervention ;
+    rdfs:label "Behavioral Intervention" ;
+    rdfs:comment "Lifestyle behaviors: exercise type, sleep hygiene, stress management." .
+
+crv:NutritionalProtocol
+    a owl:Class ;
+    rdfs:subClassOf crv:Intervention ;
+    rdfs:label "Nutritional Protocol" ;
+    rdfs:comment "Structured dietary patterns: Mediterranean, intermittent fasting, ketogenic, DASH, etc." .
+
+# ── MECHANISMS ───────────────────────────────────────────────────────────────
+
+crv:Mechanism
+    a owl:Class ;
+    rdfs:subClassOf crv:ClinicalConcept ;
+    rdfs:label "Physiological Mechanism" ;
+    rdfs:comment "A biological process that explains a relationship between concepts. Used to ground edges in causation, not just correlation." .
+
+crv:RegulatoryMechanism
+    a owl:Class ;
+    rdfs:subClassOf crv:Mechanism ;
+    rdfs:label "Regulatory Mechanism" ;
+    rdfs:comment "Normal physiological control loops (insulin signaling, HPA axis, leptin signaling)." .
+
+crv:DamageMechanism
+    a owl:Class ;
+    rdfs:subClassOf crv:Mechanism ;
+    rdfs:label "Damage Mechanism" ;
+    rdfs:comment "Pathological processes (glycation, lipotoxicity, oxidative stress, sympathetic overdrive)." .
+
+crv:RecoveryMechanism
+    a owl:Class ;
+    rdfs:subClassOf crv:Mechanism ;
+    rdfs:label "Recovery Mechanism" ;
+    rdfs:comment "Restorative processes (autophagy, muscle protein synthesis, slow-wave sleep consolidation)." .
+
+# ── EVIDENCE ─────────────────────────────────────────────────────────────────
+
+crv:EvidenceItem
+    a owl:Class ;
+    rdfs:subClassOf crv:ClinicalConcept ;
+    rdfs:label "Evidence Item" ;
+    rdfs:comment "A scientific reference (PubMed article, guideline, validated formula). Used as the object of crv:hasEvidence to ground claims." .
+
+###############################################################################
+# TOP-LEVEL OBJECT PROPERTIES
+###############################################################################
+
+# ── REGULATION (mechanistic, sign-aware) ─────────────────────────────────────
+
+crv:regulates
+    a owl:ObjectProperty ;
+    rdfs:label "regulates" ;
+    rdfs:domain crv:ClinicalConcept ;
+    rdfs:range crv:Observable ;
+    rdfs:comment "X regulates Y. Sign-agnostic parent property. Use upregulates / downregulates / modulates for direction." .
+
+crv:upregulates
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf crv:regulates ;
+    rdfs:label "upregulates" ;
+    rdfs:comment "X causally increases Y, mediated by a known mechanism. Use crv:hasMechanism to point to the Mechanism instance and crv:hasEvidence for the citation." .
+
+crv:downregulates
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf crv:regulates ;
+    rdfs:label "downregulates" ;
+    rdfs:comment "X causally decreases Y, mediated by a known mechanism." .
+
+crv:modulates
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf crv:regulates ;
+    rdfs:label "modulates" ;
+    rdfs:comment "X affects Y in a context-dependent or non-monotonic way." .
+
+# ── CORRELATION (empirical, no causal claim) ─────────────────────────────────
+
+crv:correlatesWith
+    a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "correlates with" ;
+    rdfs:domain crv:Observable ;
+    rdfs:range crv:Observable ;
+    rdfs:comment "X and Y are statistically associated. Empirical only — does not imply causation. Use crv:hasComputedCorrelation to record the Pearson r value." .
+
+# ── PART/WHOLE ───────────────────────────────────────────────────────────────
+
+crv:isPartOf
+    a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "is part of" ;
+    rdfs:comment "Mereological part-of relation. Used for scoring components, anatomic parts, etc." .
+
+crv:hasPart
+    a owl:ObjectProperty , owl:TransitiveProperty ;
+    owl:inverseOf crv:isPartOf ;
+    rdfs:label "has part" .
+
+# ── EVIDENCE ─────────────────────────────────────────────────────────────────
+
+crv:hasEvidence
+    a owl:ObjectProperty ;
+    rdfs:label "has evidence" ;
+    rdfs:domain crv:ClinicalConcept ;
+    rdfs:range crv:EvidenceItem ;
+    rdfs:comment "Links any axiom or claim to a supporting EvidenceItem (typically a PubMed article)." .
+
+crv:hasFormulaCitation
+    a owl:ObjectProperty ;
+    rdfs:subPropertyOf crv:hasEvidence ;
+    rdfs:label "has formula citation" ;
+    rdfs:comment "For composite scores: links the score to the publication that defines its formula (e.g., NCEP ATP III for Metabolic Syndrome)." .
+
+# ── RISK CONTRIBUTION ────────────────────────────────────────────────────────
+
+crv:contributesToRisk
+    a owl:ObjectProperty ;
+    rdfs:label "contributes to risk for" ;
+    rdfs:domain crv:Observable ;
+    rdfs:range crv:Condition ;
+    rdfs:comment "An observable contributes to the risk of developing a condition (e.g., elevated Lp(a) contributes to CV risk)." .
+
+# ── INTERVENTION TARGETING ───────────────────────────────────────────────────
+
+crv:treatsCondition
+    a owl:ObjectProperty ;
+    rdfs:label "treats" ;
+    rdfs:domain crv:Intervention ;
+    rdfs:range crv:Condition ;
+    rdfs:comment "An intervention is indicated for a condition (e.g., CPAP treats OSA)." .
+
+crv:hasMechanism
+    a owl:ObjectProperty ;
+    rdfs:label "has mechanism" ;
+    rdfs:range crv:Mechanism ;
+    rdfs:comment "Links an observable, condition, or intervention to the mechanism that explains it." .
+
+# ── DATA LINKAGE ─────────────────────────────────────────────────────────────
+
+crv:measuredBy
+    a owl:ObjectProperty ;
+    rdfs:label "measured by" ;
+    rdfs:domain crv:Observable ;
+    rdfs:comment "Links an Observable to the data source (table.column) where its values are stored. Range is open (typically a string identifier resolved by the catalog layer)." .
+
+###############################################################################
+# TOP-LEVEL DATA PROPERTIES
+###############################################################################
+
+crv:hasReferenceRangeLow
+    a owl:DatatypeProperty ;
+    rdfs:label "reference range low" ;
+    rdfs:domain crv:Observable ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Lower bound of the laboratory or clinical reference range." .
+
+crv:hasReferenceRangeHigh
+    a owl:DatatypeProperty ;
+    rdfs:label "reference range high" ;
+    rdfs:domain crv:Observable ;
+    rdfs:range xsd:decimal .
+
+crv:hasOptimalRangeLow
+    a owl:DatatypeProperty ;
+    rdfs:label "optimal range low" ;
+    rdfs:domain crv:Observable ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Tighter target range from integrative medicine literature. Should be backed by crv:hasEvidence." .
+
+crv:hasOptimalRangeHigh
+    a owl:DatatypeProperty ;
+    rdfs:label "optimal range high" ;
+    rdfs:domain crv:Observable ;
+    rdfs:range xsd:decimal .
+
+crv:hasUnit
+    a owl:DatatypeProperty ;
+    rdfs:label "unit" ;
+    rdfs:domain crv:Observable ;
+    rdfs:range xsd:string ;
+    rdfs:comment "UCUM-recommended unit string (e.g., 'mg/dL', 'ng/mL', 'kg', 'events/h')." .
+
+crv:hasLOINC
+    a owl:DatatypeProperty ;
+    rdfs:label "LOINC code" ;
+    rdfs:domain crv:Observable ;
+    rdfs:range xsd:string ;
+    rdfs:comment "LOINC code identifying the standardized observation. Search at https://loinc.org." .
+
+crv:hasSNOMED
+    a owl:DatatypeProperty ;
+    rdfs:label "SNOMED CT code" ;
+    rdfs:domain crv:Condition ;
+    rdfs:range xsd:string ;
+    rdfs:comment "SNOMED CT concept identifier. Browse at https://browser.ihtsdotools.org." .
+
+crv:hasPMID
+    a owl:DatatypeProperty ;
+    rdfs:label "PubMed ID" ;
+    rdfs:domain crv:EvidenceItem ;
+    rdfs:range xsd:string ;
+    rdfs:comment "PubMed article identifier." .
+
+crv:hasDOI
+    a owl:DatatypeProperty ;
+    rdfs:label "DOI" ;
+    rdfs:domain crv:EvidenceItem ;
+    rdfs:range xsd:string .
+
+crv:hasEvidenceLevel
+    a owl:DatatypeProperty ;
+    rdfs:label "evidence level" ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Strength of evidence supporting an axiom: STRONG | MODERATE | WEAK. STRONG = systematic review/RCT in target population. MODERATE = consistent observational evidence. WEAK = mechanistic plausibility or single small study." .
+
+crv:hasPriorStrength
+    a owl:DatatypeProperty ;
+    rdfs:label "prior strength" ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Bayesian prior confidence (0.0 to 1.0) that an axiom is true for the typical patient. Used by the agent for hedging language." .
+
+crv:hasComputedCorrelation
+    a owl:DatatypeProperty ;
+    rdfs:label "computed correlation (Pearson r)" ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Empirical Pearson r computed from the patient's own data. Stored on crv:correlatesWith assertions." .
+
+crv:correlationSampleSize
+    a owl:DatatypeProperty ;
+    rdfs:label "correlation sample size (n)" ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Number of paired observations used to compute the correlation." .
+
+###############################################################################
+# CONTROLLED VOCABULARIES (as named individuals)
+###############################################################################
+
+crv:EvidenceLevel_STRONG
+    a crv:ClinicalConcept ;
+    rdfs:label "STRONG" ;
+    skos:definition "Systematic review or randomized controlled trial in the target population (men over 50 with cardiometabolic risk)." .
+
+crv:EvidenceLevel_MODERATE
+    a crv:ClinicalConcept ;
+    rdfs:label "MODERATE" ;
+    skos:definition "Consistent observational evidence or RCT in adjacent populations." .
+
+crv:EvidenceLevel_WEAK
+    a crv:ClinicalConcept ;
+    rdfs:label "WEAK" ;
+    skos:definition "Mechanistic plausibility, expert opinion, or single small study." .

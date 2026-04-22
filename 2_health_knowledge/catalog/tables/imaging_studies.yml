@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: imaging_studies
+    description: |
+      Non-laboratory medical study findings: cardiac (echo, coronary CT, ECG),
+      vascular (carotid Doppler), orthopedic (knee CT/MRI, lower-limb panoramic),
+      and pulmonary (function test, chest X-ray). Long-format — one row per
+      (study, key_finding) measurement.
+    meta:
+      ontology_domain: "cardiovascular, musculoskeletal, sleep (pulmonary)"
+      ontology_imports:
+        - "ontology/domains/cardiovascular.ttl"
+        - "ontology/domains/musculoskeletal.ttl"
+      lineage:
+        upstream: ["fleury.imaging_pdf_reports"]
+        cleaning_step: "MANUAL: human transcription from PDF → cleaned/imaging_studies.csv"
+        loading_step: "scripts/load_csv.py → load_imaging_studies()"
+      grain: "one row per (date, study_name, key_finding)"
+      row_count_estimate: 25
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: date
+        description: "Date of the study"
+        data_type: DATE
+        tests: [not_null]
+      - name: study_type
+        description: "High-level domain"
+        data_type: TEXT
+        tests:
+          - accepted_values: { values: ["vascular", "cardiac", "orthopedic", "pulmonary"] }
+      - name: study_name
+        description: "Specific study name (e.g. 'Ecocardiograma', 'TC Joelhos Bilateral')"
+        data_type: TEXT
+        tests: [not_null]
+      - name: ficha
+        description: "Fleury order number"
+        data_type: TEXT
+      - name: key_finding
+        description: "Name of the measured parameter (e.g. 'Fração de Ejeção', 'TAGT Direito')"
+        data_type: TEXT
+        tests: [not_null]
+      - name: value
+        description: "Numeric value of the finding"
+        data_type: REAL
+      - name: value_text
+        description: "Text value for non-numeric findings (e.g. 'normal', 'sem alterações')"
+        data_type: TEXT
+      - name: unit
+        data_type: TEXT
+      - name: reference
+        description: "Reference range as printed in the report"
+        data_type: TEXT
+      - name: flag
+        data_type: TEXT
+        tests:
+          - accepted_values: { values: ["normal", "high", "low", "unknown"] }
+      - name: notes
+        data_type: TEXT
+      - name: source
+        data_type: TEXT
+      - name: created_at
+        data_type: TIMESTAMP
+    tests:
+      - unique_combination_of_columns:
+          combination_of_columns: [date, study_name, key_finding]

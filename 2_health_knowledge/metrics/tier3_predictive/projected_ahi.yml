@@ -1,0 +1,95 @@
+version: 2
+
+###############################################################################
+# Tier 3 Predictive — Projected AHI at Target Weight
+#
+# Strong-evidence dose-response model from PMID 38908268 (Sleep Med Rev 2024):
+#   Each 1% body weight reduction is associated with ~3% AHI reduction.
+#
+# This is one of the few CV/sleep predictive metrics with robust evidence
+# in the form of a quantified dose-response (rather than just an
+# association). Used to translate weight-loss targets into expected AHI
+# improvement.
+#
+# Equation:
+#   projected_AHI = baseline_AHI × (1 - 0.03 × (weight_loss_pct))
+#
+# where weight_loss_pct = (current_weight − target_weight) / current_weight × 100
+#
+# Caveats:
+#   - Dose-response is population-mean; individual variability ±50%
+#   - Floor effect: AHI rarely drops below 5 events/h regardless of weight loss
+#     (residual anatomy, neuromuscular factors)
+#   - Most accurate when baseline AHI is moderate-to-severe (≥15)
+###############################################################################
+
+metrics:
+  - name: weight_loss_pct_to_target
+    label: "% Weight Loss Required to Reach Target"
+    description: "Percentage weight loss needed from current weight to a target weight"
+    type: derived
+    type_params:
+      expr: |
+        100.0 * (avg_weight_7d - target_weight) / avg_weight_7d
+      metrics: [avg_weight_7d]
+    meta:
+      tier: 3
+      catalog_table: "body_composition"
+      unit: "%"
+      input_parameters: ["target_weight"]
+
+  - name: projected_ahi_at_target_weight
+    label: "Projected Diagnostic AHI at Target Weight"
+    description: |
+      Estimated AHI if current weight is reduced to a target weight, using the
+      ~3% AHI-per-1% body-weight dose-response from PMID 38908268.
+      Note: this projects DIAGNOSTIC AHI (off therapy). For residual AHI on
+      CPAP, refer to projected_residual_ahi_at_target_weight (separate model).
+    type: derived
+    type_params:
+      expr: |
+        MAX(5.0, latest_psg_ahi * (1.0 - 0.03 * weight_loss_pct_to_target))
+      metrics: [latest_psg_ahi, weight_loss_pct_to_target]
+    meta:
+      tier: 3
+      ontology_class: "crv-slp:AHI"
+      formula_citation:
+        pmid: "38908268"
+        title: "Weight reduction dose-response with AHI improvement (Sleep Med Rev 2024)"
+        ontology_evidence_iri: "crv-slp:Evidence_WeightLoss_AHI_2024"
+      formula_type: "dose-response"
+      formula_summary: "AHI_new = AHI_baseline × (1 − 0.03 × pct_weight_loss), floored at 5 events/h"
+      input_parameters: ["target_weight"]
+      confidence: "moderate"
+      caveats:
+        - "Population-mean dose-response; individual response varies ±50%"
+        - "Floor effect: most patients retain AHI ≥5 regardless of weight loss (anatomic residual)"
+        - "Best for baseline AHI ≥15 (where dose-response is most evident)"
+        - "Floor of 5 events/h enforced — model does not predict cure of OSA from weight loss alone"
+
+  - name: target_weight_for_target_ahi
+    label: "Target Weight Required to Reach Target AHI"
+    description: |
+      Inverse projection: given a desired AHI target, the weight required
+      using the same dose-response. Returns NULL if target_ahi is unreachable
+      from baseline (target ≥ baseline) or below the floor (target < 5).
+    type: derived
+    type_params:
+      expr: |
+        CASE
+          WHEN target_ahi >= latest_psg_ahi THEN NULL
+          WHEN target_ahi < 5 THEN NULL
+          ELSE avg_weight_7d * (1.0 - (1.0 - target_ahi / latest_psg_ahi) / 0.03 / 100.0)
+        END
+      metrics: [avg_weight_7d, latest_psg_ahi]
+    meta:
+      tier: 3
+      formula_citation:
+        pmid: "38908268"
+        title: "Weight reduction dose-response with AHI improvement (Sleep Med Rev 2024)"
+        ontology_evidence_iri: "crv-slp:Evidence_WeightLoss_AHI_2024"
+      input_parameters: ["target_ahi"]
+      confidence: "moderate"
+      caveats:
+        - "Returns NULL when target ≥ baseline (no weight loss needed) or target < 5 (below floor)"
+        - "Same population-variability caveats as forward projection"

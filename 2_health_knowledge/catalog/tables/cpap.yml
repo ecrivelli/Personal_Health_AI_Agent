@@ -1,0 +1,124 @@
+version: 2
+
+models:
+  - name: cpap_sessions
+    description: |
+      Nightly CPAP therapy data extracted from ResMed myAir SLEEP_RECORD export.
+      One row per night with usage, residual AHI, leak percentiles, and the
+      myAir composite Sleep Score.
+    meta:
+      ontology_domain: "sleep"
+      ontology_imports: ["ontology/domains/sleep.ttl"]
+      lineage:
+        upstream: ["resmed_myair.SLEEP_RECORD"]
+        cleaning_step: "scripts/load_csv.py → cleans 14 of ~38 raw cols, strips DynamoDB metadata"
+      freshness:
+        warn_after_days: 7
+        error_after_days: 14
+        date_column: "date"
+      grain: "one row per date"
+      row_count_estimate: 13
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: date
+        description: "Night of therapy (ISO 8601). Unique per device session."
+        data_type: DATE
+        tests: [not_null, unique]
+      - name: usage_hours
+        description: "Total CPAP use that night"
+        data_type: REAL
+        meta:
+          ontology_class: "crv-slp:CPAP_UsageHours"
+          unit: "h"
+          cms_compliance_threshold: 4.0
+      - name: ahi
+        description: "Residual Apnea-Hypopnea Index on therapy"
+        data_type: REAL
+        meta:
+          ontology_class: "crv-slp:ResidualAHI"
+          unit: "events/h"
+          target_max: 5.0
+      - name: mode
+        description: "Therapy mode (AutoSet, CPAP, Bilevel, etc.)"
+        data_type: TEXT
+        tests:
+          - accepted_values: { values: ["AutoSet", "CPAP", "VPAP", "Bilevel"] }
+      - name: sleep_score
+        description: "myAir composite score (0-100): usage(70) + AHI(5) + leak(20) + mask(5)"
+        data_type: INTEGER
+        meta: { ontology_class: "crv-slp:CPAP_SleepScore", unit: "score (0-100)" }
+      - name: ahi_score
+        description: "AHI sub-component of sleep_score (0-5)"
+        data_type: INTEGER
+      - name: leak_score
+        description: "Leak sub-component of sleep_score (0-20)"
+        data_type: INTEGER
+      - name: mask_score
+        description: "Mask fit sub-component of sleep_score (0-5)"
+        data_type: INTEGER
+      - name: usage_score
+        description: "Usage hours sub-component of sleep_score (0-70)"
+        data_type: INTEGER
+      - name: mask_session_count
+        description: "Number of mask on/off events during the night"
+        data_type: INTEGER
+      - name: leak_50_percentile
+        description: "Median leak rate"
+        data_type: REAL
+        meta: { unit: "L/min" }
+      - name: leak_70_percentile
+        description: "70th percentile leak rate"
+        data_type: REAL
+        meta: { unit: "L/min" }
+      - name: leak_95_percentile
+        description: "95th percentile leak rate (mask fit threshold ~24 L/min)"
+        data_type: REAL
+        meta: { ontology_class: "crv-slp:CPAP_Leak95", unit: "L/min" }
+      - name: device_serial
+        description: "Flow generator serial number"
+        data_type: TEXT
+      - name: source
+        description: "Always 'ResMed myAir' for this table"
+        data_type: TEXT
+      - name: created_at
+        data_type: TIMESTAMP
+
+  - name: cpap_devices
+    description: "CPAP device and mask registry (one row per device assignment)"
+    meta:
+      ontology_domain: "sleep"
+      lineage:
+        upstream: ["resmed_myair.FLOWGEN", "resmed_myair.MASK"]
+        cleaning_step: "scripts/load_csv.py → merges FLOWGEN + MASK rows into one cpap_devices row"
+      grain: "one row per serial_number"
+      row_count_estimate: 1
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: serial_number
+        description: "Flow generator serial number"
+        data_type: TEXT
+        tests: [not_null, unique]
+      - name: device_type
+        description: "Device class (PAP, BiPAP, ASV, etc.)"
+        data_type: TEXT
+      - name: product_code
+        description: "ResMed product code"
+        data_type: TEXT
+      - name: mask_name
+        description: "Mask manufacturer + model (e.g. 'Resmed mirage-fx')"
+        data_type: TEXT
+      - name: mask_code
+        description: "ResMed mask code (e.g. 'mirage-fx')"
+        data_type: TEXT
+      - name: assigned_date
+        data_type: DATE
+      - name: is_active
+        data_type: BOOLEAN
+      - name: source
+        data_type: TEXT
+      - name: created_at
+        data_type: TIMESTAMP

@@ -1,0 +1,324 @@
+@prefix crv:     <https://crivelli.health/ontology/core#> .
+@prefix crv-met: <https://crivelli.health/ontology/metabolic#> .
+@prefix crv-anth: <https://crivelli.health/ontology/anthropometric#> .
+@prefix loinc:   <https://loinc.org/> .
+@prefix sct:     <http://snomed.info/id/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+
+###############################################################################
+#
+# metabolic.ttl — Metabolic domain ontology
+#
+# Covers: glucose homeostasis, insulin signaling, lipid metabolism, NAFLD,
+#         metabolic syndrome, type 2 diabetes risk.
+#
+###############################################################################
+
+<https://crivelli.health/ontology/metabolic>
+    a owl:Ontology ;
+    dct:title "Crivelli Health — Metabolic Domain" ;
+    owl:imports <https://crivelli.health/ontology/core> ;
+    owl:versionInfo "2.0.0-alpha" ;
+    dct:created "2026-04-15"^^xsd:date ;
+    rdfs:comment "Glucose, insulin, lipids, liver enzymes (NAFLD-relevant), composite metabolic risk states. Anchored to LOINC for analytes and SNOMED CT for conditions." .
+
+###############################################################################
+# BIOMARKERS — GLUCOSE HOMEOSTASIS
+###############################################################################
+
+crv-met:Glucose
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Fasting Glucose" ;
+    skos:altLabel "Glicose"@pt ;
+    crv:hasLOINC "1558-6" ;
+    crv:hasUnit "mg/dL" ;
+    crv:hasReferenceRangeLow "70"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "99"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "85"^^xsd:decimal ;
+    rdfs:comment "Plasma glucose, fasting. Reference 70-99 mg/dL. Optimal target <85 mg/dL per integrative medicine literature." .
+
+crv-met:HbA1c
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Glycated Hemoglobin" ;
+    skos:altLabel "Hemoglobina Glicada"@pt ;
+    crv:hasLOINC "4548-4" ;
+    crv:hasUnit "%" ;
+    crv:hasReferenceRangeHigh "5.6"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "5.4"^^xsd:decimal ;
+    rdfs:comment "HbA1c — 90-day glycemic average. Prediabetes 5.7-6.4%, T2DM ≥6.5%." .
+
+crv-met:Insulin
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Fasting Insulin" ;
+    crv:hasLOINC "20448-7" ;
+    crv:hasUnit "μU/mL" ;
+    crv:hasReferenceRangeLow "2.6"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "24.9"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "8"^^xsd:decimal ;
+    rdfs:comment "Fasting serum insulin. Optimal <8 μU/mL — values above suggest compensatory hyperinsulinemia even when glucose is normal." .
+
+crv-met:HOMA_IR
+    a owl:Class ;
+    rdfs:subClassOf crv:CompositeScore ;
+    rdfs:label "HOMA-IR" ;
+    skos:definition "Homeostatic Model Assessment of Insulin Resistance: (Insulin × Glucose) / 405" ;
+    crv:hasUnit "index" ;
+    crv:hasOptimalRangeHigh "1.5"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "2.71"^^xsd:decimal ;
+    crv:hasFormulaCitation crv-met:Evidence_HOMAIR_Matthews1985 ;
+    rdfs:comment "Surrogate for insulin sensitivity. Optimal <1.5; insulin resistance >2.71. Computed from fasting insulin and glucose." .
+
+crv-met:GlicemiaMediaEstimada
+    a owl:Class ;
+    rdfs:subClassOf crv:CompositeScore ;
+    rdfs:label "Estimated Average Glucose (eAG)" ;
+    skos:altLabel "Glicemia Média Estimada"@pt ;
+    crv:hasLOINC "97506-0" ;
+    crv:hasUnit "mg/dL" ;
+    rdfs:comment "Derived from HbA1c via ADAG formula: eAG (mg/dL) = 28.7 × HbA1c − 46.7." .
+
+###############################################################################
+# BIOMARKERS — LIPIDS
+###############################################################################
+
+crv-met:TotalCholesterol
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Total Cholesterol" ;
+    skos:altLabel "Colesterol Total"@pt ;
+    crv:hasLOINC "2093-3" ;
+    crv:hasUnit "mg/dL" ;
+    crv:hasReferenceRangeHigh "190"^^xsd:decimal .
+
+crv-met:HDL
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "HDL Cholesterol" ;
+    skos:altLabel "HDL-Colesterol"@pt ;
+    crv:hasLOINC "2085-9" ;
+    crv:hasUnit "mg/dL" ;
+    crv:hasReferenceRangeLow "40"^^xsd:decimal ;
+    crv:hasOptimalRangeLow "55"^^xsd:decimal ;
+    rdfs:comment "Higher is better. Reference >40 mg/dL men, >50 women. Optimal >55 mg/dL." .
+
+crv-met:LDL
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "LDL Cholesterol" ;
+    skos:altLabel "LDL-Colesterol"@pt ;
+    crv:hasLOINC "2089-1" ;
+    crv:hasUnit "mg/dL" ;
+    crv:hasReferenceRangeHigh "100"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "100"^^xsd:decimal ;
+    crv:contributesToRisk crv-met:AtheroscleroticCVD .
+
+crv-met:NonHDL
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Non-HDL Cholesterol" ;
+    skos:altLabel "Colesterol não-HDL"@pt ;
+    crv:hasUnit "mg/dL" ;
+    crv:hasReferenceRangeHigh "130"^^xsd:decimal ;
+    rdfs:comment "Total Cholesterol − HDL. Captures all atherogenic particles." .
+
+crv-met:VLDL
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "VLDL Cholesterol" ;
+    skos:altLabel "VLDL-Colesterol"@pt ;
+    crv:hasLOINC "13458-5" ;
+    crv:hasUnit "mg/dL" .
+
+crv-met:Triglycerides
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Triglycerides" ;
+    skos:altLabel "Triglicerídeos"@pt ;
+    crv:hasLOINC "2571-8" ;
+    crv:hasUnit "mg/dL" ;
+    crv:hasReferenceRangeHigh "150"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "100"^^xsd:decimal .
+
+crv-met:ApoB
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Apolipoprotein B" ;
+    crv:hasLOINC "1884-6" ;
+    crv:hasUnit "mg/dL" ;
+    crv:hasReferenceRangeHigh "100"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "80"^^xsd:decimal ;
+    crv:contributesToRisk crv-met:AtheroscleroticCVD ;
+    rdfs:comment "More accurate atherogenic particle count than LDL-C alone. Each apoB particle = one atherogenic lipoprotein." .
+
+crv-met:Lp_a
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Lipoprotein(a)" ;
+    crv:hasLOINC "10835-7" ;
+    crv:hasUnit "nmol/L" ;
+    crv:hasReferenceRangeHigh "75"^^xsd:decimal ;
+    crv:contributesToRisk crv-met:AtheroscleroticCVD ;
+    rdfs:comment "Genetically determined, unresponsive to lifestyle. Independent CV risk marker. Reference <75 nmol/L." .
+
+###############################################################################
+# BIOMARKERS — LIVER (NAFLD-relevant; full liver domain in renal_hepatic.ttl)
+###############################################################################
+# Liver enzymes are cross-listed here because they're central to metabolic
+# health (NAFLD = hepatic manifestation of metabolic syndrome). The canonical
+# definitions live in renal_hepatic.ttl; here we just declare cross-domain
+# relationships.
+
+###############################################################################
+# CONDITIONS — METABOLIC
+###############################################################################
+
+crv-met:MetabolicSyndrome
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Metabolic Syndrome" ;
+    crv:hasSNOMED "237602007" ;
+    crv:hasFormulaCitation crv-met:Evidence_NCEP_ATPIII ;
+    rdfs:comment "Cluster of cardiovascular risk factors: ≥3 of {abdominal obesity, ↑TG, ↓HDL, ↑BP, ↑fasting glucose}. NCEP ATP III definition." .
+
+crv-met:InsulinResistance
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Insulin Resistance" ;
+    crv:hasSNOMED "48606007" ;
+    rdfs:comment "Reduced cellular response to insulin signaling. Surrogate marker: HOMA-IR > 2.71." .
+
+crv-met:Prediabetes
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Prediabetes" ;
+    crv:hasSNOMED "714628002" ;
+    rdfs:comment "HbA1c 5.7-6.4% OR fasting glucose 100-125 mg/dL. Pre-T2DM state, reversible." .
+
+crv-met:Type2Diabetes
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Type 2 Diabetes Mellitus" ;
+    crv:hasSNOMED "44054006" .
+
+crv-met:NAFLD
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Non-Alcoholic Fatty Liver Disease" ;
+    crv:hasSNOMED "197321007" ;
+    rdfs:comment "Hepatic steatosis without significant alcohol intake. Hepatic component of metabolic syndrome." .
+
+crv-met:Dyslipidemia
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Atherogenic Dyslipidemia" ;
+    crv:hasSNOMED "3744001" ;
+    rdfs:comment "Pattern of ↑TG, ↓HDL, ↑small-dense LDL particles. Component of metabolic syndrome." .
+
+crv-met:AtheroscleroticCVD
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Atherosclerotic Cardiovascular Disease" ;
+    crv:hasSNOMED "443502000" ;
+    rdfs:comment "Coronary artery disease, cerebrovascular disease, peripheral arterial disease. Endpoint condition for lipid biomarkers." .
+
+###############################################################################
+# MECHANISMS
+###############################################################################
+
+crv-met:InsulinSignaling
+    a crv-met:InsulinSignalingMechanism ;
+    a crv:RegulatoryMechanism ;
+    rdfs:label "Insulin Signaling Pathway" ;
+    rdfs:comment "Normal insulin → insulin receptor → PI3K/AKT → GLUT4 translocation → cellular glucose uptake." .
+
+crv-met:InsulinSignalingMechanism
+    a owl:Class ;
+    rdfs:subClassOf crv:RegulatoryMechanism .
+
+crv-met:Lipotoxicity
+    a crv:DamageMechanism ;
+    rdfs:label "Lipotoxicity" ;
+    rdfs:comment "Ectopic lipid accumulation (hepatic, muscular, pancreatic) impairing insulin signaling and beta-cell function." .
+
+crv-met:Glycation
+    a crv:DamageMechanism ;
+    rdfs:label "Non-enzymatic Glycation" ;
+    rdfs:comment "Hyperglycemia → AGE formation → vascular damage. Quantified by HbA1c." .
+
+###############################################################################
+# AXIOMS — MECHANISTIC RELATIONSHIPS
+###############################################################################
+# These are class-level assertions (TBox). Each links concepts via core
+# properties and grounds the claim in evidence.
+
+# Visceral fat → insulin resistance (strong evidence)
+crv-met:_axiom_visceralFat_to_IR
+    a owl:Axiom ;
+    owl:annotatedSource crv-anth:VisceralFat ;
+    owl:annotatedProperty crv:upregulates ;
+    owl:annotatedTarget crv-met:InsulinResistance ;
+    crv:hasMechanism crv-met:Lipotoxicity ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.9"^^xsd:decimal ;
+    rdfs:comment "Visceral adipose tissue secretes free fatty acids and pro-inflammatory adipokines that impair hepatic and peripheral insulin signaling." .
+
+# Insulin resistance → metabolic syndrome
+crv-met:_axiom_IR_to_MetSyn
+    a owl:Axiom ;
+    owl:annotatedSource crv-met:InsulinResistance ;
+    owl:annotatedProperty crv:contributesToRisk ;
+    owl:annotatedTarget crv-met:MetabolicSyndrome ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.95"^^xsd:decimal .
+
+# HbA1c upregulated by chronic hyperglycemia
+crv-met:_axiom_glycation_HbA1c
+    a owl:Axiom ;
+    owl:annotatedSource crv-met:Glucose ;
+    owl:annotatedProperty crv:upregulates ;
+    owl:annotatedTarget crv-met:HbA1c ;
+    crv:hasMechanism crv-met:Glycation ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "1.0"^^xsd:decimal ;
+    rdfs:comment "Mechanistic certainty: HbA1c IS the integrated 90-day glucose exposure." .
+
+###############################################################################
+# EVIDENCE — LINKED PUBMED CITATIONS
+###############################################################################
+
+crv-met:Evidence_HOMAIR_Matthews1985
+    a crv:EvidenceItem ;
+    rdfs:label "Matthews et al. 1985 — HOMA-IR formula" ;
+    crv:hasPMID "3899825" ;
+    rdfs:comment "Original HOMA-IR formula derivation. Diabetologia. The standard reference for the (Insulin × Glucose)/405 calculation." .
+
+crv-met:Evidence_NCEP_ATPIII
+    a crv:EvidenceItem ;
+    rdfs:label "NCEP ATP III — Metabolic Syndrome criteria" ;
+    crv:hasPMID "11368702" ;
+    rdfs:comment "National Cholesterol Education Program Adult Treatment Panel III. Defines the 5-criterion metabolic syndrome diagnosis used in clinical practice." .
+
+###############################################################################
+# DATA LINKAGE — connect ontology classes to DB tables/columns
+###############################################################################
+# Each Observable links to where its measurements are stored in 1_health_data
+# via crv:measuredBy. The catalog layer (Phase 2) will resolve these references.
+
+crv-met:Glucose       crv:measuredBy "lab_results.value WHERE biomarker='Glicose'" .
+crv-met:HbA1c         crv:measuredBy "lab_results.value WHERE biomarker='Hemoglobina Glicada'" .
+crv-met:Insulin       crv:measuredBy "lab_results.value WHERE biomarker='Insulina'" .
+crv-met:HOMA_IR       crv:measuredBy "lab_results.value WHERE biomarker='HOMA-IR'" .
+crv-met:TotalCholesterol crv:measuredBy "lab_results.value WHERE biomarker='Colesterol Total'" .
+crv-met:HDL           crv:measuredBy "lab_results.value WHERE biomarker IN ('HDL','HDL-Colesterol')" .
+crv-met:LDL           crv:measuredBy "lab_results.value WHERE biomarker IN ('LDL','LDL-Colesterol')" .
+crv-met:Triglycerides crv:measuredBy "lab_results.value WHERE biomarker IN ('Triglicerídeos','Triglicérides')" .
+crv-met:ApoB          crv:measuredBy "lab_results.value WHERE biomarker='ApoB'" .
+crv-met:Lp_a          crv:measuredBy "lab_results.value WHERE biomarker='Lp(a)'" .

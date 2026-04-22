@@ -1,0 +1,144 @@
+version: 2
+
+###############################################################################
+# Tier 1 Descriptive Metrics — Activity & Stress (Garmin)
+# Sources:
+#   - catalog/tables/garmin.yml (steps, stress, sleep, activities, etc.)
+###############################################################################
+
+semantic_models:
+  - name: garmin_steps_sm
+    model: ref('garmin_steps')
+    defaults: { agg_time_dimension: week_ending_date }
+    entities: [{ name: id, type: primary }]
+    dimensions:
+      - name: week_ending_date
+        type: time
+        type_params: { time_granularity: week }
+    measures:
+      - name: weekly_steps_avg
+        agg: average
+        expr: weekly_steps
+      - name: weekly_steps_sum
+        agg: sum
+        expr: weekly_steps
+
+  - name: garmin_stress_sm
+    model: ref('garmin_stress')
+    defaults: { agg_time_dimension: week_ending_date }
+    entities: [{ name: id, type: primary }]
+    dimensions:
+      - name: week_ending_date
+        type: time
+        type_params: { time_granularity: week }
+    measures:
+      - name: stress_score_avg
+        agg: average
+        expr: avg_stress_score
+
+  - name: garmin_activities_sm
+    model: ref('garmin_activities')
+    entities: [{ name: id, type: primary }]
+    dimensions:
+      - name: month
+        type: categorical
+      - name: activity_type
+        type: categorical
+    measures:
+      - name: session_count_sum
+        agg: sum
+        expr: count
+
+  - name: garmin_activity_time_sm
+    model: ref('garmin_activity_time')
+    entities: [{ name: id, type: primary }]
+    dimensions:
+      - name: month
+        type: categorical
+      - name: activity_type
+        type: categorical
+    measures:
+      - name: total_minutes_sum
+        agg: sum
+        expr: total_minutes
+
+metrics:
+  # ── STEPS ───────────────────────────────────────────────────────────────
+  - name: avg_weekly_steps_4w
+    label: "Average Weekly Steps (4-week)"
+    description: "Mean weekly step total over the trailing 4 weeks"
+    type: simple
+    type_params:
+      measure: weekly_steps_avg
+    filter: "{{ Dimension('week_ending_date') }} >= dateadd('day', -28, current_date)"
+    meta:
+      tier: 1
+      catalog_table: "garmin_steps"
+      unit: "steps/week"
+
+  - name: avg_weekly_steps_12w
+    label: "Average Weekly Steps (12-week)"
+    type: simple
+    type_params:
+      measure: weekly_steps_avg
+    filter: "{{ Dimension('week_ending_date') }} >= dateadd('day', -84, current_date)"
+    meta:
+      tier: 1
+      catalog_table: "garmin_steps"
+      unit: "steps/week"
+
+  # ── STRESS ──────────────────────────────────────────────────────────────
+  - name: avg_stress_score_4w
+    label: "Average Garmin Stress Score (4-week)"
+    description: "Mean weekly Garmin stress score over trailing 4 weeks (HRV-derived, 0-100)"
+    type: simple
+    type_params:
+      measure: stress_score_avg
+    filter: "{{ Dimension('week_ending_date') }} >= dateadd('day', -28, current_date)"
+    meta:
+      tier: 1
+      catalog_table: "garmin_stress"
+      unit: "score (0-100)"
+
+  # ── ACTIVITY VOLUME ─────────────────────────────────────────────────────
+  - name: cardio_sessions_per_month_3m
+    label: "Cardio Sessions per Month (3-month)"
+    description: "Average monthly cardio session count (Running + Cycling + Swimming + Walking)"
+    type: simple
+    type_params:
+      measure: session_count_sum
+    filter: |
+      {{ Dimension('activity_type') }} IN ('Running', 'Cycling', 'Swimming', 'Walking')
+      AND {{ Dimension('month') }} >= strftime('%Y-%m', date('now', '-3 months'))
+    meta:
+      tier: 1
+      catalog_table: "garmin_activities"
+      unit: "sessions/month"
+
+  - name: resistance_sessions_per_month_3m
+    label: "Resistance Sessions per Month (3-month)"
+    description: "Average monthly resistance training session count"
+    type: simple
+    type_params:
+      measure: session_count_sum
+    filter: |
+      {{ Dimension('activity_type') }} = 'Gym & Fitness Equipment'
+      AND {{ Dimension('month') }} >= strftime('%Y-%m', date('now', '-3 months'))
+    meta:
+      tier: 1
+      catalog_table: "garmin_activities"
+      unit: "sessions/month"
+
+  - name: cardio_minutes_per_month_3m
+    label: "Cardio Minutes per Month (3-month)"
+    description: "Total cardio exercise minutes per month, used as input for OSA evidence-based dose (45-60 min × 4-5/week per PMID 41883415)"
+    type: simple
+    type_params:
+      measure: total_minutes_sum
+    filter: |
+      {{ Dimension('activity_type') }} IN ('Running', 'Cycling', 'Swimming', 'Walking')
+      AND {{ Dimension('month') }} >= strftime('%Y-%m', date('now', '-3 months'))
+    meta:
+      tier: 1
+      catalog_table: "garmin_activity_time"
+      unit: "min/month"

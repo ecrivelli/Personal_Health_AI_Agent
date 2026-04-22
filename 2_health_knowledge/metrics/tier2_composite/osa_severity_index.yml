@@ -1,0 +1,104 @@
+version: 2
+
+###############################################################################
+# Tier 2 — Obstructive Sleep Apnea Severity Index
+#
+# Composite of three independently-measured OSA dimensions:
+#   1. Respiratory burden       — diagnostic AHI (events/hour)
+#   2. Daytime symptom burden  — Epworth Sleepiness Scale (0-24)
+#   3. Hypoxic burden           — Time with SpO2 < 90% (% of recording)
+#
+# Each component is normalized to a 0-3 severity tier (none/mild/moderate/severe)
+# and summed for an overall 0-9 severity score. This composite is more
+# clinically actionable than AHI alone because it captures symptom impact
+# and oxygenation independently.
+#
+# Severity classifications mirror AASM standards.
+###############################################################################
+
+metrics:
+  - name: osa_severity_ahi_tier
+    label: "OSA AHI Severity Tier (0-3)"
+    description: "AHI tier: 0=normal (<5), 1=mild (5-15), 2=moderate (15-30), 3=severe (≥30). AASM standard."
+    type: derived
+    type_params:
+      expr: |
+        CASE
+          WHEN latest_psg_ahi >= 30 THEN 3
+          WHEN latest_psg_ahi >= 15 THEN 2
+          WHEN latest_psg_ahi >= 5  THEN 1
+          ELSE 0
+        END
+      metrics: [latest_psg_ahi]
+    meta:
+      tier: 2
+      ontology_class: "crv-slp:AHI"
+      formula_citation:
+        title: "American Academy of Sleep Medicine OSA severity classification"
+        ontology_evidence_iri: null
+
+  - name: osa_severity_epworth_tier
+    label: "OSA Epworth Symptom Tier (0-3)"
+    description: "Epworth tier: 0=normal (≤10), 1=mild (11-12), 2=moderate (13-15), 3=severe (≥16)"
+    type: derived
+    type_params:
+      expr: |
+        CASE
+          WHEN latest_psg_epworth >= 16 THEN 3
+          WHEN latest_psg_epworth >= 13 THEN 2
+          WHEN latest_psg_epworth >= 11 THEN 1
+          ELSE 0
+        END
+      metrics: [latest_psg_epworth]
+    meta:
+      tier: 2
+      ontology_class: "crv-slp:EpworthScore"
+      formula_citation:
+        pmid: "1798888"
+        title: "Johns 1991 — Epworth Sleepiness Scale validation"
+        ontology_evidence_iri: "crv-slp:Evidence_Epworth_Johns1991"
+
+  - name: osa_severity_hypoxia_tier
+    label: "OSA Hypoxia Burden Tier (0-3)"
+    description: "Time-below-90% tier: 0=none (<1%), 1=mild (1-5%), 2=moderate (5-20%), 3=severe (≥20%)"
+    type: derived
+    type_params:
+      expr: |
+        CASE
+          WHEN latest_psg_time_below_90 >= 20 THEN 3
+          WHEN latest_psg_time_below_90 >= 5  THEN 2
+          WHEN latest_psg_time_below_90 >= 1  THEN 1
+          ELSE 0
+        END
+      metrics: [latest_psg_time_below_90]
+    meta:
+      tier: 2
+      ontology_class: "crv-slp:TimeBelow90"
+      formula_citation:
+        title: "Hypoxic burden grading (clinical convention)"
+
+  - name: osa_severity_index
+    label: "Composite OSA Severity Index (0-9)"
+    description: |
+      Sum of three OSA severity tiers (AHI + Epworth + hypoxia).
+      Range 0-9. 0-2 mild, 3-5 moderate, 6-9 severe overall burden.
+      More clinically informative than AHI alone — separates respiratory,
+      symptomatic, and oxygenation dimensions.
+    type: derived
+    type_params:
+      expr: "osa_severity_ahi_tier + osa_severity_epworth_tier + osa_severity_hypoxia_tier"
+      metrics:
+        - osa_severity_ahi_tier
+        - osa_severity_epworth_tier
+        - osa_severity_hypoxia_tier
+    meta:
+      tier: 2
+      ontology_class: "crv-slp:OSA"
+      formula_citation:
+        title: "Custom composite combining AASM AHI tiers + Epworth + hypoxic burden"
+        rationale: "AHI alone misses symptom impact and oxygenation; this composite addresses both"
+      thresholds:
+        mild: "0-2"
+        moderate: "3-5"
+        severe: "6-9"
+      missing_components: ["arousal_index_thresholds", "nadir_SpO2_grading"]

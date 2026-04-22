@@ -1,0 +1,117 @@
+version: 2
+
+models:
+  - name: patient_profile
+    description: |
+      Single-row patient demographics and clinical context. Currently
+      unpopulated — would feed from manual entry or ResMed myAir PATIENT export.
+    meta:
+      ontology_domain: "patient (root)"
+      lineage:
+        upstream: ["manual entry"]
+        loading_step: "Not currently loaded by load_csv.py"
+      grain: "single row (id=1)"
+      row_count_estimate: 1
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: name
+        data_type: TEXT
+        tests: [not_null]
+      - name: date_of_birth
+        data_type: DATE
+        tests: [not_null]
+      - name: sex
+        data_type: TEXT
+        tests:
+          - accepted_values: { values: ["M", "F"] }
+      - name: height_cm
+        description: "Standing height in centimeters"
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:Height", unit: "cm", loinc: "8302-2" }
+      - name: physician
+        data_type: TEXT
+      - name: physician_crm
+        description: "Brazilian medical license number (CRM)"
+        data_type: TEXT
+      - name: notes
+        data_type: TEXT
+      - name: updated_at
+        data_type: TIMESTAMP
+
+  - name: reference_ranges
+    description: |
+      Extensible biomarker reference range metadata. Currently unpopulated —
+      reference and optimal ranges are declared per biomarker in the OWL
+      ontology files (anthropometric.ttl, metabolic.ttl, etc.) via the
+      crv:hasReferenceRangeLow/High and crv:hasOptimalRangeLow/High data
+      properties. This table exists for future use cases that need ranges
+      queryable via SQL without loading the ontology.
+    meta:
+      ontology_domain: "reference (cross-cutting)"
+      lineage:
+        upstream: ["ontology/domains/*.ttl (canonical source)"]
+        loading_step: "Could be auto-generated from ontology in Phase 6"
+      grain: "one row per biomarker"
+      row_count_estimate: 0
+      notes: "Empty by design — ontology is the source of truth for ranges"
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: biomarker
+        data_type: TEXT
+        tests: [not_null, unique]
+      - name: unit
+        data_type: TEXT
+      - name: reference_range
+        data_type: TEXT
+      - name: category
+        data_type: TEXT
+      - name: optimal_range
+        description: "Tighter target range from integrative medicine literature"
+        data_type: TEXT
+      - name: notes
+        data_type: TEXT
+      - name: updated_at
+        data_type: TIMESTAMP
+
+  - name: data_sources
+    description: |
+      Loader registry — automatically populated by scripts/load_csv.py on every
+      run. One row per data source loaded with timestamp and row count. Used
+      to verify what got ingested and when. Read by health_check.py.
+    meta:
+      ontology_domain: "metadata (loader internal)"
+      lineage:
+        upstream: ["all sources"]
+        loading_step: "scripts/load_csv.py → update_data_sources() called after each loader"
+      grain: "one row per (source_name, imported_at)"
+      row_count_estimate: 14
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: source_name
+        description: "Human-readable name (e.g. 'Body Composition', 'CPAP Sessions')"
+        data_type: TEXT
+        tests: [not_null]
+      - name: source_type
+        description: "Categorical source kind"
+        data_type: TEXT
+        tests:
+          - accepted_values: { values: ["fitdays", "garmin", "lab", "manual", "resmed"] }
+      - name: file_path
+        description: "Path of the cleaned CSV that was loaded (e.g. 'cleaned/lab_results.csv')"
+        data_type: TEXT
+      - name: date_range_start
+        data_type: DATE
+      - name: date_range_end
+        data_type: DATE
+      - name: rows_imported
+        data_type: INTEGER
+      - name: imported_at
+        data_type: TIMESTAMP
+      - name: notes
+        data_type: TEXT

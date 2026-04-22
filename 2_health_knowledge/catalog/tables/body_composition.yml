@@ -1,0 +1,181 @@
+version: 2
+
+models:
+  - name: body_composition
+    description: |
+      Cleaned body composition measurements from the FitDays smart scale.
+      One row per weigh-in. Includes whole-body composition, segmental analysis
+      (5 segments × fat/muscle), and bioelectrical impedance signals.
+    meta:
+      ontology_domain: "anthropometric"
+      ontology_imports: ["ontology/domains/anthropometric.ttl"]
+      lineage:
+        upstream: ["fitdays.fitdays_eddie"]
+        cleaning_step: "scripts/load_csv.py → load_generic_csv()"
+        sql_path: "1_health_data/database/health.db → body_composition"
+      freshness:
+        warn_after_days: 14
+        error_after_days: 30
+        date_column: "date"
+      grain: "one row per (date, time) measurement"
+      row_count_estimate: 109
+    columns:
+      - name: id
+        description: "Auto-increment primary key"
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: date
+        description: "Measurement date (ISO 8601)"
+        data_type: DATE
+        tests: [not_null]
+      - name: time
+        description: "Time of measurement (HH:MM)"
+        data_type: TEXT
+      - name: weight_kg
+        description: "Total body weight"
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:Weight", unit: "kg", loinc: "29463-7" }
+        tests: [not_null]
+      - name: bmi
+        description: "Body Mass Index = weight / height²"
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:BMI", unit: "kg/m²", loinc: "39156-5" }
+      - name: body_fat_pct
+        description: "Total body fat percentage"
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:BodyFatPercentage", unit: "%", loinc: "41982-0" }
+      - name: subcutaneous_fat_pct
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:SubcutaneousFatPercentage", unit: "%" }
+      - name: visceral_fat
+        description: "FitDays visceral fat level (1-59 proprietary scale)"
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:VisceralFat", unit: "level" }
+      - name: body_water_pct
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:BodyWaterPercentage", unit: "%" }
+      - name: skeletal_muscle_pct
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:SkeletalMusclePercentage", unit: "%" }
+      - name: muscle_mass_kg
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:MuscleMass", unit: "kg" }
+      - name: bone_mass_kg
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:BoneMass", unit: "kg" }
+      - name: protein_pct
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:ProteinPercentage", unit: "%" }
+      - name: bmr_kcal
+        description: "Basal Metabolic Rate (FitDays estimate)"
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:BasalMetabolicRate", unit: "kcal/day" }
+      - name: body_age
+        description: "FitDays metabolic age estimate (proprietary)"
+        data_type: INTEGER
+        meta: { ontology_class: "crv-anth:MetabolicAge", unit: "years" }
+      - name: fat_mass_kg
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:FatMass", unit: "kg" }
+      - name: water_weight_kg
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:TotalBodyWater", unit: "kg" }
+      - name: skeletal_muscle_mass_kg
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:SkeletalMuscleMass", unit: "kg" }
+      - name: smi
+        description: "Skeletal Muscle Index (sarcopenia diagnostic, EWGSOP2)"
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:SkeletalMuscleIndex", unit: "kg/m²" }
+      - name: fat_free_weight_kg
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:FatFreeMass", unit: "kg" }
+      - name: body_score
+        description: "FitDays body composition score (proprietary, 0-100)"
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:BodyCompositionScore" }
+      - name: seg_fat_right_arm
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:SegmentalFat_RightArm", unit: "%" }
+      - name: seg_fat_left_arm
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:SegmentalFat_LeftArm", unit: "%" }
+      - name: seg_fat_trunk
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:SegmentalFat_Trunk", unit: "%" }
+      - name: seg_fat_right_leg
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:SegmentalFat_RightLeg", unit: "%" }
+      - name: seg_fat_left_leg
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:SegmentalFat_LeftLeg", unit: "%" }
+      - name: seg_muscle_right_arm
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:SegmentalMuscle_RightArm", unit: "%" }
+      - name: seg_muscle_left_arm
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:SegmentalMuscle_LeftArm", unit: "%" }
+      - name: seg_muscle_trunk
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:SegmentalMuscle_Trunk", unit: "%" }
+      - name: seg_muscle_right_leg
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:SegmentalMuscle_RightLeg", unit: "%" }
+      - name: seg_muscle_left_leg
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:SegmentalMuscle_LeftLeg", unit: "%" }
+      - name: impedance_right_arm
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:Impedance_RightArm", unit: "Ω" }
+      - name: impedance_left_arm
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:Impedance_LeftArm", unit: "Ω" }
+      - name: impedance_trunk
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:Impedance_Trunk", unit: "Ω" }
+      - name: impedance_right_leg
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:Impedance_RightLeg", unit: "Ω" }
+      - name: impedance_left_leg
+        data_type: REAL
+        meta: { ontology_class: "crv-anth:Impedance_LeftLeg", unit: "Ω" }
+      - name: heart_rate
+        description: "Heart rate at time of measurement (FitDays scale-derived)"
+        data_type: INTEGER
+        meta: { unit: "bpm" }
+      - name: cardiac_index
+        description: "FitDays proprietary cardiovascular fitness index"
+        data_type: REAL
+      - name: muscle_rate_pct
+        description: "FitDays muscle rate (% of body weight)"
+        data_type: REAL
+        meta: { unit: "%" }
+      - name: protein_mass_kg
+        description: "Absolute protein mass"
+        data_type: REAL
+        meta: { unit: "kg" }
+      - name: obesity_pct
+        description: "FitDays obesity index (proprietary)"
+        data_type: REAL
+      - name: recommended_target_weight_kg
+        description: "FitDays-suggested target weight"
+        data_type: REAL
+        meta: { unit: "kg" }
+      - name: weight_control_kg
+        description: "FitDays-suggested weight change recommendation"
+        data_type: REAL
+        meta: { unit: "kg" }
+      - name: fat_control_kg
+        description: "FitDays-suggested fat mass change recommendation"
+        data_type: REAL
+        meta: { unit: "kg" }
+      - name: muscle_control_kg
+        description: "FitDays-suggested muscle mass change recommendation"
+        data_type: REAL
+        meta: { unit: "kg" }
+      - name: source
+        description: "Always 'FitDays' for this table"
+        data_type: TEXT
+      - name: created_at
+        description: "Loader insert timestamp"
+        data_type: TIMESTAMP

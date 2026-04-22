@@ -1,0 +1,9 @@
+filename,ficha,collection_date,study_types,pages,processing_status,data_destination,notes
+2025_01_08_pulmonary_function.pdf,4602361937,2025-01-08,pulmonary_function_test,6,fully_processed,imaging_studies.csv,"Espirometria com broncodilatador: normal. CVF 5.34L, VEF1 4.27L, DLCO 32.6."
+2025_05_13_blood_work.pdf,4230018270,2025-05-13,lab_results,18,fully_processed,lab_results.csv,"Basic labs already in DB. Added Lp(a)=71 nmol/L, Albuminúria <3 mg/L, Creatinina Urinária 1.67 g/L."
+2025_05_17_cardiac_imaging.pdf,4602392652,2025-05-16,"carotid_doppler,echocardiogram",12,fully_processed,imaging_studies.csv,"Doppler carótidas (17/05/2025): IMT 0.10 cm bilateral, normal. Eco (17/05/2025): FE 69%, normal."
+2025_06_21_coronary_ct.pdf,5004815625,2025-06-21,coronary_ct_angiography,8,fully_processed,imaging_studies.csv,Escore de cálcio ZERO. Todas coronárias sem placas ou estenoses. Variante: DA afilada.
+2025_07_23_orthopedic_imaging.pdf,5004829654,2025-07-23,"knee_ct,lower_limb_panoramic,knee_mri",22,fully_processed,imaging_studies.csv,"TC joelhos: osteófitos femoropatelares. Panorâmica: varo D 5.3° (significativo). RM: condropatia com edema subcondral, melhora vs 2023."
+2025_08_10_blood_work.pdf,4602413362,2025-08-10,"lab_results,ecg,chest_xray",16,fully_processed,"lab_results.csv,imaging_studies.csv","Basic labs already in DB. Added T3 Livre, VHS, coagulation (TP/INR/TTPA), serology (HBV/HCV/HIV). ECG and chest X-ray added to imaging_studies.csv."
+2026_01_30_blood_work.pdf,4230022024,2026-01-30,lab_results,25,fully_processed,lab_results.csv,All 25 biomarkers already in database for 2026-01-30.
+2026_03_28_polysomnography.pdf,,2026-03-28,polysomnography,,fully_processed,sleep_studies.csv,AHI 18.1 (moderada). Already processed in sleep_studies.csv.

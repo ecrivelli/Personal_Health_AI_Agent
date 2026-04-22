@@ -1,0 +1,179 @@
+version: 2
+
+###############################################################################
+# Tier 1 Descriptive Metrics — Sleep (Garmin wearable + Polysomnography)
+# Sources:
+#   - catalog/tables/garmin.yml (garmin_sleep)
+#   - catalog/tables/sleep_studies.yml (formal PSG)
+###############################################################################
+
+semantic_models:
+  - name: garmin_sleep_sm
+    description: "Wearable-derived nightly sleep aggregates"
+    model: ref('garmin_sleep')
+    defaults: { agg_time_dimension: week_ending_date }
+    entities: [{ name: id, type: primary }]
+    dimensions:
+      - name: week_ending_date
+        type: time
+        type_params: { time_granularity: week }
+    measures:
+      - name: sleep_score_avg
+        agg: average
+        expr: avg_sleep_score
+      - name: sleep_duration_avg
+        agg: average
+        expr: duration_minutes
+      - name: sleep_deficit_avg
+        agg: average
+        expr: sleep_deficit_minutes
+      - name: sleep_deficit_sum
+        agg: sum
+        expr: sleep_deficit_minutes
+
+  - name: sleep_studies_sm
+    description: "Formal polysomnography results (rare events, full architecture)"
+    model: ref('sleep_studies')
+    defaults: { agg_time_dimension: date }
+    entities: [{ name: id, type: primary }]
+    dimensions:
+      - name: date
+        type: time
+        type_params: { time_granularity: day }
+    measures:
+      - name: psg_ahi
+        agg: max
+        expr: ahi
+      - name: psg_n3_pct
+        agg: max
+        expr: n3_pct
+      - name: psg_spo2_min
+        agg: min
+        expr: spo2_min_pct
+      - name: psg_time_below_90
+        agg: max
+        expr: time_below_90_pct
+      - name: psg_epworth
+        agg: max
+        expr: epworth_score
+      - name: psg_microarousals
+        agg: max
+        expr: microarousals_per_hour
+
+metrics:
+  # ── GARMIN SLEEP ────────────────────────────────────────────────────────
+  - name: avg_garmin_sleep_score_4w
+    label: "Average Garmin Sleep Score (4-week)"
+    type: simple
+    type_params:
+      measure: sleep_score_avg
+    filter: "{{ Dimension('week_ending_date') }} >= dateadd('day', -28, current_date)"
+    meta:
+      tier: 1
+      catalog_table: "garmin_sleep"
+      unit: "score (0-100)"
+
+  - name: avg_sleep_duration_4w
+    label: "Average Sleep Duration (4-week)"
+    type: simple
+    type_params:
+      measure: sleep_duration_avg
+    filter: "{{ Dimension('week_ending_date') }} >= dateadd('day', -28, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-slp:Garmin_SleepDuration"
+      catalog_table: "garmin_sleep"
+      unit: "min/night"
+
+  - name: avg_sleep_deficit_4w
+    label: "Average Sleep Deficit (4-week)"
+    description: "Mean weekly sleep deficit (duration − sleep need). Negative = deficit."
+    type: simple
+    type_params:
+      measure: sleep_deficit_avg
+    filter: "{{ Dimension('week_ending_date') }} >= dateadd('day', -28, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-slp:Garmin_SleepDeficit"
+      catalog_table: "garmin_sleep"
+      unit: "min/night"
+
+  - name: cumulative_sleep_deficit_4w
+    label: "Cumulative Sleep Deficit (4-week)"
+    description: "Total accumulated sleep deficit minutes across trailing 4 weeks. Replaces vague 'cumulative_sleep_deficit' graph node from v1."
+    type: simple
+    type_params:
+      measure: sleep_deficit_sum
+    filter: "{{ Dimension('week_ending_date') }} >= dateadd('day', -28, current_date)"
+    meta:
+      tier: 1
+      catalog_table: "garmin_sleep"
+      unit: "min total"
+
+  # ── POLYSOMNOGRAPHY (formal sleep study findings, latest) ───────────────
+  - name: latest_psg_ahi
+    label: "Latest Diagnostic AHI (Polysomnography)"
+    description: "AHI from most recent formal polysomnography. Diagnostic baseline (pre-CPAP)."
+    type: simple
+    type_params:
+      measure: psg_ahi
+    filter: "{{ Dimension('date') }} = (SELECT MAX(date) FROM sleep_studies)"
+    meta:
+      tier: 1
+      ontology_class: "crv-slp:AHI"
+      catalog_table: "sleep_studies"
+      unit: "events/h"
+
+  - name: latest_psg_n3_pct
+    label: "Latest N3 Slow-Wave Sleep %"
+    description: "N3 percentage from latest PSG. Critical for hormonal recovery (GH release)."
+    type: simple
+    type_params:
+      measure: psg_n3_pct
+    filter: "{{ Dimension('date') }} = (SELECT MAX(date) FROM sleep_studies)"
+    meta:
+      tier: 1
+      ontology_class: "crv-slp:N3_Pct"
+      catalog_table: "sleep_studies"
+      unit: "%"
+      target_optimal_min: 13
+
+  - name: latest_psg_spo2_min
+    label: "Latest Minimum SpO2 (PSG)"
+    type: simple
+    type_params:
+      measure: psg_spo2_min
+    filter: "{{ Dimension('date') }} = (SELECT MAX(date) FROM sleep_studies)"
+    meta:
+      tier: 1
+      ontology_class: "crv-slp:SpO2_Min"
+      catalog_table: "sleep_studies"
+      unit: "%"
+      target_optimal_min: 90
+
+  - name: latest_psg_time_below_90
+    label: "Latest Time with SpO2 < 90% (PSG)"
+    description: "Hypoxic burden signal from latest PSG"
+    type: simple
+    type_params:
+      measure: psg_time_below_90
+    filter: "{{ Dimension('date') }} = (SELECT MAX(date) FROM sleep_studies)"
+    meta:
+      tier: 1
+      ontology_class: "crv-slp:TimeBelow90"
+      catalog_table: "sleep_studies"
+      unit: "%"
+      target_optimal_max: 1
+
+  - name: latest_psg_epworth
+    label: "Latest Epworth Sleepiness Scale"
+    type: simple
+    type_params:
+      measure: psg_epworth
+    filter: "{{ Dimension('date') }} = (SELECT MAX(date) FROM sleep_studies)"
+    meta:
+      tier: 1
+      ontology_class: "crv-slp:EpworthScore"
+      catalog_table: "sleep_studies"
+      unit: "score (0-24)"
+      threshold_excessive: 10

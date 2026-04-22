@@ -1,0 +1,24 @@
+# API keys and secrets
+.env
+*.env
+
+# Personal health data — medical exams, raw exports, cleaned CSVs, database
+1_health_data/medical_tests/
+1_health_data/raw/
+
+# Generated reports containing personal health analysis
+reports/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

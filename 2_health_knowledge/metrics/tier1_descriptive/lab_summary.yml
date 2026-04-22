@@ -1,0 +1,231 @@
+version: 2
+
+###############################################################################
+# Tier 1 Descriptive Metrics — Lab Results
+# Source: catalog/tables/lab_results.yml
+#
+# Lab results are stored long-format (one row per (date, biomarker)). Most
+# metrics here use SQL filters to pivot specific biomarkers into named
+# measures. The ontology IRI links each metric back to its semantic class.
+###############################################################################
+
+semantic_models:
+  - name: lab_results_sm
+    description: "Semantic model over lab_results — biomarker name as dimension"
+    model: ref('lab_results')
+    defaults:
+      agg_time_dimension: date
+    entities:
+      - name: lab_result_id
+        type: primary
+        expr: id
+    dimensions:
+      - name: date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: biomarker
+        type: categorical
+        expr: biomarker
+      - name: category
+        type: categorical
+        expr: category
+      - name: flag
+        type: categorical
+        expr: flag
+    measures:
+      - name: lab_count
+        agg: count
+        expr: id
+      - name: flagged_count
+        agg: sum
+        expr: "CASE WHEN flag IN ('high', 'low', 'below_detection') THEN 1 ELSE 0 END"
+      - name: value_avg
+        agg: average
+        expr: value
+
+metrics:
+  # ── FLAGGED LABS COUNT ──────────────────────────────────────────────────
+  - name: flagged_labs_latest
+    label: "Flagged Lab Count (latest panel)"
+    description: "Number of out-of-range biomarkers in the most recent comprehensive panel"
+    type: simple
+    type_params:
+      measure: flagged_count
+    filter: "{{ Dimension('date') }} = (SELECT MAX(date) FROM lab_results)"
+    meta:
+      tier: 1
+      catalog_table: "lab_results"
+      unit: "count"
+
+  - name: flagged_labs_by_category_latest
+    label: "Flagged Labs by Category (latest)"
+    description: "Count of out-of-range labs in the latest panel grouped by category"
+    type: simple
+    type_params:
+      measure: flagged_count
+    filter: "{{ Dimension('date') }} = (SELECT MAX(date) FROM lab_results)"
+    meta:
+      tier: 1
+      catalog_table: "lab_results"
+      group_by: ["category"]
+
+  # ── LATEST VALUES (key biomarkers most relevant to the case) ────────────
+  - name: latest_glucose
+    label: "Latest Fasting Glucose"
+    type: simple
+    type_params:
+      measure: value_avg
+    filter: |
+      {{ Dimension('biomarker') }} = 'Glicose'
+      AND {{ Dimension('date') }} = (SELECT MAX(date) FROM lab_results WHERE biomarker = 'Glicose')
+    meta:
+      tier: 1
+      ontology_class: "crv-met:Glucose"
+      catalog_table: "lab_results"
+      unit: "mg/dL"
+
+  - name: latest_hba1c
+    label: "Latest HbA1c"
+    type: simple
+    type_params:
+      measure: value_avg
+    filter: |
+      {{ Dimension('biomarker') }} = 'Hemoglobina Glicada'
+      AND {{ Dimension('date') }} = (SELECT MAX(date) FROM lab_results WHERE biomarker = 'Hemoglobina Glicada')
+    meta:
+      tier: 1
+      ontology_class: "crv-met:HbA1c"
+      catalog_table: "lab_results"
+      unit: "%"
+
+  - name: latest_homa_ir
+    label: "Latest HOMA-IR"
+    type: simple
+    type_params:
+      measure: value_avg
+    filter: |
+      {{ Dimension('biomarker') }} = 'HOMA-IR'
+      AND {{ Dimension('date') }} = (SELECT MAX(date) FROM lab_results WHERE biomarker = 'HOMA-IR')
+    meta:
+      tier: 1
+      ontology_class: "crv-met:HOMA_IR"
+      catalog_table: "lab_results"
+      unit: "index"
+      target_optimal_max: 1.5
+
+  - name: latest_triglycerides
+    label: "Latest Triglycerides"
+    type: simple
+    type_params:
+      measure: value_avg
+    filter: |
+      {{ Dimension('biomarker') }} IN ('Triglicerídeos', 'Triglicérides')
+      AND {{ Dimension('date') }} = (SELECT MAX(date) FROM lab_results WHERE biomarker IN ('Triglicerídeos', 'Triglicérides'))
+    meta:
+      tier: 1
+      ontology_class: "crv-met:Triglycerides"
+      catalog_table: "lab_results"
+      unit: "mg/dL"
+
+  - name: latest_hdl
+    label: "Latest HDL Cholesterol"
+    type: simple
+    type_params:
+      measure: value_avg
+    filter: |
+      {{ Dimension('biomarker') }} IN ('HDL', 'HDL-Colesterol')
+      AND {{ Dimension('date') }} = (SELECT MAX(date) FROM lab_results WHERE biomarker IN ('HDL', 'HDL-Colesterol'))
+    meta:
+      tier: 1
+      ontology_class: "crv-met:HDL"
+      catalog_table: "lab_results"
+      unit: "mg/dL"
+
+  - name: latest_ldl
+    label: "Latest LDL Cholesterol"
+    type: simple
+    type_params:
+      measure: value_avg
+    filter: |
+      {{ Dimension('biomarker') }} IN ('LDL', 'LDL-Colesterol')
+      AND {{ Dimension('date') }} = (SELECT MAX(date) FROM lab_results WHERE biomarker IN ('LDL', 'LDL-Colesterol'))
+    meta:
+      tier: 1
+      ontology_class: "crv-met:LDL"
+      catalog_table: "lab_results"
+      unit: "mg/dL"
+
+  - name: latest_lp_a
+    label: "Latest Lp(a)"
+    type: simple
+    type_params:
+      measure: value_avg
+    filter: |
+      {{ Dimension('biomarker') }} = 'Lp(a)'
+      AND {{ Dimension('date') }} = (SELECT MAX(date) FROM lab_results WHERE biomarker = 'Lp(a)')
+    meta:
+      tier: 1
+      ontology_class: "crv-met:Lp_a"
+      catalog_table: "lab_results"
+      unit: "nmol/L"
+      threshold_high: 75
+
+  - name: latest_hsCRP
+    label: "Latest hs-CRP"
+    type: simple
+    type_params:
+      measure: value_avg
+    filter: |
+      {{ Dimension('biomarker') }} = 'PCR Ultrassensível'
+      AND {{ Dimension('date') }} = (SELECT MAX(date) FROM lab_results WHERE biomarker = 'PCR Ultrassensível')
+    meta:
+      tier: 1
+      ontology_class: "crv-cv:CRP"
+      catalog_table: "lab_results"
+      unit: "mg/L"
+
+  - name: latest_testosterone
+    label: "Latest Total Testosterone"
+    type: simple
+    type_params:
+      measure: value_avg
+    filter: |
+      {{ Dimension('biomarker') }} = 'Testosterona Total'
+      AND {{ Dimension('date') }} = (SELECT MAX(date) FROM lab_results WHERE biomarker = 'Testosterona Total')
+    meta:
+      tier: 1
+      ontology_class: "crv-end:Testosterone"
+      catalog_table: "lab_results"
+      unit: "ng/dL"
+      target_optimal_min: 500
+
+  - name: latest_vitamin_d
+    label: "Latest 25-OH Vitamin D"
+    type: simple
+    type_params:
+      measure: value_avg
+    filter: |
+      {{ Dimension('biomarker') }} IN ('Vitamina D (25-OH)', '25-OH Vitamina D')
+      AND {{ Dimension('date') }} = (SELECT MAX(date) FROM lab_results WHERE biomarker IN ('Vitamina D (25-OH)', '25-OH Vitamina D'))
+    meta:
+      tier: 1
+      ontology_class: "crv-end:VitaminD"
+      catalog_table: "lab_results"
+      unit: "ng/mL"
+      target_optimal_min: 40
+
+  # ── DATA FRESHNESS ──────────────────────────────────────────────────────
+  - name: days_since_last_lab_panel
+    label: "Days Since Last Lab Panel"
+    description: "Freshness signal — comprehensive panels recommended every 6-12 months for active intervention"
+    type: simple
+    type_params:
+      measure: lab_count
+    meta:
+      tier: 1
+      catalog_table: "lab_results"
+      unit: "days"
+      sql_override: "SELECT julianday('now') - julianday(MAX(date)) FROM lab_results"
+      warn_threshold_days: 180
+      error_threshold_days: 365

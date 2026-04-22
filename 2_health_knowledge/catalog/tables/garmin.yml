@@ -1,0 +1,178 @@
+version: 2
+
+models:
+  - name: garmin_steps
+    description: "Weekly step totals from Garmin Connect"
+    meta:
+      ontology_domain: "lifestyle"
+      lineage:
+        upstream: ["garmin.steps"]
+        cleaning_step: "scripts/load_csv.py → load_generic_csv()"
+      grain: "one row per week_ending_date"
+      row_count_estimate: 52
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: week_ending_date
+        description: "Sunday of the week"
+        data_type: DATE
+        tests: [not_null, unique]
+      - name: weekly_steps
+        description: "Total steps in the week"
+        data_type: INTEGER
+        meta: { unit: "steps" }
+      - name: created_at
+        data_type: TIMESTAMP
+
+  - name: garmin_stress
+    description: "Weekly average Garmin stress score (HRV-derived, 0-100 scale)"
+    meta:
+      ontology_domain: "lifestyle"
+      lineage: { upstream: ["garmin.stress"] }
+      grain: "one row per week_ending_date"
+      row_count_estimate: 52
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: week_ending_date
+        data_type: DATE
+        tests: [not_null, unique]
+      - name: avg_stress_score
+        description: "Garmin stress score (0-25 rest, 26-50 low, 51-75 medium, 76-100 high)"
+        data_type: INTEGER
+      - name: created_at
+        data_type: TIMESTAMP
+
+  - name: garmin_floors
+    description: "Weekly floors climbed and descended"
+    meta:
+      ontology_domain: "lifestyle"
+      lineage: { upstream: ["garmin.floors_climbed"] }
+      grain: "one row per week_ending_date"
+      row_count_estimate: 52
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: week_ending_date
+        data_type: DATE
+        tests: [not_null, unique]
+      - name: floors_climbed
+        data_type: INTEGER
+      - name: floors_descended
+        data_type: INTEGER
+      - name: created_at
+        data_type: TIMESTAMP
+
+  - name: garmin_sleep
+    description: "Weekly sleep summary metrics from Garmin Connect"
+    meta:
+      ontology_domain: "sleep"
+      lineage: { upstream: ["garmin.sleep"] }
+      grain: "one row per week_range"
+      row_count_estimate: 52
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: week_range
+        description: "Garmin's week range string (e.g. 'May 1-7')"
+        data_type: TEXT
+        tests: [not_null]
+      - name: week_ending_date
+        description: "Computed approximation of week end for join purposes"
+        data_type: DATE
+      - name: avg_sleep_score
+        description: "Garmin proprietary sleep score (0-100)"
+        data_type: INTEGER
+      - name: avg_quality
+        description: "Subjective qualitative label (Excellent / Good / Fair / Poor)"
+        data_type: TEXT
+      - name: duration_minutes
+        description: "Average sleep duration"
+        data_type: INTEGER
+        meta: { ontology_class: "crv-slp:Garmin_SleepDuration", unit: "min" }
+      - name: sleep_need_minutes
+        description: "Garmin's estimate of personalized sleep need"
+        data_type: INTEGER
+      - name: avg_bedtime
+        data_type: TEXT
+      - name: avg_wake_time
+        data_type: TEXT
+      - name: sleep_deficit_minutes
+        description: "Computed: duration_minutes − sleep_need_minutes (negative = deficit)"
+        data_type: INTEGER
+        meta: { ontology_class: "crv-slp:Garmin_SleepDeficit", unit: "min" }
+      - name: created_at
+        data_type: TIMESTAMP
+
+  - name: garmin_activities
+    description: "Monthly activity counts grouped by activity type"
+    meta:
+      ontology_domain: "lifestyle"
+      lineage: { upstream: ["garmin.activities"] }
+      grain: "one row per (month, activity_type)"
+      row_count_estimate: 45
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: month
+        description: "YYYY-MM"
+        data_type: TEXT
+        tests: [not_null]
+      - name: activity_type
+        description: "e.g. Running, Cycling, Swimming, Walking, Gym & Fitness Equipment, Yoga"
+        data_type: TEXT
+        tests: [not_null]
+      - name: count
+        description: "Number of recorded sessions of this type in the month"
+        data_type: INTEGER
+      - name: created_at
+        data_type: TIMESTAMP
+
+  - name: garmin_activity_time
+    description: "Monthly activity duration grouped by activity type"
+    meta:
+      ontology_domain: "lifestyle"
+      lineage: { upstream: ["garmin.total_activity_time"] }
+      grain: "one row per (month, activity_type)"
+      row_count_estimate: 45
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: month
+        data_type: TEXT
+        tests: [not_null]
+      - name: activity_type
+        data_type: TEXT
+        tests: [not_null]
+      - name: total_minutes
+        data_type: REAL
+        meta: { unit: "min" }
+      - name: created_at
+        data_type: TIMESTAMP
+
+  - name: garmin_pilates
+    description: "Monthly pilates session count and average session duration"
+    meta:
+      ontology_domain: "lifestyle"
+      lineage: { upstream: ["garmin.pilates"] }
+      grain: "one row per month"
+      row_count_estimate: 10
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: month
+        data_type: TEXT
+        tests: [not_null, unique]
+      - name: avg_session_minutes
+        data_type: INTEGER
+      - name: total_sessions
+        data_type: INTEGER
+      - name: created_at
+        data_type: TIMESTAMP

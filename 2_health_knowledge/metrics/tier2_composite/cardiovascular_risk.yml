@@ -1,0 +1,162 @@
+version: 2
+
+###############################################################################
+# Tier 2 — Cardiovascular Risk Composite (PCE-adapted multi-marker)
+#
+# The ACC/AHA Pooled Cohort Equations (PCE) compute 10-year ASCVD risk from
+# age, sex, race, total cholesterol, HDL, systolic BP, BP treatment, diabetes,
+# and smoking. We don't have BP or smoking data, so we cannot run the
+# canonical PCE.
+#
+# Instead we surface a multi-marker risk pattern using available high-strength
+# CV markers, deliberately calling this "PCE-adapted" rather than PCE.
+#
+# Markers included:
+#   1. Coronary calcium score (CAC) — most powerful single CV reclassifier
+#   2. Lp(a) elevation — independent causal CV risk (Mendelian randomization)
+#   3. hs-CRP elevation — independent inflammatory CV risk (JUPITER)
+#   4. LDL elevation — classical atherogenic risk
+#   5. Metabolic syndrome score ≥ 3 — additive risk from cardiometabolic cluster
+#
+# Each component contributes a tier (0-3); summed for a 0-15 composite signal.
+# A CAC score of zero specifically downweights the composite via a multiplier
+# because of MESA evidence for very low short-term risk regardless of other
+# markers (with documented caveats).
+###############################################################################
+
+metrics:
+  - name: cv_risk_cac_tier
+    label: "CAC Score Risk Tier (0-3)"
+    description: "Coronary calcium tier per AHA: 0=zero CAC (very low risk), 1=mild (1-99), 2=moderate (100-399), 3=high (≥400)"
+    type: derived
+    type_params:
+      expr: |
+        CASE
+          WHEN latest_coronary_calcium_score >= 400 THEN 3
+          WHEN latest_coronary_calcium_score >= 100 THEN 2
+          WHEN latest_coronary_calcium_score >= 1   THEN 1
+          ELSE 0
+        END
+      metrics: [latest_coronary_calcium_score]
+    meta:
+      tier: 2
+      ontology_class: "crv-cv:CoronaryCalciumScore"
+      formula_citation:
+        pmid: "26031918"
+        title: "MESA — CAC score and CV risk reclassification"
+        ontology_evidence_iri: "crv-cv:Evidence_CAC_MESA"
+
+  - name: latest_coronary_calcium_score
+    label: "Latest Coronary Calcium Score"
+    type: simple
+    type_params:
+      measure: imaging_value_avg
+    filter: |
+      {{ Dimension('study_name') }} LIKE '%Angiotomografia Coronariana%'
+      AND {{ Dimension('key_finding') }} LIKE '%Cálcio%'
+      AND {{ Dimension('date') }} = (SELECT MAX(date) FROM imaging_studies WHERE study_name LIKE '%Angiotomografia Coronariana%')
+    meta:
+      tier: 1
+      ontology_class: "crv-cv:CoronaryCalciumScore"
+      catalog_table: "imaging_studies"
+      unit: "Agatston units"
+
+  - name: cv_risk_lpa_tier
+    label: "Lp(a) Risk Tier (0-3)"
+    description: "Lp(a) tier: 0=normal (<75 nmol/L), 1=borderline (75-125), 2=elevated (125-250), 3=very high (>250)"
+    type: derived
+    type_params:
+      expr: |
+        CASE
+          WHEN latest_lp_a > 250 THEN 3
+          WHEN latest_lp_a > 125 THEN 2
+          WHEN latest_lp_a >= 75 THEN 1
+          ELSE 0
+        END
+      metrics: [latest_lp_a]
+    meta:
+      tier: 2
+      ontology_class: "crv-met:Lp_a"
+      formula_citation:
+        pmid: "20018826"
+        title: "Lp(a) — Mendelian randomization for causal CV risk (Kamstrup 2009 JAMA)"
+        ontology_evidence_iri: "crv-cv:Evidence_Lpa_Mendelian_2009"
+
+  - name: cv_risk_hsCRP_tier
+    label: "hs-CRP Risk Tier (0-3)"
+    description: "hs-CRP tier (AHA): 0=low (<1), 1=intermediate (1-3), 2=high (3-10), 3=very high (>10)"
+    type: derived
+    type_params:
+      expr: |
+        CASE
+          WHEN latest_hsCRP > 10 THEN 3
+          WHEN latest_hsCRP >= 3 THEN 2
+          WHEN latest_hsCRP >= 1 THEN 1
+          ELSE 0
+        END
+      metrics: [latest_hsCRP]
+    meta:
+      tier: 2
+      ontology_class: "crv-cv:CRP"
+      formula_citation:
+        pmid: "18997196"
+        title: "JUPITER trial — hs-CRP and statin benefit"
+        ontology_evidence_iri: "crv-cv:Evidence_JUPITER_CRP"
+
+  - name: cv_risk_ldl_tier
+    label: "LDL Risk Tier (0-3)"
+    description: "LDL tier: 0=optimal (<70), 1=near-optimal (70-100), 2=borderline-high (100-160), 3=high (≥160)"
+    type: derived
+    type_params:
+      expr: |
+        CASE
+          WHEN latest_ldl >= 160 THEN 3
+          WHEN latest_ldl >= 100 THEN 2
+          WHEN latest_ldl >= 70  THEN 1
+          ELSE 0
+        END
+      metrics: [latest_ldl]
+    meta:
+      tier: 2
+      ontology_class: "crv-met:LDL"
+      formula_citation:
+        title: "ACC/AHA cholesterol guidelines"
+
+  - name: cardiovascular_risk_composite
+    label: "Composite Cardiovascular Risk Signal (0-15, CAC-modulated)"
+    description: |
+      Multi-marker CV risk composite. Sums tier scores (LDL + Lp(a) + hs-CRP + MetSyn risk + CAC).
+      A CAC score of zero applies a 0.5x multiplier (~50% reduction) per MESA evidence
+      that zero CAC confers ~5-10y warranty period of very low ASCVD risk. The remaining
+      markers are still surfaced because they identify long-term and pre-clinical risk.
+    type: derived
+    type_params:
+      expr: |
+        (CASE WHEN latest_coronary_calcium_score = 0 THEN 0.5 ELSE 1.0 END)
+        * (cv_risk_cac_tier
+           + cv_risk_lpa_tier
+           + cv_risk_hsCRP_tier
+           + cv_risk_ldl_tier
+           + (CASE WHEN metabolic_syndrome_score >= 3 THEN 3 ELSE 0 END))
+      metrics:
+        - cv_risk_cac_tier
+        - cv_risk_lpa_tier
+        - cv_risk_hsCRP_tier
+        - cv_risk_ldl_tier
+        - metabolic_syndrome_score
+        - latest_coronary_calcium_score
+    meta:
+      tier: 2
+      ontology_class: "crv-cv:CardiovascularRisk_Composite"
+      formula_citation:
+        title: "Custom multi-marker composite — components individually validated, composite is internal"
+        component_evidences:
+          - "crv-cv:Evidence_CAC_MESA"
+          - "crv-cv:Evidence_Lpa_Mendelian_2009"
+          - "crv-cv:Evidence_JUPITER_CRP"
+          - "crv-met:Evidence_NCEP_ATPIII"
+      missing_components: ["systolic_blood_pressure", "smoking_status", "family_history_premature_CAD"]
+      caveats:
+        - "Cannot compute canonical PCE 10-year ASCVD risk without BP and smoking data"
+        - "CAC=0 multiplier reflects MESA evidence; not applicable in patients with diabetes, very high Lp(a), or family history of premature CAD"
+        - "Composite is internal — use validated calculators (PCE, ESC SCORE2) for clinical decisions"

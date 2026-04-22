@@ -1,0 +1,106 @@
+version: 2
+
+###############################################################################
+# Tier 3 Predictive — Weight Trajectory
+#
+# Projects future body weight based on the linear trend of the last 30/90 days
+# of FitDays measurements. This is *descriptive forecasting* — extrapolation of
+# the current rate of change — not a model of intervention response.
+#
+# Strong evidence basis:
+#   - The mathematical operation (linear regression on time-series) is
+#     well-validated for short-horizon weight projection (≤90 days).
+#   - It does NOT predict response to interventions Eduardo hasn't already started.
+###############################################################################
+
+metrics:
+  - name: weight_change_rate_30d
+    label: "Weight Change Rate (30-day, kg/week)"
+    description: |
+      Linear rate of weight change over trailing 30 days, expressed as kg/week.
+      Negative = weight loss. Used as input to projection metrics.
+    type: derived
+    type_params:
+      expr: |
+        (avg_weight_7d - avg_weight_30d) * 7.0 / 23.0
+      metrics: [avg_weight_7d, avg_weight_30d]
+    meta:
+      tier: 3
+      ontology_class: "crv-anth:Weight"
+      catalog_table: "body_composition"
+      unit: "kg/week"
+      formula_type: "linear interpolation"
+      formula_citation:
+        title: "Mathematical operation only — linear interpolation between trailing-window averages, not a published clinical dose-response"
+      caveats:
+        - "Approximation using two trailing-window averages; not full linear regression"
+        - "23 days is the offset between the centers of the 7d and 30d windows"
+
+  - name: projected_weight_in_30d
+    label: "Projected Weight in 30 Days"
+    description: |
+      Linear extrapolation of current rate of weight change.
+      Assumes the trend continues without intervention or plateau effects.
+    type: derived
+    type_params:
+      expr: "avg_weight_7d + (weight_change_rate_30d * 30.0 / 7.0)"
+      metrics: [avg_weight_7d, weight_change_rate_30d]
+    meta:
+      tier: 3
+      ontology_class: "crv-anth:Weight"
+      catalog_table: "body_composition"
+      unit: "kg"
+      formula_type: "linear extrapolation"
+      formula_citation:
+        title: "Mathematical extrapolation of patient's own time-series data — no external dose-response citation"
+      confidence: "moderate"
+      caveats:
+        - "Assumes constant rate of change — does not model plateau or intervention shifts"
+        - "Best accuracy when current trajectory is consistent; deteriorates with high day-to-day variance"
+        - "Prediction window: 30 days. Beyond 60 days confidence drops significantly."
+
+  - name: projected_weight_in_90d
+    label: "Projected Weight in 90 Days"
+    description: "Linear extrapolation 90 days out — wider error bars than 30-day projection"
+    type: derived
+    type_params:
+      expr: "avg_weight_7d + (weight_change_rate_30d * 90.0 / 7.0)"
+      metrics: [avg_weight_7d, weight_change_rate_30d]
+    meta:
+      tier: 3
+      ontology_class: "crv-anth:Weight"
+      catalog_table: "body_composition"
+      unit: "kg"
+      confidence: "low"
+      caveats:
+        - "90-day horizon is at the edge of where simple linear extrapolation works"
+        - "Plateau effect typically appears around 6 months of consistent intervention"
+        - "Use this as a directional signal, not a target commitment"
+
+  - name: weeks_to_target_weight
+    label: "Weeks to Target Weight (at current rate)"
+    description: |
+      How many weeks of the current weight-change rate to reach a target weight.
+      Input parameter: target_weight (kg). Returns NULL if rate is the wrong sign
+      (e.g. target is loss but trajectory is gain).
+    type: derived
+    type_params:
+      expr: |
+        CASE
+          WHEN weight_change_rate_30d = 0 THEN NULL
+          WHEN (target_weight - avg_weight_7d) / weight_change_rate_30d < 0 THEN NULL
+          ELSE (target_weight - avg_weight_7d) / weight_change_rate_30d
+        END
+      metrics: [avg_weight_7d, weight_change_rate_30d]
+    meta:
+      tier: 3
+      catalog_table: "body_composition"
+      unit: "weeks"
+      input_parameters: ["target_weight"]
+      confidence: "moderate"
+      formula_citation:
+        title: "Mathematical solve of linear-extrapolation equation for time-to-target — patient's own data only"
+      caveats:
+        - "Linear extrapolation only — assumes plateau-free continuation of current rate"
+        - "Returns NULL when current trajectory points away from target"
+        - "Real-world weight loss curves are sigmoid, not linear; expect this to overestimate by 30-50% past the first 12 weeks"

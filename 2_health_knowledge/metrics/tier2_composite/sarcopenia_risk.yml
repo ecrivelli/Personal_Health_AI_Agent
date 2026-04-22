@@ -1,0 +1,83 @@
+version: 2
+
+###############################################################################
+# Tier 2 — Sarcopenia Risk (EWGSOP2)
+#
+# European Working Group on Sarcopenia in Older People — 2019 revised consensus.
+# Diagnostic algorithm:
+#   1. CASE FINDING: low muscle strength (e.g., low grip strength, slow chair-rise) → "Probable sarcopenia"
+#   2. CONFIRMATION: low muscle quantity/quality (SMI < 7.0 kg/m² men by BIA) → "Sarcopenia confirmed"
+#   3. SEVERITY: low physical performance (e.g., gait speed < 0.8 m/s) → "Severe sarcopenia"
+#
+# DATA AVAILABILITY:
+#   ✓ SMI from FitDays BIA (body_composition.smi) → confirmation criterion
+#   ✗ Grip strength (NOT MEASURED) → cannot establish "probable sarcopenia"
+#   ✗ Gait speed (NOT MEASURED) → cannot establish severity
+#
+# We provide a BIA-only confirmation signal: "low muscle quantity by BIA."
+# A formal sarcopenia diagnosis requires functional testing.
+###############################################################################
+
+metrics:
+  - name: sarcopenia_smi_status
+    label: "Skeletal Muscle Index Status (Sarcopenia Confirmation)"
+    description: |
+      EWGSOP2 confirmation criterion: SMI < 7.0 kg/m² in men by BIA suggests
+      low muscle quantity. Returns 0 = above threshold (no muscle mass loss),
+      1 = below threshold (muscle quantity criterion met, sarcopenia possible).
+      Does NOT establish full sarcopenia diagnosis — requires grip strength
+      or other functional testing for case finding (step 1 of algorithm).
+    type: derived
+    type_params:
+      expr: "CASE WHEN latest_smi < 7.0 THEN 1 ELSE 0 END"
+      metrics: [latest_smi]
+    meta:
+      tier: 2
+      ontology_class: "crv-msk:SarcopeniaRisk"
+      formula_citation:
+        pmid: "30312372"
+        title: "EWGSOP2 — Cruz-Jentoft et al. 2019, Age and Ageing"
+        ontology_evidence_iri: "crv-anth:Evidence_EWGSOP2_2019"
+      missing_components: ["grip_strength_kg", "chair_rise_test", "gait_speed_m_per_s"]
+      diagnostic_status_when_positive: "low_muscle_quantity_by_BIA (incomplete EWGSOP2)"
+      caveats:
+        - "FitDays BIA is consumer-grade; clinical sarcopenia diagnosis prefers DXA or research-grade BIA"
+        - "EWGSOP2 algorithm requires case finding (functional test) BEFORE confirmation"
+        - "A negative result here does not rule out sarcopenia — could still have low strength"
+
+  - name: sarcopenia_smi_value
+    label: "Latest SMI Value (for clinical interpretation)"
+    description: "Direct SMI value for context; lower = more concerning"
+    type: simple
+    type_params:
+      measure: smi_avg
+    filter: "{{ Dimension('date') }} = (SELECT MAX(date) FROM body_composition WHERE smi IS NOT NULL)"
+    meta:
+      tier: 2
+      ontology_class: "crv-anth:SkeletalMuscleIndex"
+      catalog_table: "body_composition"
+      unit: "kg/m²"
+      threshold_men: 7.0
+
+  - name: sarcopenic_obesity_flag
+    label: "Sarcopenic Obesity Flag"
+    description: |
+      Concurrent sarcopenia (SMI < 7) + obesity (body fat > 25%) — synergistic
+      risk pattern with worse metabolic and CV outcomes than either alone.
+      Returns 1 if both criteria met.
+    type: derived
+    type_params:
+      expr: |
+        CASE WHEN sarcopenia_smi_status = 1
+              AND avg_body_fat_pct_30d > 25
+             THEN 1 ELSE 0 END
+      metrics: [sarcopenia_smi_status, avg_body_fat_pct_30d]
+    meta:
+      tier: 2
+      ontology_class: "crv-anth:SarcopenicObesity"
+      formula_citation:
+        pmid: "30312372"
+        title: "EWGSOP2 + integrative use of body composition"
+        ontology_evidence_iri: "crv-anth:Evidence_EWGSOP2_2019"
+      caveats:
+        - "Body fat % threshold of 25 is not part of formal EWGSOP2 — derived from age/sex norms for men 50+"

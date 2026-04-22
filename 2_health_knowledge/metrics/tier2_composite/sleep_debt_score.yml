@@ -1,0 +1,80 @@
+version: 2
+
+###############################################################################
+# Tier 2 — Sleep Debt Score
+#
+# Composite of two independent sleep-debt drivers:
+#   1. Quantitative sleep deficit  — Garmin sleep deficit minutes accumulated
+#   2. Qualitative sleep debt      — Residual AHI on CPAP therapy (sleep
+#                                    fragmentation despite adequate hours)
+#
+# A user can have plenty of hours in bed but poor restorative quality if
+# CPAP therapy doesn't fully control AHI. This score surfaces both.
+#
+# Each component normalized to a 0-3 tier; sum gives 0-6 sleep debt.
+###############################################################################
+
+metrics:
+  - name: sleep_debt_quantity_tier
+    label: "Sleep Quantity Debt Tier (0-3)"
+    description: "Cumulative 4-week sleep deficit tier: 0=≥0min surplus, 1=0-300min deficit, 2=300-900min, 3=≥900min deficit"
+    type: derived
+    type_params:
+      expr: |
+        CASE
+          WHEN cumulative_sleep_deficit_4w >= 0 THEN 0
+          WHEN cumulative_sleep_deficit_4w >= -300 THEN 1
+          WHEN cumulative_sleep_deficit_4w >= -900 THEN 2
+          ELSE 3
+        END
+      metrics: [cumulative_sleep_deficit_4w]
+    meta:
+      tier: 2
+      catalog_table: "garmin_sleep"
+      formula_citation:
+        title: "Heuristic tiering based on weekly sleep deficit accumulation"
+
+  - name: sleep_debt_quality_tier
+    label: "Sleep Quality Debt Tier (0-3) — CPAP residual AHI"
+    description: "Residual AHI tier on CPAP: 0=well-controlled (<5), 1=marginal (5-10), 2=elevated (10-15), 3=poor control (≥15)"
+    type: derived
+    type_params:
+      expr: |
+        CASE
+          WHEN avg_residual_ahi_30d < 5 THEN 0
+          WHEN avg_residual_ahi_30d < 10 THEN 1
+          WHEN avg_residual_ahi_30d < 15 THEN 2
+          ELSE 3
+        END
+      metrics: [avg_residual_ahi_30d]
+    meta:
+      tier: 2
+      ontology_class: "crv-slp:ResidualAHI"
+      formula_citation:
+        title: "Therapy adequacy thresholds (CPAP titration goals)"
+
+  - name: sleep_debt_score
+    label: "Composite Sleep Debt Score (0-6)"
+    description: |
+      Sum of quantitative and qualitative sleep debt tiers.
+      0-1 = adequate restoration, 2-3 = mild debt, 4-5 = significant debt
+      compromising recovery, 6 = severe debt — likely metabolic and cognitive impact.
+    type: derived
+    type_params:
+      expr: "sleep_debt_quantity_tier + sleep_debt_quality_tier"
+      metrics:
+        - sleep_debt_quantity_tier
+        - sleep_debt_quality_tier
+    meta:
+      tier: 2
+      formula_citation:
+        title: "Custom — combines Garmin quantitative deficit with CPAP residual AHI quality"
+        rationale: "Captures both 'not enough sleep' and 'fragmented sleep despite adequate hours' as independent metabolic risk factors"
+      thresholds:
+        adequate: "0-1"
+        mild_debt: "2-3"
+        significant_debt: "4-5"
+        severe_debt: "6"
+      caveats:
+        - "CPAP residual AHI tier requires therapy data; for non-CPAP users, only the quantity tier applies"
+        - "Subjective sleep quality (e.g. self-reported daytime alertness) is not included"

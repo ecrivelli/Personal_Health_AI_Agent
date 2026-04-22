@@ -1,0 +1,615 @@
+{
+  "_schema_version": "1.0",
+  "_description": "Cache of PubMed articles cited in agent recommendations. Each entry is keyed by PMID.",
+  "_last_updated": "2026-04-18",
+  "_total_articles": 40,
+  "citations": {
+    "39626095": {
+      "pmid": "39626095",
+      "doi": "10.1093/sleep/zsae280",
+      "title": "Glucagon-like peptide-1 receptor agonists for the treatment of obstructive sleep apnea: a meta-analysis",
+      "journal": "Sleep",
+      "year": 2025,
+      "study_type": "meta-analysis",
+      "key_finding": "GLP-1RAs significantly reduced AHI by -9.48 events/hr; tirzepatide more effective than liraglutide (-21.86 vs -5.10). Weight loss of -10.99 kg accompanied.",
+      "relevance": "Eduardo has moderate OSA (AHI 18.1). GLP-1RAs address both obesity and OSA simultaneously.",
+      "clinical_topics": [
+        "osa",
+        "weight_loss",
+        "pharmacotherapy"
+      ]
+    },
+    "38908268": {
+      "pmid": "38908268",
+      "doi": "10.1016/j.smrv.2024.101969",
+      "title": "Weight reduction and the impact on apnea-hypopnea index: A systematic meta-analysis",
+      "journal": "Sleep Medicine Reviews",
+      "year": 2024,
+      "study_type": "systematic-review-meta-analysis",
+      "key_finding": "Weight reduction significantly decreases AHI. Greater weight loss leads to proportionally greater AHI improvement.",
+      "relevance": "Quantifies AHI improvement Eduardo can expect from weight loss. AHI 18.1 could potentially normalize.",
+      "clinical_topics": [
+        "osa",
+        "weight_loss"
+      ]
+    },
+    "39978242": {
+      "pmid": "39978242",
+      "doi": "10.1016/j.sleep.2025.02.003",
+      "title": "Efficacy and safety of GLP-1 receptor agonists in the management of obstructive sleep apnea",
+      "journal": "Sleep",
+      "year": 2025,
+      "study_type": "systematic-review",
+      "key_finding": "GLP-1RAs demonstrate efficacy in reducing OSA severity through weight loss-dependent and potentially independent mechanisms.",
+      "relevance": "Reinforces emerging GLP-1RA evidence base for OSA management in obese men.",
+      "clinical_topics": [
+        "osa",
+        "pharmacotherapy",
+        "weight_loss"
+      ]
+    },
+    "40180826": {
+      "pmid": "40180826",
+      "doi": "10.1016/j.lfs.2025.123555",
+      "title": "Obesity and sleep disorders: A bidirectional relationship",
+      "journal": "Life Sciences",
+      "year": 2025,
+      "study_type": "review",
+      "key_finding": "Obesity and sleep disorders form a bidirectional vicious cycle: OSA disrupts sleep, promotes insulin resistance and weight gain.",
+      "relevance": "Explains Eduardo's interconnected phenotype: moderate OSA + reduced N3 (8.4%) + HOMA-IR 3.3 + visceral fat.",
+      "clinical_topics": [
+        "osa",
+        "insulin_resistance",
+        "visceral_fat",
+        "sleep_architecture"
+      ]
+    },
+    "36863747": {
+      "pmid": "36863747",
+      "doi": "10.1016/j.beem.2023.101758",
+      "title": "Obstructive sleep apnea and metabolic syndrome",
+      "journal": "Best Practice & Research Clinical Endocrinology & Metabolism",
+      "year": 2023,
+      "study_type": "review",
+      "key_finding": "OSA independently associated with metabolic syndrome: insulin resistance, dyslipidemia, visceral adiposity. Treatment partially reverses.",
+      "relevance": "Eduardo has OSA + elevated HOMA-IR + dyslipidemia + visceral fat. OSA treatment may improve all.",
+      "clinical_topics": [
+        "osa",
+        "metabolic_syndrome",
+        "insulin_resistance",
+        "dyslipidemia"
+      ]
+    },
+    "39994225": {
+      "pmid": "39994225",
+      "doi": "10.1186/s12944-025-02490-w",
+      "title": "Association between METS-IR index and obstructive sleep apnea: evidence from NHANES",
+      "journal": "Lipids in Health and Disease",
+      "year": 2025,
+      "study_type": "observational",
+      "key_finding": "METS-IR is significantly associated with OSA prevalence, supporting insulin resistance as key mediator.",
+      "relevance": "Eduardo's HOMA-IR 3.3 and triglycerides suggest insulin resistance exacerbates his OSA.",
+      "clinical_topics": [
+        "osa",
+        "insulin_resistance",
+        "metabolic_syndrome"
+      ]
+    },
+    "34536199": {
+      "pmid": "34536199",
+      "doi": "10.1186/s12970-021-00440-6",
+      "title": "Effect of Resistance Training on Body Fat Percentage, Fat Mass and Visceral Fat: A Systematic Review and Meta-Analysis",
+      "journal": "J Int Soc Sports Nutr",
+      "year": 2021,
+      "study_type": "systematic-review-meta-analysis",
+      "key_finding": "Resistance training significantly reduces body fat%, fat mass, and visceral fat independent of aerobic exercise.",
+      "relevance": "Eduardo does 10-11 gym sessions/month. Confirms RT effective for his visceral fat (7-8) and body fat (20.4%).",
+      "clinical_topics": [
+        "resistance_training",
+        "visceral_fat",
+        "body_composition"
+      ]
+    },
+    "38031812": {
+      "pmid": "38031812",
+      "doi": "10.1186/s13102-023-00779-2",
+      "title": "Effects of various exercise types on visceral adipose tissue in overweight/obesity: a systematic review",
+      "journal": "BMC Sports Sci Med Rehabil",
+      "year": 2023,
+      "study_type": "systematic-review",
+      "key_finding": "Both aerobic and resistance reduce visceral fat; combined training shows strongest effects, even without weight loss.",
+      "relevance": "Eduardo's combined gym+cycling+swimming aligns well. Visceral fat increase (6 to 7) may reflect OSA/sleep factors.",
+      "clinical_topics": [
+        "exercise",
+        "visceral_fat",
+        "body_composition"
+      ]
+    },
+    "40218073": {
+      "pmid": "40218073",
+      "doi": "10.3390/healthcare12050500",
+      "title": "Concurrent Training vs Aerobic or Resistance Training Alone on Body Composition and Cardiometabolic Health",
+      "journal": "Healthcare",
+      "year": 2025,
+      "study_type": "systematic-review",
+      "key_finding": "Concurrent training produces superior body composition and cardiometabolic improvements vs either modality alone.",
+      "relevance": "Validates Eduardo's mixed exercise approach. Concurrent training optimal for fat loss + muscle preservation.",
+      "clinical_topics": [
+        "exercise",
+        "body_composition",
+        "cardiometabolic"
+      ]
+    },
+    "41883415": {
+      "pmid": "41883415",
+      "doi": "10.3389/fnut.2026.1772836",
+      "title": "Optimal dosage of exercise combined with intermittent fasting for body composition and cardiometabolic health",
+      "journal": "Frontiers in Nutrition",
+      "year": 2026,
+      "study_type": "systematic-review-meta-analysis",
+      "key_finding": "Exercise+IF reduces visceral fat, HOMA-IR, lipids. Optimal: 45-60 min/session, 4x/week, 14-30 weeks.",
+      "relevance": "Directly prescriptive for Eduardo. The 45-60 min, 4x/week protocol matches his gym frequency.",
+      "clinical_topics": [
+        "exercise",
+        "intermittent_fasting",
+        "body_composition",
+        "insulin_resistance",
+        "dyslipidemia"
+      ]
+    },
+    "41263784": {
+      "pmid": "41263784",
+      "doi": "10.1152/ajpendo.00327.2025",
+      "title": "Relationship between aerobic fitness and adipose tissue insulin resistance",
+      "journal": "Am J Physiol Endocrinol Metab",
+      "year": 2025,
+      "study_type": "meta-analysis",
+      "key_finding": "Greater aerobic fitness independently improves adipose tissue insulin responsiveness, adjusting for BMI and visceral fat.",
+      "relevance": "Eduardo's cycling and swimming may directly improve adipose insulin sensitivity beyond weight loss effects.",
+      "clinical_topics": [
+        "aerobic_fitness",
+        "insulin_resistance",
+        "visceral_fat"
+      ]
+    },
+    "40052430": {
+      "pmid": "40052430",
+      "doi": "10.1210/clinem/dgaf137",
+      "title": "Approach to the Patient: Low Testosterone Concentrations in Men With Obesity",
+      "journal": "J Clin Endocrinol Metab",
+      "year": 2025,
+      "study_type": "clinical-guideline",
+      "key_finding": "Obesity-related T reduction is pseudo-hypogonadism (low SHBG). Weight loss reverses it. Lifestyle > TRT.",
+      "relevance": "Eduardo's bioavailable T is actually high-normal (289.7). Weight loss, not TRT, is appropriate.",
+      "clinical_topics": [
+        "testosterone",
+        "obesity",
+        "weight_loss"
+      ]
+    },
+    "35834069": {
+      "pmid": "35834069",
+      "doi": "10.1530/REP-21-0449",
+      "title": "Obesity, type 2 diabetes, and testosterone in ageing men",
+      "journal": "Reproduction",
+      "year": 2022,
+      "study_type": "review",
+      "key_finding": "Obesity and T2DM independently lower T via HPA axis disruption and increased aromatase. Bidirectional: low T promotes fat.",
+      "relevance": "Eduardo at 51 with obesity, borderline glucose, HOMA-IR 3.3, DHEA below detection fits HPA disruption pattern.",
+      "clinical_topics": [
+        "testosterone",
+        "obesity",
+        "aging",
+        "insulin_resistance"
+      ]
+    },
+    "34738915": {
+      "pmid": "34738915",
+      "doi": "10.1111/obr.13362",
+      "title": "Effectiveness of testosterone replacement in men with obesity: a systematic review and meta-analysis",
+      "journal": "Obesity Reviews",
+      "year": 2021,
+      "study_type": "systematic-review-meta-analysis",
+      "key_finding": "TRT improves body composition in obese men but lifestyle intervention is first-line for obesity-related low T.",
+      "relevance": "Eduardo's T is not low. Confirms lifestyle (not TRT) is the right approach for his metabolic profile.",
+      "clinical_topics": [
+        "testosterone",
+        "obesity",
+        "body_composition"
+      ]
+    },
+    "35821005": {
+      "pmid": "35821005",
+      "doi": "10.1016/j.jand.2022.06.015",
+      "title": "Medical nutrition therapy in management of adult dyslipidemia: systematic review and meta-analysis",
+      "journal": "J Acad Nutr Diet",
+      "year": 2022,
+      "study_type": "systematic-review-meta-analysis",
+      "key_finding": "Medical nutrition therapy significantly reduces TC, LDL-C, and triglycerides. Diet can achieve 10-15% LDL reduction.",
+      "relevance": "Eduardo's LDL 178 (target <100), TC 235, HDL 39 require aggressive dietary intervention.",
+      "clinical_topics": [
+        "dyslipidemia",
+        "nutrition",
+        "ldl",
+        "hdl"
+      ]
+    },
+    "37478257": {
+      "pmid": "37478257",
+      "doi": "10.3389/fmed.2023.1188866",
+      "title": "Effects of different exercise modalities on lipid profile in elderly: a meta-analysis",
+      "journal": "Frontiers in Medicine",
+      "year": 2023,
+      "study_type": "meta-analysis",
+      "key_finding": "Combined exercise shows most consistent lipid improvements: reduces LDL and TG, increases HDL.",
+      "relevance": "Eduardo's exercise mix aligns with combined modality. Relevant to his low HDL (39) and high LDL (178).",
+      "clinical_topics": [
+        "exercise",
+        "dyslipidemia",
+        "ldl",
+        "hdl"
+      ]
+    },
+    "39180024": {
+      "pmid": "39180024",
+      "doi": "10.1186/s12933-024-02402-3",
+      "title": "Diagnostic and prognostic value of triglyceride glucose index: a comprehensive evaluation",
+      "journal": "Cardiovascular Diabetology",
+      "year": 2024,
+      "study_type": "review",
+      "key_finding": "TyG index predicts cardiovascular events, T2DM, NAFLD. Outperforms HOMA-IR in some contexts.",
+      "relevance": "Eduardo's elevated triglycerides (156) and glucose (100-103) give high TyG, reflecting cardiometabolic risk.",
+      "clinical_topics": [
+        "insulin_resistance",
+        "cardiovascular_risk",
+        "metabolic_syndrome"
+      ]
+    },
+    "41137077": {
+      "pmid": "41137077",
+      "doi": "10.1186/s13098-025-01974-4",
+      "title": "HIIT on cardiometabolic health in diabesity: systematic review and meta-analysis of RCTs",
+      "journal": "Diabetol Metab Syndr",
+      "year": 2025,
+      "study_type": "systematic-review-meta-analysis",
+      "key_finding": "HIIT significantly reduces BMI, waist-hip ratio, fasting glucose, HbA1c, insulin, HOMA-IR, LDL, TG, TC.",
+      "relevance": "Eduardo's profile (overweight, HOMA-IR 3.3, dyslipidemia) matches target population. HIIT could complement his routine.",
+      "clinical_topics": [
+        "hiit",
+        "insulin_resistance",
+        "dyslipidemia",
+        "body_composition"
+      ]
+    },
+    "35189549": {
+      "pmid": "35189549",
+      "doi": "10.1093/sleep/zsac045",
+      "title": "Effects of sleep manipulation on markers of insulin sensitivity: systematic review and meta-analysis",
+      "journal": "Sleep",
+      "year": 2022,
+      "study_type": "systematic-review-meta-analysis",
+      "key_finding": "Sleep restriction and fragmentation significantly worsen insulin sensitivity. Sleep improvement reverses effects.",
+      "relevance": "Eduardo's fragmented sleep (arousals 9.5/hr, N3 8.4%, Epworth 13) likely contributing to HOMA-IR 3.3.",
+      "clinical_topics": [
+        "sleep",
+        "insulin_resistance",
+        "osa"
+      ]
+    },
+    "35176096": {
+      "pmid": "35176096",
+      "doi": "10.1016/j.dld.2022.01.134",
+      "title": "Lifestyle changes in NAFLD: A systematic review and meta-analysis",
+      "journal": "Dig Liver Dis",
+      "year": 2022,
+      "study_type": "systematic-review-meta-analysis",
+      "key_finding": "Diet+exercise significantly reduce ALT, liver fat, and fibrosis in NAFLD. Even 5-7% weight loss helps.",
+      "relevance": "Eduardo's ALT trending down (110 to 41) consistent with lifestyle intervention benefits described here.",
+      "clinical_topics": [
+        "nafld",
+        "liver_enzymes",
+        "weight_loss",
+        "exercise"
+      ]
+    },
+    "40866968": {
+      "pmid": "40866968",
+      "doi": "10.3390/nu17091499",
+      "title": "Mediterranean diet, exercise, and their combination on body composition and NAFLD markers",
+      "journal": "Nutrients",
+      "year": 2025,
+      "study_type": "systematic-review",
+      "key_finding": "Mediterranean diet + exercise produces superior liver enzyme and body composition improvements vs either alone.",
+      "relevance": "Eduardo's liver enzyme trajectory would benefit from Mediterranean diet patterns + existing exercise program.",
+      "clinical_topics": [
+        "nafld",
+        "mediterranean_diet",
+        "exercise",
+        "body_composition"
+      ]
+    },
+    "40675043": {
+      "pmid": "40675043",
+      "doi": "10.1016/j.sleep.2025.05.008",
+      "title": "Comparative efficacy of exercise modalities on sleep architecture in adults with sleep disturbances",
+      "journal": "Sleep",
+      "year": 2025,
+      "study_type": "comparative-study",
+      "key_finding": "Moderate aerobic exercise shows most consistent improvements in slow-wave sleep (N3) and sleep efficiency.",
+      "relevance": "Eduardo's critically low N3 (8.4% vs normal 15-25%). His cycling and swimming may help improve deep sleep.",
+      "clinical_topics": [
+        "sleep_architecture",
+        "exercise",
+        "n3_sleep"
+      ]
+    },
+    "36540196": {
+      "pmid": "36540196",
+      "doi": "10.3390/ijerph192416540",
+      "title": "Different Intensities of Evening Exercise on Sleep in Healthy Adults: Systematic Review and Meta-Analysis",
+      "journal": "Int J Environ Res Public Health",
+      "year": 2022,
+      "study_type": "systematic-review-meta-analysis",
+      "key_finding": "Moderate evening exercise does not impair sleep. High intensity near bedtime can delay sleep onset.",
+      "relevance": "Important for Eduardo's exercise scheduling to avoid worsening his already disrupted sleep.",
+      "clinical_topics": [
+        "exercise_timing",
+        "sleep_quality"
+      ]
+    },
+    "38812084": {
+      "pmid": "38812084",
+      "doi": "10.1093/nutrit/nuae062",
+      "title": "Intermittent fasting as a dietary intervention with potential sexually dimorphic health benefits",
+      "journal": "Nutrition Reviews",
+      "year": 2024,
+      "study_type": "review",
+      "key_finding": "Men show greater body composition and insulin sensitivity improvements from IF than women.",
+      "relevance": "Eduardo as a 51y male may respond particularly well to IF for body composition and insulin sensitivity.",
+      "clinical_topics": [
+        "intermittent_fasting",
+        "body_composition",
+        "insulin_resistance",
+        "sex_differences"
+      ]
+    },
+    "38956175": {
+      "pmid": "38956175",
+      "doi": "10.1016/j.clnu.2024.06.024",
+      "title": "Intermittent fasting on body composition and cardiometabolic health",
+      "journal": "Clinical Nutrition",
+      "year": 2024,
+      "study_type": "systematic-review",
+      "key_finding": "IF reduces weight, fat mass, glucose, insulin, HOMA-IR. Lean mass preserved with adequate protein + resistance training.",
+      "relevance": "Eduardo's muscle mass (75.9 kg) can be protected during IF with his gym program and protein intake.",
+      "clinical_topics": [
+        "intermittent_fasting",
+        "body_composition",
+        "muscle_preservation"
+      ]
+    },
+    "39501676": {
+      "pmid": "39501676",
+      "doi": "10.1016/j.clnesp.2024.10.013",
+      "title": "Longer-term effects of intermittent fasting on body composition and cardiometabolic health",
+      "journal": "Clin Nutr ESPEN",
+      "year": 2024,
+      "study_type": "systematic-review",
+      "key_finding": "Longer-term IF (>12 weeks) sustains body composition and cardiometabolic benefits with better adherence than CR.",
+      "relevance": "IF sustainability data suggests viable long-term strategy for Eduardo's ongoing weight management.",
+      "clinical_topics": [
+        "intermittent_fasting",
+        "long_term_adherence",
+        "cardiometabolic"
+      ]
+    },
+    "35684143": {
+      "pmid": "35684143",
+      "doi": "10.3390/nu14112376",
+      "title": "Effect of Intermittent Fasting on Reproductive Hormone Levels in Females and Males: A Review",
+      "journal": "Nutrients",
+      "year": 2022,
+      "study_type": "review",
+      "key_finding": "IF in men maintains or improves testosterone. SHBG increases with weight loss, normalizing T-SHBG axis.",
+      "relevance": "Eduardo's hormonal profile (elevated bioavailable T, undetectable DHEA) could normalize with IF-mediated weight loss.",
+      "clinical_topics": [
+        "intermittent_fasting",
+        "testosterone",
+        "hormones"
+      ]
+    },
+    "11368702": {
+      "pmid": "11368702",
+      "doi": "10.1001/jama.285.19.2486",
+      "title": "Executive Summary of The Third Report of The National Cholesterol Education Program (NCEP) Expert Panel on Detection, Evaluation, And Treatment of High Blood Cholesterol In Adults (Adult Treatment Panel III)",
+      "journal": "JAMA",
+      "year": 2001,
+      "study_type": "clinical guideline",
+      "key_finding": "Defines the 5-criterion metabolic syndrome diagnosis: ≥3 of abdominal obesity, ↑TG, ↓HDL, ↑BP, ↑fasting glucose.",
+      "relevance": "Foundation for metabolic_syndrome_score Tier 2 metric.",
+      "clinical_topics": [
+        "metabolic_syndrome",
+        "cardiometabolic_risk"
+      ]
+    },
+    "1798888": {
+      "pmid": "1798888",
+      "doi": "10.1093/sleep/14.6.540",
+      "title": "A new method for measuring daytime sleepiness: the Epworth sleepiness scale",
+      "journal": "Sleep",
+      "year": 1991,
+      "study_type": "validation study",
+      "key_finding": "Original validation of the Epworth Sleepiness Scale (ESS) in 180 adults; >10 indicates excessive daytime sleepiness.",
+      "relevance": "Foundation for OSA severity index Tier 2 metric (Epworth component).",
+      "clinical_topics": [
+        "osa",
+        "daytime_sleepiness"
+      ]
+    },
+    "18172212": {
+      "pmid": "18172212",
+      "doi": "10.1073/pnas.0706446105",
+      "title": "Slow-wave sleep and the risk of type 2 diabetes in humans",
+      "journal": "PNAS",
+      "year": 2008,
+      "study_type": "experimental",
+      "key_finding": "Three nights of selective slow-wave sleep (N3) suppression decreased insulin sensitivity by ~25% in healthy young adults, independent of total sleep time.",
+      "relevance": "Justifies the N3 → GrowthHormone → InsulinResistance axis in the ontology.",
+      "clinical_topics": [
+        "sleep_architecture",
+        "insulin_resistance",
+        "n3_sleep"
+      ]
+    },
+    "18997196": {
+      "pmid": "18997196",
+      "doi": "10.1056/NEJMoa0807646",
+      "title": "Rosuvastatin to Prevent Vascular Events in Men and Women with Elevated C-Reactive Protein (JUPITER)",
+      "journal": "NEJM",
+      "year": 2008,
+      "study_type": "RCT",
+      "key_finding": "Rosuvastatin reduced major CV events by 44% in primary prevention with elevated hs-CRP, establishing hs-CRP as an independent CV risk marker.",
+      "relevance": "Foundation for cv_risk_hsCRP_tier in cardiovascular_risk composite.",
+      "clinical_topics": [
+        "cardiovascular_risk",
+        "hsCRP",
+        "inflammation"
+      ]
+    },
+    "20018826": {
+      "pmid": "20018826",
+      "doi": "10.1001/jama.2009.1063",
+      "title": "Genetically elevated lipoprotein(a) and increased risk of myocardial infarction",
+      "journal": "JAMA",
+      "year": 2009,
+      "study_type": "Mendelian randomization",
+      "key_finding": "Genetically elevated Lp(a) causally increases risk of myocardial infarction — establishes Lp(a) as a causal (not just associated) CV risk factor.",
+      "relevance": "Foundation for cv_risk_lpa_tier. Eduardo's Lp(a) = 71 nmol/L is borderline (<75).",
+      "clinical_topics": [
+        "cardiovascular_risk",
+        "lipoprotein_a",
+        "mendelian_randomization"
+      ]
+    },
+    "26031918": {
+      "pmid": "26031918",
+      "doi": "10.1161/CIRCULATIONAHA.114.014391",
+      "title": "Coronary Artery Calcium Score and Risk Classification for Coronary Heart Disease Prediction (MESA)",
+      "journal": "Circulation",
+      "year": 2015,
+      "study_type": "cohort study",
+      "key_finding": "CAC=0 confers a 5-10 year warranty period of very low ASCVD risk regardless of other risk factors. CAC score is a powerful risk reclassifier.",
+      "relevance": "Foundation for cv_risk_cac_tier and the CAC=0 multiplier in cardiovascular_risk_composite. Eduardo's CAC=0 (June 2025).",
+      "clinical_topics": [
+        "cardiovascular_risk",
+        "coronary_calcium",
+        "risk_reclassification"
+      ]
+    },
+    "30312372": {
+      "pmid": "30312372",
+      "doi": "10.1093/ageing/afy169",
+      "title": "Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2)",
+      "journal": "Age and Ageing",
+      "year": 2019,
+      "study_type": "consensus guideline",
+      "key_finding": "Defines sarcopenia via low muscle strength + confirmed low muscle quantity (SMI <7.0 kg/m² men by BIA). Severity via low physical performance.",
+      "relevance": "Foundation for sarcopenia_smi_status Tier 2 metric and the SkeletalMuscleIndex → Sarcopenia axiom.",
+      "clinical_topics": [
+        "sarcopenia",
+        "muscle_mass",
+        "aging"
+      ]
+    },
+    "30342593": {
+      "pmid": "30342593",
+      "doi": "10.1007/s11154-018-9459-y",
+      "title": "Functional hypogonadism in obesity (management review)",
+      "journal": "Reviews in Endocrine and Metabolic Disorders",
+      "year": 2018,
+      "study_type": "narrative review",
+      "key_finding": "Obesity-related secondary hypogonadism in men results from adipose aromatase activity, reduced SHBG, and HPG axis suppression. Reversible with ≥10% weight loss.",
+      "relevance": "Justifies the VisceralFat → Testosterone downregulation axis.",
+      "clinical_topics": [
+        "hypogonadism",
+        "obesity",
+        "testosterone"
+      ]
+    },
+    "32450165": {
+      "pmid": "32450165",
+      "doi": "10.1007/s40520-020-01574-4",
+      "title": "Benefits of resistance training in older adults: a systematic review",
+      "journal": "Aging Clinical and Experimental Research",
+      "year": 2020,
+      "study_type": "network meta-analysis",
+      "key_finding": "Progressive resistance training is the most effective single intervention for muscle mass and strength preservation in adults ≥60.",
+      "relevance": "Justifies the ResistanceTraining → SkeletalMuscleMass upregulation axiom in musculoskeletal.ttl.",
+      "clinical_topics": [
+        "resistance_training",
+        "sarcopenia_prevention",
+        "aging"
+      ]
+    },
+    "37408390": {
+      "pmid": "37408390",
+      "doi": "10.1097/HEP.0000000000000520",
+      "title": "A multi-society Delphi consensus statement on new fatty liver disease nomenclature (MASLD/MASH)",
+      "journal": "Hepatology",
+      "year": 2023,
+      "study_type": "consensus guideline",
+      "key_finding": "Renames NAFLD → MASLD (Metabolic dysfunction-Associated Steatotic Liver Disease). Emphasizes metabolic etiology; weight loss is cornerstone treatment.",
+      "relevance": "Supports NAFLD → ALT axioms in renal_hepatic.ttl and weight_loss → liver enzyme improvements.",
+      "clinical_topics": [
+        "nafld",
+        "masld",
+        "liver",
+        "metabolic_dysfunction"
+      ]
+    },
+    "3899825": {
+      "pmid": "3899825",
+      "title": "Homeostasis model assessment: insulin resistance and beta-cell function from fasting plasma glucose and insulin concentrations in man",
+      "journal": "Diabetologia",
+      "year": 1985,
+      "study_type": "methodology",
+      "key_finding": "Original HOMA model formula: (Insulin × Glucose) / 405 for insulin resistance; (20 × Insulin) / (Glucose − 3.5) for beta-cell function.",
+      "relevance": "Foundation for the HOMA_IR composite score in metabolic.ttl and the latest_homa_ir metric.",
+      "clinical_topics": [
+        "insulin_resistance",
+        "beta_cell_function",
+        "homa"
+      ]
+    },
+    "24222018": {
+      "pmid": "24222018",
+      "doi": "10.1161/01.cir.0000437741.48606.98",
+      "title": "2013 ACC/AHA Guideline on the Assessment of Cardiovascular Risk",
+      "journal": "Circulation",
+      "year": 2013,
+      "study_type": "clinical guideline",
+      "key_finding": "Introduces the Pooled Cohort Equations (PCE) for 10-year ASCVD risk estimation from age, sex, race, lipids, BP, diabetes, smoking.",
+      "relevance": "Foundation for cardiovascular_risk_10yr in cardiovascular.ttl. We cannot compute canonical PCE for Eduardo without BP/smoking data.",
+      "clinical_topics": [
+        "cardiovascular_risk",
+        "pce",
+        "primary_prevention"
+      ]
+    },
+    "34554658": {
+      "pmid": "34554658",
+      "doi": "10.1056/NEJMoa2102953",
+      "title": "New Creatinine- and Cystatin C-Based Equations to Estimate GFR without Race (CKD-EPI 2021)",
+      "journal": "NEJM",
+      "year": 2021,
+      "study_type": "methodology",
+      "key_finding": "Race-free CKD-EPI eGFR equation based on creatinine and cystatin C — now standard in U.S. and Brazilian labs.",
+      "relevance": "Defines the GFR calculation used in Eduardo's lab panels and the crv-rh:GFR class.",
+      "clinical_topics": [
+        "kidney_function",
+        "egfr",
+        "ckd"
+      ]
+    }
+  }
+}

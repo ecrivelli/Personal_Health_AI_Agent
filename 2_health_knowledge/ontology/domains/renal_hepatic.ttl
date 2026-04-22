@@ -1,0 +1,235 @@
+@prefix crv:    <https://crivelli.health/ontology/core#> .
+@prefix crv-rh: <https://crivelli.health/ontology/renal_hepatic#> .
+@prefix crv-met: <https://crivelli.health/ontology/metabolic#> .
+@prefix loinc:  <https://loinc.org/> .
+@prefix sct:    <http://snomed.info/id/> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+
+###############################################################################
+# renal_hepatic.ttl — Renal & hepatic domain
+# Covers: kidney function (creatinine, urea, eGFR, cystatin C, urinalysis),
+#         liver enzymes (ALT, AST, GGT, ALP, bilirubins),
+#         related conditions (CKD, NAFLD/MASLD).
+###############################################################################
+
+<https://crivelli.health/ontology/renal_hepatic>
+    a owl:Ontology ;
+    dct:title "Crivelli Health — Renal & Hepatic Domain" ;
+    owl:imports <https://crivelli.health/ontology/core> ;
+    owl:versionInfo "2.0.0-alpha" ;
+    rdfs:comment "Kidney and liver biomarkers and conditions. NAFLD/MASLD bridges to metabolic.ttl as the hepatic manifestation of metabolic syndrome." .
+
+###############################################################################
+# OBSERVABLES — KIDNEY FUNCTION
+###############################################################################
+
+crv-rh:Creatinine
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Serum Creatinine" ;
+    crv:hasLOINC "2160-0" ;
+    crv:hasUnit "mg/dL" ;
+    crv:hasReferenceRangeLow "0.7"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "1.3"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Creatinina'" .
+
+crv-rh:Urea
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Blood Urea Nitrogen / Urea" ;
+    crv:hasLOINC "3094-0" ;
+    crv:hasUnit "mg/dL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Ureia'" .
+
+crv-rh:UricAcid
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Serum Uric Acid" ;
+    crv:hasLOINC "3084-1" ;
+    crv:hasUnit "mg/dL" ;
+    crv:hasReferenceRangeHigh "7.0"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "5.5"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Ácido Úrico'" ;
+    rdfs:comment "Reference <7.0 mg/dL men. Optimal <5.5 mg/dL — beyond gout risk, hyperuricemia is associated with hypertension, CKD, and metabolic syndrome." .
+
+crv-rh:CystatinC
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Cystatin C" ;
+    crv:hasLOINC "33863-2" ;
+    crv:hasUnit "mg/L" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Cistatina C'" ;
+    rdfs:comment "More accurate eGFR estimate than creatinine in elderly, lean, or muscular individuals." .
+
+crv-rh:GFR
+    a owl:Class ;
+    rdfs:subClassOf crv:CompositeScore ;
+    rdfs:label "Estimated Glomerular Filtration Rate (eGFR)" ;
+    crv:hasLOINC "98979-8" ;
+    crv:hasUnit "mL/min/1.73m²" ;
+    crv:hasReferenceRangeLow "90"^^xsd:decimal ;
+    crv:hasFormulaCitation crv-rh:Evidence_CKDEPI_2021 ;
+    crv:measuredBy "lab_results.value WHERE biomarker IN ('TFG (CKD-EPI)','TFG CKD-EPI 2021')" ;
+    rdfs:comment "Computed via CKD-EPI 2021 (race-free) equation. ≥90 normal, 60-89 mildly decreased, 30-59 CKD, <30 advanced CKD." .
+
+crv-rh:UrinaryCreatinine
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Urinary Creatinine" ;
+    crv:hasLOINC "2161-8" ;
+    crv:hasUnit "g/L" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Creatinina Urinária'" .
+
+crv-rh:Albuminuria
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Urinary Albumin" ;
+    skos:altLabel "Albuminúria"@pt ;
+    crv:hasLOINC "1754-1" ;
+    crv:hasUnit "mg/L" ;
+    crv:hasReferenceRangeHigh "14"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Albuminúria'" ;
+    rdfs:comment "Earliest marker of diabetic and hypertensive nephropathy. Also independent CV risk marker." .
+
+###############################################################################
+# OBSERVABLES — LIVER FUNCTION
+###############################################################################
+
+crv-rh:ALT
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Alanine Aminotransferase (ALT/TGP)" ;
+    skos:altLabel "TGP (ALT)"@pt , "ALT (TGP)"@pt ;
+    crv:hasLOINC "1742-6" ;
+    crv:hasUnit "U/L" ;
+    crv:hasReferenceRangeHigh "55"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "30"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker IN ('TGP (ALT)','ALT (TGP)')" ;
+    rdfs:comment "Hepatocyte-specific. Elevation suggests liver injury — most commonly NAFLD/MASLD in the metabolic context. Optimal <30 U/L (men)." .
+
+crv-rh:AST
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Aspartate Aminotransferase (AST/TGO)" ;
+    skos:altLabel "TGO (AST)"@pt , "AST (TGO)"@pt ;
+    crv:hasLOINC "1920-8" ;
+    crv:hasUnit "U/L" ;
+    crv:hasReferenceRangeHigh "48"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "30"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker IN ('TGO (AST)','AST (TGO)')" ;
+    rdfs:comment "Less liver-specific than ALT (also in muscle, RBCs). AST/ALT ratio >1 raises concern for advanced fibrosis or alcoholic injury." .
+
+crv-rh:GGT
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Gamma-Glutamyl Transferase" ;
+    skos:altLabel "Gama-GT"@pt ;
+    crv:hasLOINC "2324-2" ;
+    crv:hasUnit "U/L" ;
+    crv:hasReferenceRangeHigh "73"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "30"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker IN ('GGT','Gama-GT')" ;
+    rdfs:comment "Sensitive to cholestasis, alcohol, NAFLD. Independent predictor of CV mortality and incident T2DM." .
+
+crv-rh:AlkalinePhosphatase
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Alkaline Phosphatase" ;
+    crv:hasLOINC "6768-6" ;
+    crv:hasUnit "U/L" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Fosfatase Alcalina'" .
+
+crv-rh:TotalBilirubin
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Total Bilirubin" ;
+    crv:hasLOINC "1975-2" ;
+    crv:hasUnit "mg/dL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Bilirrubina Total'" .
+
+crv-rh:DirectBilirubin
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Direct (Conjugated) Bilirubin" ;
+    crv:hasLOINC "1968-7" ;
+    crv:hasUnit "mg/dL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Bilirrubina Direta'" .
+
+###############################################################################
+# CONDITIONS
+###############################################################################
+
+crv-rh:CKD
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Chronic Kidney Disease" ;
+    crv:hasSNOMED "709044004" ;
+    rdfs:comment "Sustained eGFR <60 OR markers of damage (proteinuria, structural abnormalities) for ≥3 months." .
+
+crv-rh:NAFLD
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Non-Alcoholic Fatty Liver Disease (MASLD)" ;
+    crv:hasSNOMED "197321007" ;
+    crv:hasEvidence crv-rh:Evidence_MASLD_2023 ;
+    rdfs:comment "Hepatic steatosis ≥5% without significant alcohol intake. Recently renamed MASLD (Metabolic dysfunction-Associated Steatotic Liver Disease) — emphasizes metabolic etiology." .
+
+crv-rh:NASH
+    a owl:Class ;
+    rdfs:subClassOf crv-rh:NAFLD ;
+    rdfs:label "Non-Alcoholic Steatohepatitis (MASH)" ;
+    crv:hasSNOMED "442685003" ;
+    rdfs:comment "Steatosis with inflammation and hepatocyte injury — progression-prone form of NAFLD." .
+
+crv-rh:Hyperuricemia
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Hyperuricemia" ;
+    crv:hasSNOMED "35885006" ;
+    rdfs:comment "Uric acid >7.0 mg/dL men. Beyond gout, associated with HTN, CKD, metabolic syndrome." .
+
+###############################################################################
+# AXIOMS
+###############################################################################
+
+# Visceral fat → NAFLD
+crv-rh:_axiom_visceralFat_to_NAFLD
+    a owl:Axiom ;
+    owl:annotatedSource crv-rh:NAFLD ;
+    owl:annotatedProperty crv:upregulates ;
+    owl:annotatedTarget crv-rh:ALT ;
+    crv:hasEvidence crv-rh:Evidence_MASLD_2023 ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.85"^^xsd:decimal ;
+    rdfs:comment "Hepatic steatosis with hepatocellular injury elevates ALT (and to lesser extent AST and GGT)." .
+
+# Weight loss → improvement in liver enzymes
+crv-rh:_axiom_weightLoss_to_improvedALT
+    a owl:Axiom ;
+    owl:annotatedSource crv-met:NAFLD ;
+    owl:annotatedProperty crv:downregulates ;
+    owl:annotatedTarget crv-rh:ALT ;
+    crv:hasEvidence crv-rh:Evidence_MASLD_2023 ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.9"^^xsd:decimal ;
+    rdfs:comment "≥7-10% weight loss reverses hepatic steatosis and normalizes liver enzymes in most patients with NAFLD/MASLD." .
+
+###############################################################################
+# EVIDENCE
+###############################################################################
+
+crv-rh:Evidence_CKDEPI_2021
+    a crv:EvidenceItem ;
+    rdfs:label "Inker et al. 2021 — Race-free CKD-EPI eGFR equation" ;
+    crv:hasPMID "34554658" ;
+    rdfs:comment "New eGFR equation eliminating race coefficient. Now standard in U.S. and Brazilian labs." .
+
+crv-rh:Evidence_MASLD_2023
+    a crv:EvidenceItem ;
+    rdfs:label "AASLD/EASL 2023 — MASLD/MASH nomenclature and management" ;
+    crv:hasPMID "37408390" ;
+    rdfs:comment "Multi-society Delphi consensus renaming NAFLD → MASLD and NASH → MASH. Emphasizes metabolic etiology and weight loss as cornerstone treatment." .

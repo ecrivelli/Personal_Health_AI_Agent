@@ -1,0 +1,180 @@
+version: 2
+
+###############################################################################
+# Tier 1 Descriptive Metrics — CPAP Therapy
+# Source: catalog/tables/cpap.yml (cpap_sessions)
+###############################################################################
+
+semantic_models:
+  - name: cpap_sessions_sm
+    description: "Semantic model over cpap_sessions for nightly therapy metrics"
+    model: ref('cpap_sessions')
+    defaults:
+      agg_time_dimension: date
+    entities:
+      - name: session_id
+        type: primary
+        expr: id
+    dimensions:
+      - name: date
+        type: time
+        type_params:
+          time_granularity: day
+    measures:
+      - name: usage_hours_avg
+        agg: average
+        expr: usage_hours
+      - name: usage_hours_sum
+        agg: sum
+        expr: usage_hours
+      - name: ahi_avg
+        agg: average
+        expr: ahi
+      - name: ahi_max
+        agg: max
+        expr: ahi
+      - name: sleep_score_avg
+        agg: average
+        expr: sleep_score
+      - name: leak_95_avg
+        agg: average
+        expr: leak_95_percentile
+      - name: nights_used
+        agg: count
+        expr: id
+      - name: compliant_nights_count
+        agg: sum
+        expr: "CASE WHEN usage_hours >= 4.0 THEN 1 ELSE 0 END"
+
+metrics:
+  # ── USAGE ───────────────────────────────────────────────────────────────
+  - name: avg_cpap_usage_7d
+    label: "Average CPAP Usage (7-day)"
+    description: "Mean nightly CPAP hours over trailing 7 nights"
+    type: simple
+    type_params:
+      measure: usage_hours_avg
+    filter: "{{ Dimension('date') }} >= dateadd('day', -7, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-slp:CPAP_UsageHours"
+      catalog_table: "cpap_sessions"
+      unit: "h/night"
+      target_minimum: 4.0
+
+  - name: avg_cpap_usage_30d
+    label: "Average CPAP Usage (30-day)"
+    type: simple
+    type_params:
+      measure: usage_hours_avg
+    filter: "{{ Dimension('date') }} >= dateadd('day', -30, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-slp:CPAP_UsageHours"
+      catalog_table: "cpap_sessions"
+      unit: "h/night"
+
+  # ── COMPLIANCE (CMS criterion: ≥4h/night for ≥70% of nights over 30d) ──
+  - name: cpap_compliance_pct_30d
+    label: "CPAP Compliance % (30-day)"
+    description: "Percentage of nights in trailing 30 days with usage ≥4h. CMS Medicare adherence standard requires this to be ≥70%."
+    type: derived
+    type_params:
+      expr: "100.0 * compliant_nights_count_30d / nights_used_30d"
+      metrics: [compliant_nights_count_30d, nights_used_30d]
+    meta:
+      tier: 1
+      catalog_table: "cpap_sessions"
+      unit: "%"
+      cms_threshold: 70.0
+
+  - name: compliant_nights_count_30d
+    label: "Compliant Nights Count (30-day)"
+    type: simple
+    type_params:
+      measure: compliant_nights_count
+    filter: "{{ Dimension('date') }} >= dateadd('day', -30, current_date)"
+    meta:
+      tier: 1
+      catalog_table: "cpap_sessions"
+      unit: "nights"
+
+  - name: nights_used_30d
+    label: "Nights with CPAP Use (30-day)"
+    type: simple
+    type_params:
+      measure: nights_used
+    filter: "{{ Dimension('date') }} >= dateadd('day', -30, current_date)"
+    meta:
+      tier: 1
+      catalog_table: "cpap_sessions"
+      unit: "nights"
+
+  # ── RESIDUAL AHI ────────────────────────────────────────────────────────
+  - name: avg_residual_ahi_7d
+    label: "Average Residual AHI (7-day)"
+    description: "Mean residual Apnea-Hypopnea Index on therapy over 7 nights"
+    type: simple
+    type_params:
+      measure: ahi_avg
+    filter: "{{ Dimension('date') }} >= dateadd('day', -7, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-slp:ResidualAHI"
+      catalog_table: "cpap_sessions"
+      unit: "events/h"
+      target_optimal_max: 5.0
+
+  - name: avg_residual_ahi_30d
+    label: "Average Residual AHI (30-day)"
+    type: simple
+    type_params:
+      measure: ahi_avg
+    filter: "{{ Dimension('date') }} >= dateadd('day', -30, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-slp:ResidualAHI"
+      catalog_table: "cpap_sessions"
+      unit: "events/h"
+
+  - name: max_residual_ahi_7d
+    label: "Worst Night AHI (7-day)"
+    description: "Maximum residual AHI in trailing 7 nights — flags positional or mask-fit issues"
+    type: simple
+    type_params:
+      measure: ahi_max
+    filter: "{{ Dimension('date') }} >= dateadd('day', -7, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-slp:ResidualAHI"
+      catalog_table: "cpap_sessions"
+      unit: "events/h"
+
+  # ── SLEEP SCORE ─────────────────────────────────────────────────────────
+  - name: avg_myair_sleep_score_7d
+    label: "Average myAir Sleep Score (7-day)"
+    description: "ResMed myAir composite score: usage(70) + AHI(5) + leak(20) + mask(5)"
+    type: simple
+    type_params:
+      measure: sleep_score_avg
+    filter: "{{ Dimension('date') }} >= dateadd('day', -7, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-slp:CPAP_SleepScore"
+      catalog_table: "cpap_sessions"
+      unit: "score (0-100)"
+
+  # ── LEAK ────────────────────────────────────────────────────────────────
+  - name: avg_leak_95_7d
+    label: "Average 95th-Percentile Leak (7-day)"
+    description: "Mean of nightly 95th-percentile mask leak rate. Above ~24 L/min indicates mask fit problems."
+    type: simple
+    type_params:
+      measure: leak_95_avg
+    filter: "{{ Dimension('date') }} >= dateadd('day', -7, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-slp:CPAP_Leak95"
+      catalog_table: "cpap_sessions"
+      unit: "L/min"
+      mask_fit_threshold: 24.0

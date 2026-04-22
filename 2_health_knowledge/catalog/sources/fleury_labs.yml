@@ -1,0 +1,44 @@
+version: 2
+
+sources:
+  - name: fleury
+    description: |
+      Fleury Lab (São Paulo) PDF reports — laboratory analyses, imaging studies,
+      pulmonary function tests, polysomnography. Each report has a unique
+      'Ficha' (order) number that maps to a collection date.
+      Cleaning step is MANUAL: a human reads the PDF and transcribes values
+      into the corresponding cleaned/*.csv file. Tracked in
+      1_health_data/ingestion_manifest.csv.
+    loader: "Manual PDF download from Fleury patient portal + manual transcription"
+    meta:
+      origin_path: "1_health_data/medical_tests/"
+      ontology_domain: "metabolic, endocrine, cardiovascular, renal_hepatic, hematologic, sleep, musculoskeletal"
+      owner: "Eduardo Crivelli"
+      lab_provider: "Fleury Medicina Diagnóstica (Brazil)"
+      processing_tracker: "1_health_data/ingestion_manifest.csv"
+    freshness:
+      warn_after: { count: 365, period: day }
+      error_after: { count: 730, period: day }
+    tables:
+      - name: lab_pdf_reports
+        description: "Blood/urine laboratory reports (PDFs)"
+        meta:
+          downstream: ["lab_results"]
+          file_pattern: "YYYY_MM_DD_blood_work.pdf"
+          ficha_to_date_mapping:
+            "4602361937": "2025-01-08"
+            "4230018270": "2025-05-13"
+            "4602413362": "2025-08-10"
+            "4230022024": "2026-01-30"
+
+      - name: imaging_pdf_reports
+        description: "Imaging study reports (cardiac CT/echo/Doppler, orthopedic CT/MRI, chest X-ray)"
+        meta:
+          downstream: ["imaging_studies"]
+          file_pattern: "YYYY_MM_DD_{cardiac|orthopedic|coronary_ct|pulmonary_function}_imaging.pdf"
+
+      - name: psg_pdf_reports
+        description: "Polysomnography study reports"
+        meta:
+          downstream: ["sleep_studies"]
+          file_pattern: "YYYY_MM_DD_polysomnography.pdf"

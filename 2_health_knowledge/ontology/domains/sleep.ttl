@@ -1,0 +1,356 @@
+@prefix crv:     <https://crivelli.health/ontology/core#> .
+@prefix crv-slp: <https://crivelli.health/ontology/sleep#> .
+@prefix crv-met: <https://crivelli.health/ontology/metabolic#> .
+@prefix crv-anth: <https://crivelli.health/ontology/anthropometric#> .
+@prefix loinc:   <https://loinc.org/> .
+@prefix sct:     <http://snomed.info/id/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+
+###############################################################################
+#
+# sleep.ttl — Sleep domain ontology
+#
+# Covers: polysomnography findings, sleep architecture, OSA diagnosis,
+#         CPAP therapy, sleep-derived signals from wearables.
+#
+###############################################################################
+
+<https://crivelli.health/ontology/sleep>
+    a owl:Ontology ;
+    dct:title "Crivelli Health — Sleep Domain" ;
+    owl:imports <https://crivelli.health/ontology/core> ;
+    owl:versionInfo "2.0.0-alpha" ;
+    dct:created "2026-04-15"^^xsd:date ;
+    rdfs:comment "Sleep architecture, respiratory events, oxygenation, and CPAP therapy. Covers polysomnography (formal) and wearable-derived (Garmin) sleep signals." .
+
+###############################################################################
+# OBSERVABLES — POLYSOMNOGRAPHY (formal sleep study)
+###############################################################################
+
+crv-slp:AHI
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Apnea-Hypopnea Index" ;
+    skos:altLabel "IAH"@pt ;
+    crv:hasLOINC "82756-2" ;
+    crv:hasUnit "events/h" ;
+    crv:hasReferenceRangeHigh "5"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "5"^^xsd:decimal ;
+    rdfs:comment "Number of apnea + hypopnea events per hour of sleep. <5 normal, 5-15 mild, 15-30 moderate, ≥30 severe OSA." .
+
+crv-slp:ResidualAHI
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Residual AHI on Therapy" ;
+    crv:hasUnit "events/h" ;
+    crv:hasOptimalRangeHigh "5"^^xsd:decimal ;
+    rdfs:comment "AHI measured during CPAP therapy. Therapy goal: <5 events/h. Persistent residual AHI suggests pressure issues, mask leak, or central component." .
+
+crv-slp:SleepEfficiency
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Sleep Efficiency" ;
+    crv:hasUnit "%" ;
+    crv:hasOptimalRangeLow "85"^^xsd:decimal ;
+    rdfs:comment "Total sleep time / time in bed. ≥85% considered good." .
+
+crv-slp:N1_Pct
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "N1 Sleep Percentage" ;
+    crv:hasUnit "%" ;
+    crv:hasReferenceRangeHigh "10"^^xsd:decimal ;
+    rdfs:comment "Lightest non-REM stage. Elevated N1 suggests fragmented sleep." .
+
+crv-slp:N2_Pct
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "N2 Sleep Percentage" ;
+    crv:hasUnit "%" .
+
+crv-slp:N3_Pct
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "N3 Slow-Wave Sleep Percentage" ;
+    crv:hasUnit "%" ;
+    crv:hasOptimalRangeLow "13"^^xsd:decimal ;
+    rdfs:comment "Deep slow-wave sleep. Critical for hormonal recovery (GH release, glucose regulation, memory consolidation). Optimal ≥13%." .
+
+crv-slp:REM_Pct
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "REM Sleep Percentage" ;
+    crv:hasUnit "%" ;
+    crv:hasOptimalRangeLow "20"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "25"^^xsd:decimal .
+
+crv-slp:SpO2_Mean
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Mean Oxygen Saturation During Sleep" ;
+    crv:hasUnit "%" ;
+    crv:hasOptimalRangeLow "94"^^xsd:decimal .
+
+crv-slp:SpO2_Min
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Minimum Oxygen Saturation During Sleep" ;
+    crv:hasUnit "%" ;
+    crv:hasOptimalRangeLow "90"^^xsd:decimal .
+
+crv-slp:TimeBelow90
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Time with SpO2 < 90%" ;
+    crv:hasUnit "%" ;
+    crv:hasOptimalRangeHigh "1"^^xsd:decimal ;
+    rdfs:comment "Percentage of recording time with SpO2 below 90%. Marker of nocturnal hypoxia burden." .
+
+crv-slp:Microarousals_Idx
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Microarousal Index" ;
+    crv:hasUnit "events/h" ;
+    crv:hasReferenceRangeHigh "10"^^xsd:decimal ;
+    rdfs:comment "Brief cortical arousals per hour. Surrogate for sleep fragmentation." .
+
+###############################################################################
+# OBSERVABLES — SUBJECTIVE / SELF-REPORTED
+###############################################################################
+
+crv-slp:EpworthScore
+    a owl:Class ;
+    rdfs:subClassOf crv:CompositeScore ;
+    rdfs:label "Epworth Sleepiness Scale" ;
+    crv:hasUnit "score (0-24)" ;
+    crv:hasReferenceRangeHigh "10"^^xsd:decimal ;
+    crv:hasFormulaCitation crv-slp:Evidence_Epworth_Johns1991 ;
+    rdfs:comment "Validated 8-item self-report measure of daytime sleepiness. >10 indicates excessive daytime sleepiness." .
+
+###############################################################################
+# OBSERVABLES — CPAP THERAPY (ResMed myAir)
+###############################################################################
+
+crv-slp:CPAP_UsageHours
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "CPAP Nightly Usage Hours" ;
+    crv:hasUnit "h" ;
+    crv:hasOptimalRangeLow "4"^^xsd:decimal ;
+    rdfs:comment "Hours of CPAP use per night. CMS adherence threshold: ≥4 h/night for ≥70% of nights over 30 days." .
+
+crv-slp:CPAP_Leak95
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "CPAP 95th Percentile Leak Rate" ;
+    crv:hasUnit "L/min" ;
+    crv:hasReferenceRangeHigh "24"^^xsd:decimal ;
+    rdfs:comment "ResMed threshold: leaks above ~24 L/min indicate mask fit problems." .
+
+crv-slp:CPAP_SleepScore
+    a owl:Class ;
+    rdfs:subClassOf crv:CompositeScore ;
+    rdfs:label "myAir Sleep Score" ;
+    crv:hasUnit "score (0-100)" ;
+    rdfs:comment "ResMed proprietary composite: usage (70) + AHI (5) + leak (20) + mask fit (5)." .
+
+###############################################################################
+# OBSERVABLES — WEARABLE (Garmin)
+###############################################################################
+
+crv-slp:Garmin_SleepDuration
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Garmin Estimated Sleep Duration" ;
+    crv:hasUnit "min" .
+
+crv-slp:Garmin_SleepDeficit
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Garmin Sleep Deficit" ;
+    crv:hasUnit "min" ;
+    rdfs:comment "Garmin computed: actual sleep − sleep need. Negative values = deficit." .
+
+###############################################################################
+# CONDITIONS
+###############################################################################
+
+crv-slp:OSA
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Obstructive Sleep Apnea" ;
+    skos:altLabel "AOS"@pt ;
+    crv:hasSNOMED "78275009" ;
+    rdfs:comment "Repeated upper-airway obstruction during sleep causing apneas/hypopneas, oxygen desaturations, and arousals. Diagnosed by AHI ≥5 with symptoms or ≥15 regardless of symptoms." .
+
+crv-slp:OSA_Mild
+    a owl:Class ;
+    rdfs:subClassOf crv-slp:OSA ;
+    rdfs:label "Mild OSA" ;
+    rdfs:comment "AHI 5 to <15 events/h." .
+
+crv-slp:OSA_Moderate
+    a owl:Class ;
+    rdfs:subClassOf crv-slp:OSA ;
+    rdfs:label "Moderate OSA" ;
+    rdfs:comment "AHI 15 to <30 events/h." .
+
+crv-slp:OSA_Severe
+    a owl:Class ;
+    rdfs:subClassOf crv-slp:OSA ;
+    rdfs:label "Severe OSA" ;
+    rdfs:comment "AHI ≥30 events/h." .
+
+crv-slp:SleepFragmentation
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Sleep Fragmentation" ;
+    rdfs:comment "Excessive arousals causing reduced N3/REM. Independent risk factor for insulin resistance, regardless of total sleep time." .
+
+###############################################################################
+# INTERVENTIONS
+###############################################################################
+
+crv-slp:CPAP
+    a owl:Class ;
+    rdfs:subClassOf crv:DeviceTherapy ;
+    rdfs:label "Continuous Positive Airway Pressure (CPAP)" ;
+    crv:hasSNOMED "229306004" ;
+    crv:treatsCondition crv-slp:OSA ;
+    rdfs:comment "Pneumatic splint preventing upper-airway collapse during sleep. Gold-standard OSA treatment." .
+
+crv-slp:MandibularDevice
+    a owl:Class ;
+    rdfs:subClassOf crv:DeviceTherapy ;
+    rdfs:label "Mandibular Advancement Device" ;
+    crv:hasSNOMED "230058002" ;
+    crv:treatsCondition crv-slp:OSA_Mild .
+
+###############################################################################
+# MECHANISMS
+###############################################################################
+
+crv-slp:UpperAirwayCollapse
+    a crv:DamageMechanism ;
+    rdfs:label "Upper-Airway Collapse" ;
+    rdfs:comment "Pharyngeal soft-tissue collapse during inspiration due to negative intra-luminal pressure. Worsened by visceral/neck adiposity and supine position." .
+
+crv-slp:IntermittentHypoxia
+    a crv:DamageMechanism ;
+    rdfs:label "Intermittent Hypoxia" ;
+    rdfs:comment "Repeated SpO2 desaturations followed by reoxygenation. Drives oxidative stress, sympathetic activation, and endothelial dysfunction." .
+
+crv-slp:SympatheticOveractivation
+    a crv:DamageMechanism ;
+    rdfs:label "Sympathetic Nervous System Overactivation" ;
+    rdfs:comment "Repeated arousals + hypoxia → chronic sympathetic tone elevation → BP rise, glycemic dysregulation, increased CV risk." .
+
+crv-slp:GHReleaseConsolidation
+    a crv:RecoveryMechanism ;
+    rdfs:label "Growth Hormone Release During Slow-Wave Sleep" ;
+    rdfs:comment "~70% of daily GH secretion occurs during N3 sleep. Reduced N3 (e.g., from sleep fragmentation) blunts GH, impairing recovery and insulin sensitivity." .
+
+###############################################################################
+# AXIOMS — MECHANISTIC RELATIONSHIPS
+###############################################################################
+
+# OSA → insulin resistance (cross-domain bridge)
+crv-slp:_axiom_OSA_to_IR
+    a owl:Axiom ;
+    owl:annotatedSource crv-slp:OSA ;
+    owl:annotatedProperty crv:upregulates ;
+    owl:annotatedTarget crv-met:InsulinResistance ;
+    crv:hasMechanism crv-slp:IntermittentHypoxia ;
+    crv:hasMechanism crv-slp:SympatheticOveractivation ;
+    crv:hasEvidence crv-slp:Evidence_OSA_IR_2024 ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.85"^^xsd:decimal ;
+    rdfs:comment "Intermittent hypoxia and sympathetic activation impair peripheral and hepatic insulin sensitivity independent of body weight." .
+
+# Reduced N3 → impaired insulin sensitivity (via GH and sympathetic pathways)
+crv-slp:_axiom_lowN3_to_IR
+    a owl:Axiom ;
+    owl:annotatedSource crv-slp:N3_Pct ;
+    owl:annotatedProperty crv:downregulates ;
+    owl:annotatedTarget crv-met:InsulinResistance ;
+    crv:hasMechanism crv-slp:GHReleaseConsolidation ;
+    crv:hasEvidence crv-slp:Evidence_SWSloss_2008 ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.8"^^xsd:decimal ;
+    rdfs:comment "Tasali 2008: 3 nights of selective slow-wave sleep suppression decreased insulin sensitivity by ~25% in healthy young adults." .
+
+# Visceral fat → OSA severity (cross-domain bridge)
+crv-slp:_axiom_visceralFat_to_OSA
+    a owl:Axiom ;
+    owl:annotatedSource crv-anth:VisceralFat ;
+    owl:annotatedProperty crv:upregulates ;
+    owl:annotatedTarget crv-slp:AHI ;
+    crv:hasMechanism crv-slp:UpperAirwayCollapse ;
+    crv:hasEvidence crv-slp:Evidence_WeightLoss_AHI_2024 ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.85"^^xsd:decimal ;
+    rdfs:comment "Excess upper-body adiposity narrows the pharyngeal airway and reduces functional residual capacity, increasing collapse risk." .
+
+# CPAP → reduces residual AHI
+crv-slp:_axiom_CPAP_treats_OSA
+    a owl:Axiom ;
+    owl:annotatedSource crv-slp:CPAP ;
+    owl:annotatedProperty crv:downregulates ;
+    owl:annotatedTarget crv-slp:ResidualAHI ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.95"^^xsd:decimal ;
+    rdfs:comment "CPAP applied at adequate pressure eliminates ≥90% of obstructive events." .
+
+###############################################################################
+# EVIDENCE — LINKED PUBMED CITATIONS
+###############################################################################
+
+crv-slp:Evidence_Epworth_Johns1991
+    a crv:EvidenceItem ;
+    rdfs:label "Johns 1991 — Epworth Sleepiness Scale" ;
+    crv:hasPMID "1798888" ;
+    rdfs:comment "Original validation of the Epworth Sleepiness Scale in 180 adults." .
+
+crv-slp:Evidence_OSA_IR_2024
+    a crv:EvidenceItem ;
+    rdfs:label "OSA and insulin resistance — recent systematic review" ;
+    rdfs:comment "Reference from existing evidence/citations.json — TODO: link specific PMID after audit of citations file." .
+
+crv-slp:Evidence_SWSloss_2008
+    a crv:EvidenceItem ;
+    rdfs:label "Tasali 2008 — Slow-wave sleep suppression and insulin sensitivity" ;
+    crv:hasPMID "18172212" ;
+    rdfs:comment "PNAS landmark study: selective N3 suppression reduces insulin sensitivity ~25% in young healthy adults, independent of total sleep time." .
+
+crv-slp:Evidence_WeightLoss_AHI_2024
+    a crv:EvidenceItem ;
+    rdfs:label "Weight reduction dose-response with AHI improvement" ;
+    crv:hasPMID "38908268" ;
+    rdfs:comment "Sleep Med Rev 2024. Establishes the dose-response curve between weight loss and AHI reduction. Used as basis for predictive metric in Phase 3." .
+
+###############################################################################
+# DATA LINKAGE
+###############################################################################
+
+crv-slp:AHI                  crv:measuredBy "sleep_studies.ahi" .
+crv-slp:ResidualAHI          crv:measuredBy "cpap_sessions.ahi" .
+crv-slp:SleepEfficiency      crv:measuredBy "sleep_studies.sleep_efficiency_pct" .
+crv-slp:N1_Pct               crv:measuredBy "sleep_studies.n1_pct" .
+crv-slp:N2_Pct               crv:measuredBy "sleep_studies.n2_pct" .
+crv-slp:N3_Pct               crv:measuredBy "sleep_studies.n3_pct" .
+crv-slp:REM_Pct              crv:measuredBy "sleep_studies.rem_pct" .
+crv-slp:SpO2_Mean            crv:measuredBy "sleep_studies.spo2_mean_pct" .
+crv-slp:SpO2_Min             crv:measuredBy "sleep_studies.spo2_min_pct" .
+crv-slp:TimeBelow90          crv:measuredBy "sleep_studies.time_below_90_pct" .
+crv-slp:Microarousals_Idx    crv:measuredBy "sleep_studies.microarousals_per_hour" .
+crv-slp:EpworthScore         crv:measuredBy "sleep_studies.epworth_score" .
+crv-slp:CPAP_UsageHours      crv:measuredBy "cpap_sessions.usage_hours" .
+crv-slp:CPAP_Leak95          crv:measuredBy "cpap_sessions.leak_95_percentile" .
+crv-slp:CPAP_SleepScore      crv:measuredBy "cpap_sessions.sleep_score" .
+crv-slp:Garmin_SleepDuration crv:measuredBy "garmin_sleep.duration_minutes" .
+crv-slp:Garmin_SleepDeficit  crv:measuredBy "garmin_sleep.sleep_deficit_minutes" .

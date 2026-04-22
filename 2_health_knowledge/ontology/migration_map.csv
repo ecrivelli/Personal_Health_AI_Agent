@@ -1,0 +1,128 @@
+graph_node_id,domain,target_iri_or_status,notes
+weight,anthropometric,crv-anth:Weight,Phase 1.5 — DONE — anthropometric domain
+weight_kg,anthropometric,crv-anth:Weight,Same concept as 'weight' — duplicate to deduplicate during migration
+bmi,anthropometric,crv-anth:BMI,Phase 1.5 — DONE
+body_fat_pct,anthropometric,crv-anth:BodyFatPercentage,Phase 1.5 — DONE
+visceral_fat,anthropometric,crv-anth:VisceralFat,Phase 1.5 — DONE
+muscle_mass,anthropometric,crv-anth:MuscleMass,Phase 1.5 — DONE — duplicate of muscle_mass_kg
+muscle_mass_kg,anthropometric,crv-anth:MuscleMass,Phase 1.5 — DONE
+bone_mass,anthropometric,crv-anth:BoneMass,Phase 1.5 — DONE — duplicate of bone_mass_kg
+bone_mass_kg,anthropometric,crv-anth:BoneMass,Phase 1.5 — DONE
+fat_mass_kg,anthropometric,crv-anth:FatMass,Phase 1.5 — DONE
+fat_free_weight_kg,anthropometric,crv-anth:FatFreeMass,Phase 1.5 — DONE
+water_weight_kg,anthropometric,crv-anth:TotalBodyWater,Phase 1.5 — DONE
+body_water_pct,anthropometric,crv-anth:BodyWaterPercentage,Phase 1.5 — DONE
+skeletal_muscle_mass_kg,anthropometric,crv-anth:SkeletalMuscleMass,Phase 1.5 — DONE
+skeletal_muscle_pct,anthropometric,crv-anth:SkeletalMusclePercentage,Phase 1.5 — DONE
+smi,anthropometric,crv-anth:SkeletalMuscleIndex,Phase 1.5 — DONE — used for sarcopenia (EWGSOP2)
+protein_pct,anthropometric,crv-anth:ProteinPercentage,Phase 1.5 — DONE
+subcutaneous_fat,anthropometric,crv-anth:SubcutaneousFat,Phase 1.5 — DONE — duplicate
+subcutaneous_fat_pct,anthropometric,crv-anth:SubcutaneousFatPercentage,Phase 1.5 — DONE
+body_age,anthropometric,crv-anth:MetabolicAge,Phase 1.5 — DONE — proprietary FitDays metric
+body_score,anthropometric,crv-anth:BodyCompositionScore,Phase 1.5 — DONE — proprietary FitDays metric
+bmr,anthropometric,crv-anth:BasalMetabolicRate,Phase 1.5 — DONE — duplicate of bmr_kcal
+bmr_kcal,anthropometric,crv-anth:BasalMetabolicRate,Phase 1.5 — DONE
+seg_fat_left_arm,anthropometric,crv-anth:SegmentalFat_LeftArm,Phase 1.5 — DONE
+seg_fat_right_arm,anthropometric,crv-anth:SegmentalFat_RightArm,Phase 1.5 — DONE
+seg_fat_left_leg,anthropometric,crv-anth:SegmentalFat_LeftLeg,Phase 1.5 — DONE
+seg_fat_right_leg,anthropometric,crv-anth:SegmentalFat_RightLeg,Phase 1.5 — DONE
+seg_fat_trunk,anthropometric,crv-anth:SegmentalFat_Trunk,Phase 1.5 — DONE
+seg_muscle_left_arm,anthropometric,crv-anth:SegmentalMuscle_LeftArm,Phase 1.5 — DONE
+seg_muscle_right_arm,anthropometric,crv-anth:SegmentalMuscle_RightArm,Phase 1.5 — DONE
+seg_muscle_left_leg,anthropometric,crv-anth:SegmentalMuscle_LeftLeg,Phase 1.5 — DONE
+seg_muscle_right_leg,anthropometric,crv-anth:SegmentalMuscle_RightLeg,Phase 1.5 — DONE
+seg_muscle_trunk,anthropometric,crv-anth:SegmentalMuscle_Trunk,Phase 1.5 — DONE
+impedance_left_arm,anthropometric,crv-anth:Impedance_LeftArm,Phase 1.5 — DONE
+impedance_right_arm,anthropometric,crv-anth:Impedance_RightArm,Phase 1.5 — DONE
+impedance_left_leg,anthropometric,crv-anth:Impedance_LeftLeg,Phase 1.5 — DONE
+impedance_right_leg,anthropometric,crv-anth:Impedance_RightLeg,Phase 1.5 — DONE
+impedance_trunk,anthropometric,crv-anth:Impedance_Trunk,Phase 1.5 — DONE
+glucose,metabolic,crv-met:Glucose,Phase 1 — DONE in metabolic.ttl
+hba1c,metabolic,crv-met:HbA1c,Phase 1 — DONE
+insulin,metabolic,crv-met:Insulin,Phase 1 — DONE
+homa_ir,metabolic,crv-met:HOMA_IR,Phase 1 — DONE
+total_cholesterol,metabolic,crv-met:TotalCholesterol,Phase 1 — DONE
+hdl,metabolic,crv-met:HDL,Phase 1 — DONE
+ldl,metabolic,crv-met:LDL,Phase 1 — DONE
+vldl,metabolic,crv-met:VLDL,Phase 1 — DONE
+triglycerides,metabolic,crv-met:Triglycerides,Phase 1 — DONE
+metabolic_syndrome,metabolic,crv-met:MetabolicSyndrome,Phase 1 — DONE
+insulin_resistance,metabolic,crv-met:InsulinResistance,Phase 1 — DONE
+hepatic_steatosis,metabolic,crv-met:NAFLD,Phase 1 — mapped (NAFLD label)
+ahi,sleep,crv-slp:AHI,Phase 1 — DONE
+ahi_severity,sleep,DEPRECATED,Subsumed into OSA subclasses (Mild/Moderate/Severe)
+hypopneas,sleep,STATS_INSTANCE,Per-study count not modeled as ontology class — stays in DB
+obstructive_apneas,sleep,STATS_INSTANCE,Per-study count not modeled as ontology class — stays in DB
+microarousals,sleep,crv-slp:Microarousals_Idx,Phase 1 — DONE (renamed to index)
+microarousals_per_hour,sleep,crv-slp:Microarousals_Idx,Phase 1 — DONE
+n3_pct,sleep,crv-slp:N3_Pct,Phase 1 — DONE
+n3_sleep_pct,sleep,crv-slp:N3_Pct,Duplicate of n3_pct
+rem_pct,sleep,crv-slp:REM_Pct,Phase 1 — DONE
+sleep_duration,sleep,crv-slp:Garmin_SleepDuration,Phase 1 — DONE
+total_sleep_time_min,sleep,crv-slp:Garmin_SleepDuration,Duplicate
+duration_minutes,sleep,crv-slp:Garmin_SleepDuration,Duplicate (Garmin column name)
+sleep_efficiency_pct,sleep,crv-slp:SleepEfficiency,Phase 1 — DONE
+sleep_quality,sleep,DEPRECATED,Garmin qualitative — stays as DB column only
+sleep_deficit_minutes,sleep,crv-slp:Garmin_SleepDeficit,Phase 1 — DONE
+cumulative_sleep_deficit,sleep,DERIVED_METRIC,Becomes a Tier 1 metric not an ontology class
+spo2_mean_pct,sleep,crv-slp:SpO2_Mean,Phase 1 — DONE
+spo2_min_pct,sleep,crv-slp:SpO2_Min,Phase 1 — DONE
+spo2_nadir,sleep,crv-slp:SpO2_Min,Duplicate of spo2_min_pct
+epworth_score,sleep,crv-slp:EpworthScore,Phase 1 — DONE
+daytime_sleepiness,sleep,DEPRECATED,Subjective; subsumed by EpworthScore
+obstructive_sleep_apnea,sleep,crv-slp:OSA,Phase 1 — DONE
+testosterone,endocrine,crv-end:Testosterone,Phase 1.5 — DONE
+free_testosterone,endocrine,crv-end:FreeTestosterone,Phase 1.5 — DONE
+shbg,endocrine,crv-end:SHBG,Phase 1.5 — DONE
+estradiol,endocrine,crv-end:Estradiol,Phase 1.5 — DONE
+lh,endocrine,crv-end:LH,Phase 1.5 — DONE
+fsh,endocrine,crv-end:FSH,Phase 1.5 — DONE
+prolactin,endocrine,crv-end:Prolactin,Phase 1.5 — DONE
+dhea,endocrine,crv-end:DHEA,Phase 1.5 — DONE
+cortisol,endocrine,crv-end:Cortisol,Phase 1.5 — DONE
+igf1,endocrine,crv-end:IGF1,Phase 1.5 — DONE
+growth_hormone,endocrine,crv-end:GrowthHormone,Phase 1.5 — DONE
+ghrelin,endocrine,crv-end:Ghrelin,Phase 1.5 — DONE
+leptin,endocrine,crv-end:Leptin,Phase 1.5 — DONE
+tsh,endocrine,crv-end:TSH,Phase 1.5 — DONE
+t4_livre,endocrine,crv-end:FreeT4,Phase 1.5 — DONE (rename from PT)
+crp,cardiovascular,crv-cv:CRP,Phase 1.6 — DONE — high-sensitivity CRP
+cardiovascular_risk,cardiovascular,crv-cv:CardiovascularRisk_Composite,Phase 1.6 — DONE composite score
+alt,renal_hepatic,crv-rh:ALT,Phase 1.6 — DONE
+ast,renal_hepatic,crv-rh:AST,Phase 1.6 — DONE
+ggt,renal_hepatic,crv-rh:GGT,Phase 1.6 — DONE
+creatinine,renal_hepatic,crv-rh:Creatinine,Phase 1.6 — DONE
+urea,renal_hepatic,crv-rh:Urea,Phase 1.6 — DONE
+uric_acid,renal_hepatic,crv-rh:UricAcid,Phase 1.6 — DONE
+gfr,renal_hepatic,crv-rh:GFR,Phase 1.6 — DONE
+ck,musculoskeletal,crv-msk:CreatineKinase,Phase 1.7 — DONE
+sarcopenia_risk,musculoskeletal,crv-msk:SarcopeniaRisk,Phase 1.7 — DONE composite (EWGSOP2)
+iron,hematologic,crv-hem:Iron,Phase 1.7 — DONE
+ferritin,hematologic,crv-hem:Ferritin,Phase 1.7 — DONE
+vitamin_b12,hematologic,crv-hem:VitaminB12,Phase 1.7 — DONE
+vitamin_d,endocrine,crv-end:VitaminD,Phase 1.5 — DONE — fits endocrine (steroid hormone)
+magnesium,hematologic,crv-hem:Magnesium,Phase 1.7 — DONE
+zinc,hematologic,crv-hem:Zinc,Phase 1.7 — DONE
+flagged_biomarker_count,N/A,DERIVED_METRIC,Tier 1 metric not ontology class
+latest_biomarker_value,N/A,DERIVED_METRIC,Tier 1 metric not ontology class
+weekly_steps,N/A,STATS_INSTANCE,Stays as DB column; metric tier 1
+avg_weekly_steps,N/A,DERIVED_METRIC,Tier 1 metric
+floors_climbed,N/A,STATS_INSTANCE,Stays as DB column
+cardio_exercise,intervention,crv:Behavioral instance (cardio),Generic — refine in Phase 1.6 — DONE
+resistance_training,intervention,crv:Behavioral instance (resistance),Generic — refine in Phase 1.6 — DONE
+pilates,intervention,crv:Behavioral instance (pilates),Generic — refine in Phase 1.6 — DONE
+cardio_minutes_per_month,N/A,DERIVED_METRIC,Tier 1 metric
+cardio_sessions_per_month,N/A,DERIVED_METRIC,Tier 1 metric
+resistance_sessions_per_month,N/A,DERIVED_METRIC,Tier 1 metric
+recovery_status,DEPRECATED,DEPRECATED,Garmin proprietary — keep as DB column
+overtraining,DEPRECATED,DEPRECATED,Vague concept — replace with specific markers (CK + RHR + sleep)
+stress_level,N/A,STATS_INSTANCE,Garmin column; metric tier 1 derived
+avg_stress_score,N/A,DERIVED_METRIC,Tier 1 metric
+avg_sleep_score,N/A,DERIVED_METRIC,Tier 1 metric (already exists)
+avg_weight_7d,N/A,DERIVED_METRIC,Tier 1 metric (already exists)
+avg_body_fat_pct,N/A,DERIVED_METRIC,Tier 1 metric
+avg_visceral_fat,N/A,DERIVED_METRIC,Tier 1 metric
+avg_bmr,N/A,DERIVED_METRIC,Tier 1 metric
+avg_body_score,N/A,DERIVED_METRIC,Tier 1 metric
+fat_mass_change_kg,N/A,DERIVED_METRIC,Tier 1 metric
+muscle_mass_change_kg,N/A,DERIVED_METRIC,Tier 1 metric

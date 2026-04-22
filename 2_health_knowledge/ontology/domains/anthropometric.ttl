@@ -1,0 +1,249 @@
+@prefix crv:      <https://crivelli.health/ontology/core#> .
+@prefix crv-anth: <https://crivelli.health/ontology/anthropometric#> .
+@prefix loinc:    <https://loinc.org/> .
+@prefix sct:      <http://snomed.info/id/> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:      <http://purl.org/dc/terms/> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+
+###############################################################################
+# anthropometric.ttl — Anthropometric & body composition domain
+# Covers: weight, BMI, BIA-derived body composition (FitDays scale), segmental
+#         analysis, sarcopenia indices, obesity classification.
+###############################################################################
+
+<https://crivelli.health/ontology/anthropometric>
+    a owl:Ontology ;
+    dct:title "Crivelli Health — Anthropometric Domain" ;
+    owl:imports <https://crivelli.health/ontology/core> ;
+    owl:versionInfo "2.0.0-alpha" ;
+    rdfs:comment "Body composition derived from FitDays bioimpedance scale (~109 measurements). Includes whole-body, segmental, and impedance signals." .
+
+###############################################################################
+# OBSERVABLES — WHOLE-BODY ANTHROPOMETRY
+###############################################################################
+
+crv-anth:Weight
+    a owl:Class ;
+    rdfs:subClassOf crv:AnthropometricMeasure ;
+    rdfs:label "Body Weight" ;
+    skos:altLabel "Peso"@pt ;
+    crv:hasLOINC "29463-7" ;
+    crv:hasUnit "kg" ;
+    crv:measuredBy "body_composition.weight_kg" .
+
+crv-anth:Height
+    a owl:Class ;
+    rdfs:subClassOf crv:AnthropometricMeasure ;
+    rdfs:label "Standing Height" ;
+    crv:hasLOINC "8302-2" ;
+    crv:hasUnit "cm" ;
+    crv:measuredBy "patient_profile.height_cm" .
+
+crv-anth:BMI
+    a owl:Class ;
+    rdfs:subClassOf crv:CompositeScore ;
+    rdfs:label "Body Mass Index" ;
+    crv:hasLOINC "39156-5" ;
+    crv:hasUnit "kg/m²" ;
+    crv:hasReferenceRangeLow "18.5"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "24.9"^^xsd:decimal ;
+    crv:measuredBy "body_composition.bmi" ;
+    rdfs:comment "Weight / height². WHO: <18.5 underweight, 18.5-24.9 normal, 25-29.9 overweight, ≥30 obese." .
+
+###############################################################################
+# OBSERVABLES — BODY COMPOSITION (BIA-derived)
+###############################################################################
+
+crv-anth:BodyFatPercentage
+    a owl:Class ;
+    rdfs:subClassOf crv:AnthropometricMeasure ;
+    rdfs:label "Body Fat Percentage" ;
+    skos:altLabel "Gordura Corporal"@pt ;
+    crv:hasLOINC "41982-0" ;
+    crv:hasUnit "%" ;
+    crv:hasOptimalRangeHigh "20"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "25"^^xsd:decimal ;
+    crv:measuredBy "body_composition.body_fat_pct" ;
+    rdfs:comment "Total body fat as % of weight. Men 50+: <20% optimal, 20-25% acceptable, >25% elevated." .
+
+crv-anth:VisceralFat
+    a owl:Class ;
+    rdfs:subClassOf crv:AnthropometricMeasure ;
+    rdfs:label "Visceral Fat Level" ;
+    crv:hasUnit "level (1-59 FitDays scale)" ;
+    crv:hasOptimalRangeHigh "9"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "12"^^xsd:decimal ;
+    crv:measuredBy "body_composition.visceral_fat" ;
+    rdfs:comment "FitDays proprietary index for intra-abdominal adiposity. Levels 1-9 healthy, 10-14 elevated, ≥15 high." .
+
+crv-anth:SubcutaneousFatPercentage
+    a owl:Class ;
+    rdfs:subClassOf crv:AnthropometricMeasure ;
+    rdfs:label "Subcutaneous Fat Percentage" ;
+    crv:hasUnit "%" ;
+    crv:measuredBy "body_composition.subcutaneous_fat_pct" .
+
+crv-anth:MuscleMass
+    a owl:Class ;
+    rdfs:subClassOf crv:AnthropometricMeasure ;
+    rdfs:label "Total Muscle Mass" ;
+    crv:hasUnit "kg" ;
+    crv:measuredBy "body_composition.muscle_mass_kg" .
+
+crv-anth:SkeletalMuscleMass
+    a owl:Class ;
+    rdfs:subClassOf crv:AnthropometricMeasure ;
+    rdfs:label "Skeletal Muscle Mass" ;
+    crv:hasUnit "kg" ;
+    crv:measuredBy "body_composition.skeletal_muscle_mass_kg" .
+
+crv-anth:SkeletalMusclePercentage
+    a owl:Class ;
+    rdfs:subClassOf crv:AnthropometricMeasure ;
+    rdfs:label "Skeletal Muscle Percentage" ;
+    crv:hasUnit "%" ;
+    crv:measuredBy "body_composition.skeletal_muscle_pct" .
+
+crv-anth:SkeletalMuscleIndex
+    a owl:Class ;
+    rdfs:subClassOf crv:CompositeScore ;
+    rdfs:label "Skeletal Muscle Index (SMI)" ;
+    crv:hasUnit "kg/m²" ;
+    crv:hasOptimalRangeLow "7.0"^^xsd:decimal ;
+    crv:hasFormulaCitation crv-anth:Evidence_EWGSOP2_2019 ;
+    crv:measuredBy "body_composition.smi" ;
+    rdfs:comment "Skeletal muscle mass / height². Sarcopenia threshold (men, EWGSOP2): SMI < 7.0 kg/m² by BIA." .
+
+crv-anth:FatMass
+    a owl:Class ;
+    rdfs:subClassOf crv:AnthropometricMeasure ;
+    rdfs:label "Fat Mass" ;
+    crv:hasUnit "kg" ;
+    crv:measuredBy "body_composition.fat_mass_kg" .
+
+crv-anth:FatFreeMass
+    a owl:Class ;
+    rdfs:subClassOf crv:AnthropometricMeasure ;
+    rdfs:label "Fat-Free Mass" ;
+    crv:hasUnit "kg" ;
+    crv:measuredBy "body_composition.fat_free_weight_kg" .
+
+crv-anth:TotalBodyWater
+    a owl:Class ;
+    rdfs:subClassOf crv:AnthropometricMeasure ;
+    rdfs:label "Total Body Water" ;
+    crv:hasUnit "kg" ;
+    crv:measuredBy "body_composition.water_weight_kg" .
+
+crv-anth:BodyWaterPercentage
+    a owl:Class ;
+    rdfs:subClassOf crv:AnthropometricMeasure ;
+    rdfs:label "Body Water Percentage" ;
+    crv:hasUnit "%" ;
+    crv:hasReferenceRangeLow "50"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "65"^^xsd:decimal ;
+    crv:measuredBy "body_composition.body_water_pct" .
+
+crv-anth:BoneMass
+    a owl:Class ;
+    rdfs:subClassOf crv:AnthropometricMeasure ;
+    rdfs:label "Bone Mass" ;
+    crv:hasUnit "kg" ;
+    crv:measuredBy "body_composition.bone_mass_kg" .
+
+crv-anth:ProteinPercentage
+    a owl:Class ;
+    rdfs:subClassOf crv:AnthropometricMeasure ;
+    rdfs:label "Protein Percentage" ;
+    crv:hasUnit "%" ;
+    crv:measuredBy "body_composition.protein_pct" .
+
+crv-anth:BasalMetabolicRate
+    a owl:Class ;
+    rdfs:subClassOf crv:CompositeScore ;
+    rdfs:label "Basal Metabolic Rate (BMR)" ;
+    crv:hasUnit "kcal/day" ;
+    crv:measuredBy "body_composition.bmr_kcal" ;
+    rdfs:comment "Estimated resting energy expenditure. FitDays uses Mifflin-St Jeor or proprietary formula." .
+
+crv-anth:MetabolicAge
+    a owl:Class ;
+    rdfs:subClassOf crv:CompositeScore ;
+    rdfs:label "Metabolic Age (proprietary)" ;
+    crv:hasUnit "years" ;
+    crv:measuredBy "body_composition.body_age" ;
+    rdfs:comment "FitDays proprietary index. Compares user's BMR/composition to age-norm averages. No clinical validation." .
+
+crv-anth:BodyCompositionScore
+    a owl:Class ;
+    rdfs:subClassOf crv:CompositeScore ;
+    rdfs:label "Body Score (proprietary)" ;
+    crv:hasUnit "score (0-100)" ;
+    crv:measuredBy "body_composition.body_score" ;
+    rdfs:comment "FitDays proprietary composite. No clinical validation." .
+
+###############################################################################
+# OBSERVABLES — SEGMENTAL ANALYSIS (5-segment BIA)
+###############################################################################
+
+crv-anth:SegmentalFat_LeftArm    a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Segmental Fat — Left Arm" ; crv:hasUnit "%" ; crv:measuredBy "body_composition.seg_fat_left_arm" .
+crv-anth:SegmentalFat_RightArm   a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Segmental Fat — Right Arm" ; crv:hasUnit "%" ; crv:measuredBy "body_composition.seg_fat_right_arm" .
+crv-anth:SegmentalFat_LeftLeg    a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Segmental Fat — Left Leg" ; crv:hasUnit "%" ; crv:measuredBy "body_composition.seg_fat_left_leg" .
+crv-anth:SegmentalFat_RightLeg   a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Segmental Fat — Right Leg" ; crv:hasUnit "%" ; crv:measuredBy "body_composition.seg_fat_right_leg" .
+crv-anth:SegmentalFat_Trunk      a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Segmental Fat — Trunk" ; crv:hasUnit "%" ; crv:measuredBy "body_composition.seg_fat_trunk" .
+
+crv-anth:SegmentalMuscle_LeftArm    a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Segmental Muscle — Left Arm" ; crv:hasUnit "%" ; crv:measuredBy "body_composition.seg_muscle_left_arm" .
+crv-anth:SegmentalMuscle_RightArm   a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Segmental Muscle — Right Arm" ; crv:hasUnit "%" ; crv:measuredBy "body_composition.seg_muscle_right_arm" .
+crv-anth:SegmentalMuscle_LeftLeg    a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Segmental Muscle — Left Leg" ; crv:hasUnit "%" ; crv:measuredBy "body_composition.seg_muscle_left_leg" .
+crv-anth:SegmentalMuscle_RightLeg   a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Segmental Muscle — Right Leg" ; crv:hasUnit "%" ; crv:measuredBy "body_composition.seg_muscle_right_leg" .
+crv-anth:SegmentalMuscle_Trunk      a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Segmental Muscle — Trunk" ; crv:hasUnit "%" ; crv:measuredBy "body_composition.seg_muscle_trunk" .
+
+crv-anth:Impedance_LeftArm    a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Bioelectrical Impedance — Left Arm" ; crv:hasUnit "Ω" ; crv:measuredBy "body_composition.impedance_left_arm" .
+crv-anth:Impedance_RightArm   a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Bioelectrical Impedance — Right Arm" ; crv:hasUnit "Ω" ; crv:measuredBy "body_composition.impedance_right_arm" .
+crv-anth:Impedance_LeftLeg    a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Bioelectrical Impedance — Left Leg" ; crv:hasUnit "Ω" ; crv:measuredBy "body_composition.impedance_left_leg" .
+crv-anth:Impedance_RightLeg   a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Bioelectrical Impedance — Right Leg" ; crv:hasUnit "Ω" ; crv:measuredBy "body_composition.impedance_right_leg" .
+crv-anth:Impedance_Trunk      a owl:Class ; rdfs:subClassOf crv:AnthropometricMeasure ; rdfs:label "Bioelectrical Impedance — Trunk" ; crv:hasUnit "Ω" ; crv:measuredBy "body_composition.impedance_trunk" .
+
+###############################################################################
+# CONDITIONS
+###############################################################################
+
+crv-anth:Overweight
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Overweight" ;
+    crv:hasSNOMED "238131007" ;
+    rdfs:comment "BMI 25.0-29.9 kg/m²." .
+
+crv-anth:Obesity
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Obesity" ;
+    crv:hasSNOMED "414916001" ;
+    rdfs:comment "BMI ≥ 30 kg/m²." .
+
+crv-anth:CentralObesity
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Central (Visceral) Obesity" ;
+    crv:hasSNOMED "236886002" ;
+    rdfs:comment "Excess intra-abdominal fat. Component of metabolic syndrome." .
+
+crv-anth:SarcopenicObesity
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Sarcopenic Obesity" ;
+    rdfs:comment "Concurrent obesity (high BF%) and sarcopenia (low SMI). Particularly risky in men 50+ — independently associated with mortality, frailty, and metabolic dysfunction." .
+
+###############################################################################
+# EVIDENCE
+###############################################################################
+
+crv-anth:Evidence_EWGSOP2_2019
+    a crv:EvidenceItem ;
+    rdfs:label "EWGSOP2 — European Working Group on Sarcopenia in Older People (2019)" ;
+    crv:hasPMID "30312372" ;
+    rdfs:comment "Cruz-Jentoft et al. Sarcopenia: revised European consensus on definition and diagnosis. Defines SMI thresholds for men and women using BIA and DXA." .

@@ -1,0 +1,1149 @@
+# ============================================================
+# OSI — Open Semantic Interchange v1.0
+# Eduardo Crivelli Personal Health Semantic Model
+# Compatible with: dbt MetricFlow, Snowflake Cortex, Tableau,
+#                  Looker, Omni, and any OSI-compliant tool.
+# License: Apache 2.0
+# ============================================================
+
+semantic_model:
+  name: "eduardo_health"
+  version: "1.0"
+  description: >
+    Personal integrative health tracking for Eduardo Crivelli — body composition
+    (FitDays BIA scale), physical activity and sleep (Garmin Connect), laboratory
+    biomarkers (Fleury Labs), and polysomnography studies. Optimised for clinical
+    weight management and cardiometabolic risk reduction in a man in his early 50s.
+
+  # ─────────────────────────────────────────────────────────────
+  # AI CONTEXT
+  # This section is NEW — it does not exist in any current file.
+  # It replaces the dispersed knowledge previously encoded in:
+  #   • knowledge_graph/graph.json  (nodes + edges)
+  #   • knowledge_graph/correlations.json  (Pearson r values)
+  #   • config/reference_ranges.json  (optimal ranges)
+  # It provides a single natural-language briefing for any AI
+  # agent that consumes this semantic model.
+  # ─────────────────────────────────────────────────────────────
+  ai_context:
+    instructions: |
+      PATIENT CONTEXT
+      Eduardo Crivelli is a Brazilian man in his early 50s pursuing weight loss
+      and cardiometabolic risk reduction. Primary clinical goals:
+        • Reduce body fat from ~19 % to 15–17 %
+        • Reduce visceral fat from level 6 to ≤ 5
+        • Preserve or grow muscle mass (anti-sarcopenia; target ≥ 75 kg)
+        • Biological age trending 1 year below chronological — protect this
+
+      ACTIVE CLINICAL DIAGNOSES
+        • Obstructive sleep apnea (OSA) — severity from polysomnography records.
+          OSA chronically elevates cortisol, impairs insulin sensitivity, and
+          promotes visceral fat accumulation. Always cross-reference sleep_studies
+          AHI when interpreting body composition or stress metrics.
+
+      KEY PHYSIOLOGICAL RELATIONSHIPS (from knowledge graph — 129 edges)
+      These are the strongest evidence-backed relationships relevant to this patient:
+
+      ### BEGIN_AUTOGEN: physiological_relationships ###
+      KEY PHYSIOLOGICAL RELATIONSHIPS
+      (auto-generated from knowledge_graph/graph.json — 129 edges)
+
+        [STRONG EVIDENCE]
+        • Total body weight
+          → Body Mass Index (→), Obstructive sleep apnea (+), Metabolic syndrome risk (+)
+          [BMI = weight / height²]
+        • Fasting blood glucose
+          → Insulin resistance index (→), Metabolic syndrome risk (+)
+          [HOMA-IR = (glucose × insulin) / 405]
+        • Fasting insulin
+          → Insulin resistance index (→)
+          [HOMA-IR = (glucose × insulin) / 405]
+        • Obstructive sleep apnea (diagnosed moderate,
+          → ahi (→), Sleep fragmentation index (+), spo2 nadir (−), daytime sleepiness (+)
+            Insulin resistance syndrome (+), Metabolic syndrome risk (+)
+            Cardiovascular risk profile (+), Deep (−), Morning cortisol (+)
+            Leptin — satiety hormone (−), Total testosterone (−), C-reactive protein (+)
+            Ghrelin — hunger hormone (+)
+          [AHI is the diagnostic severity index for OSA]
+        • Gym/resistance training
+          → Sarcopenia (−), Total muscle mass (+), Creatine kinase (+)
+            Skeletal muscle percentage (+), Basal metabolic rate (+), Bone mass (+)
+            Insulin-like Growth Factor 1 (+), Fasting insulin (−), Total testosterone (+)
+            Serum creatinine (+)
+          [Primary intervention against age-related muscle loss]
+        • Insulin resistance index
+          → Insulin resistance syndrome (→)
+          [Direct measure of insulin resistance]
+        • Hemoglobin A1c (3-month glucose average)
+          → Fasting blood glucose (→)
+          [HbA1c reflects 3-month average glucose]
+        • Triglycerides
+          → VLDL cholesterol (→), Cardiovascular risk profile (+), Metabolic syndrome risk (+)
+          [VLDL carries triglycerides]
+        • Total testosterone
+          → Luteinizing hormone (−), Follicle-stimulating hormone (−), Total muscle mass (+)
+            Visceral fat level (−), Body fat percentage (−), Estradiol (→)
+            Basal metabolic rate (+), HDL cholesterol (~)
+          [Exogenous T suppresses LH via negative feedback]
+        • Serum creatinine
+          → Glomerular filtration rate (~)
+          [Higher creatinine = lower GFR]
+        • Excessive daytime sleepiness affecting energy
+          → Epworth Sleepiness Scale (→), Weekly total steps (−), Cardio exercise (−)
+          [Epworth score is the standard subjective measure of daytime sleepiness]
+        • Body fat percentage
+          → Subcutaneous fat percentage (∈), Obstructive sleep apnea (+), Estradiol (+)
+            Total body weight (+), Sex hormone binding globulin (−), C-reactive protein (+)
+          [Subcutaneous fat is largest fat depot]
+        • Cardio exercise (running, cycling, swimming)
+          → Visceral fat level (−), Cardiovascular risk profile (−), Body fat percentage (−)
+            HDL cholesterol (+), Triglycerides (−), Total body weight (−), ahi (−)
+            C-reactive protein (−)
+          [Cardio preferentially reduces visceral adipose tissue]
+        • Average sleep quality score
+          → Physical recovery status (+), Morning cortisol (~), Total testosterone (+)
+            Insulin resistance index (~), Total body weight (~), C-reactive protein (~)
+            Creatine kinase (~)
+          [Sleep is primary recovery mechanism]
+        • Average stress score
+          → Morning cortisol (+), Average sleep quality score (−), Visceral fat level (+)
+            Insulin resistance index (+)
+          [Psychological stress activates HPA axis]
+        • LDL cholesterol
+          → Cardiovascular risk profile (+)
+          [Primary atherogenic lipoprotein]
+        • Sex hormone binding globulin
+          → Free testosterone (−)
+          [SHBG binds testosterone reducing free fraction]
+        • Serum iron
+          → Ferritin (∈)
+          [Ferritin reflects iron stores]
+        • Insulin resistance syndrome
+          → Metabolic syndrome risk (∈), Visceral fat level (+), Triglycerides (+)
+            Fatty liver disease risk (+), HDL cholesterol (−)
+          [Core component of metabolic syndrome]
+        • Deep/slow-wave sleep percentage (N3)
+          → growth hormone (+), Physical recovery status (+), Morning cortisol (−)
+          [70-80% of daily GH secretion occurs during N3 slow-wave sleep]
+        • Visceral fat level
+          → Insulin resistance syndrome (+), Cardiovascular risk profile (+)
+            Fatty liver disease risk (+), Metabolic syndrome risk (+)
+            Obstructive sleep apnea (+), C-reactive protein (+)
+          [Visceral fat secretes inflammatory cytokines]
+        • Total muscle mass
+          → Basal metabolic rate (+), Total body weight (+), Serum creatinine (+)
+          [Muscle is metabolically active tissue]
+        • Total cholesterol
+          → LDL cholesterol (∈)
+          [Total = LDL + HDL + VLDL]
+        • Morning cortisol
+          → Visceral fat level (+), Total muscle mass (−), Insulin resistance index (+)
+            Fasting blood glucose (+), Total testosterone (−)
+          [Cortisol promotes visceral fat storage]
+        • Free T4
+          → Basal metabolic rate (+), Total body weight (~)
+          [Free T4 directly drives metabolic rate]
+        • Body water percentage
+          → Total muscle mass (~)
+          [Muscle tissue is ~75% water]
+        • Average sleep duration
+          → Average sleep quality score (+), Morning cortisol (~)
+          [Adequate duration necessary for quality sleep]
+        • HDL cholesterol
+          → Cardiovascular risk profile (−), Metabolic syndrome risk (+)
+          [Reverse cholesterol transport]
+        • Thyroid stimulating hormone
+          → Basal metabolic rate (~)
+          [Thyroid hormones regulate metabolic rate]
+        • Creatine kinase (muscle damage)
+          → Overtraining syndrome (→), Physical recovery status (~)
+          [Very high CK suggests excessive muscle damage]
+        • Insulin-like Growth Factor 1
+          → Total muscle mass (+), Bone mass (+)
+          [IGF-1 promotes muscle anabolism]
+        • C-reactive protein (ultrasensitive)
+          → Cardiovascular risk profile (+)
+          [Inflammatory marker for CVD risk]
+        • 25-OH Vitamin D
+          → Bone mass (+), Total testosterone (+), Insulin resistance syndrome (~)
+          [Essential for calcium absorption and bone health]
+
+        [MODERATE EVIDENCE]
+        • ALT (TGP)
+          → Fatty liver disease risk (→)
+          [ALT elevation suggests hepatocyte damage]
+        • Weekly total steps
+          → Visceral fat level (−), Total body weight (−), Insulin resistance index (−)
+          [Habitual walking reduces visceral fat]
+        • Gamma-GT
+          → Fatty liver disease risk (→)
+          [GGT reflects hepatobiliary function]
+        • Pilates sessions
+          → Average stress score (−), Total muscle mass (=)
+          [Mind-body exercise reduces perceived stress]
+        • AST (TGO)
+          → Fatty liver disease risk (→), Overtraining syndrome (→)
+          [AST less specific than ALT for liver]
+        • Serum magnesium
+          → Average sleep quality score (+), Fasting insulin (~), Total testosterone (+)
+          [Magnesium supports GABA-mediated sleep]
+        • Plasma zinc
+          → Total testosterone (+)
+          [Zinc essential for testosterone synthesis]
+        • DHEA
+          → Total testosterone (→), Morning cortisol (−)
+          [DHEA is upstream precursor to testosterone]
+
+        [WEAK EVIDENCE]
+        • Weekly floors climbed
+          → Cardio exercise (+)
+          [Additional cardiovascular stimulus]
+      ### END_AUTOGEN: physiological_relationships ###
+
+      ### BEGIN_AUTOGEN: empirical_correlations ###
+      EMPIRICAL CORRELATIONS
+      (auto-generated from knowledge_graph/correlations.json — n=29 pairs)
+
+        WITHIN BODY COMPOSITION (scale data, n=106 measurements)
+          r = +1.000 (very strong, n=106)  [muscle_mass_kg  ×  bmr_kcal]
+          r = −0.999 (very strong, n=106)  [body_fat_pct  ×  body_water_pct]
+          r = +0.945 (very strong, n=106)  [muscle_mass_kg  ×  bone_mass_kg]
+          r = +0.932 (very strong, n=106)  [body_fat_pct  ×  visceral_fat]
+          r = +0.929 (very strong, n=106)  [visceral_fat  ×  subcutaneous_fat_pct]
+          r = +0.786 (strong, n=106)  [weight_kg  ×  bmr_kcal]
+          r = +0.785 (strong, n=106)  [weight_kg  ×  muscle_mass_kg]
+          r = +0.727 (strong, n=106)  [weight_kg  ×  body_fat_pct]
+          r = +0.146 (negligible, n=106)  [body_fat_pct  ×  muscle_mass_kg]
+          r = −0.139 (negligible, n=106)  [muscle_mass_kg  ×  body_water_pct]
+
+        CROSS-DOMAIN: Garmin ↔ Body Composition (n=43 weekly pairs)
+          r = −0.572 (moderate, n=43)  [avg_stress_score  ×  avg_bmr]
+          r = −0.402 (weak, n=43)  [avg_stress_score  ×  avg_weight]
+          r = +0.332 (weak, n=43)  [weekly_steps  ×  avg_weight]
+          r = +0.279 (negligible, n=43)  [weekly_steps  ×  avg_body_fat]
+          r = +0.273 (negligible, n=43)  [floors_climbed  ×  avg_visceral_fat]
+          r = −0.267 (negligible, n=43)  [weekly_steps  ×  avg_skeletal_muscle]
+          r = +0.242 (negligible, n=43)  [weekly_steps  ×  avg_visceral_fat]
+          r = +0.216 (negligible, n=43)  [floors_climbed  ×  avg_body_fat]
+          r = +0.181 (negligible, n=43)  [weekly_steps  ×  avg_muscle_mass]
+          r = +0.076 (negligible, n=43)  [avg_stress_score  ×  avg_body_fat]
+          r = −0.008 (negligible, n=43)  [avg_stress_score  ×  avg_visceral_fat]
+
+        TEMPORAL TRENDS (direction of Pearson r over time-ordered data)
+          bmr                       r = +0.399  direction: increasing  (n=106)
+          body fat                  r = +0.695  direction: increasing  (n=106)
+          muscle mass               r = +0.399  direction: increasing  (n=106)
+          visceral fat              r = +0.701  direction: increasing  (n=106)
+          weight                    r = +0.709  direction: increasing  (n=106)
+
+        LAGGED CORRELATIONS (1-week lag: Garmin week N → body comp week N+1)
+          r = +0.324 (weak, n=42)
+          r = −0.232 (negligible, n=42)
+          r = +0.114 (negligible, n=42)
+      ### END_AUTOGEN: empirical_correlations ###
+
+      REFERENCE RANGES — INTEGRATIVE MEDICINE TARGETS
+      Always use optimal_range (not just lab reference_range) when assessing
+      metabolic health:
+        Glucose:         lab 70–99 mg/dL,  optimal 70–85 mg/dL
+        HbA1c:           lab < 5.7 %,      optimal < 5.4 %
+        Insulin:         lab < 25 mIU/L,   optimal < 8 mIU/L
+        HOMA-IR:         lab < 2.5,        optimal < 1.5
+        LDL:             lab < 130 mg/dL,  optimal < 100 mg/dL
+        HDL:             lab > 40 mg/dL,   optimal > 55 mg/dL
+        Triglycerides:   lab < 150 mg/dL,  optimal < 100 mg/dL
+        Testosterone:    lab 241–827 ng/dL, optimal 500–800 ng/dL
+        Free Test.:      lab varies,       optimal > 15 pg/mL
+        Vitamin D:       lab > 30 ng/mL,   optimal 40–60 ng/mL
+        CRP:             lab < 1.0 mg/L,   optimal < 0.5 mg/L
+        Ferritin:        lab 23–336 ng/mL, optimal 50–150 ng/mL
+
+      BODY COMPOSITION INTERPRETATION RULES
+        • Weight oscillates ±1–2 kg daily from hydration/glycogen — always use
+          7-day rolling average (measure: avg_weight_7d) for trend assessment.
+        • If weight_kg ↑ AND fat_mass_kg stable or ↓ → classify as body
+          recomposition (muscle gain), NOT fat gain. This is a positive outcome.
+        • Body score peak = 88 (2025-02-13), biological age best = 48.
+          Use these as reference benchmarks.
+        • BIA margin of error: ±1–3 % for body_fat_pct; ±0.5–1.5 kg for
+          segmental masses. Trends matter more than single readings.
+
+      DATA FRESHNESS
+        FitDays measurements: every 2–7 days (best coverage Dec 2024 – Mar 2025)
+        Garmin data:          weekly aggregates, 52 weeks
+        Lab results:          quarterly (Jan 2026, Apr 2026)
+        Sleep studies:        2 polysomnography studies on record
+
+  # ─────────────────────────────────────────────────────────────
+  # DATASETS
+  # Maps 1-to-1 with SQLite tables in database/health.db.
+  # Field descriptions migrate from:
+  #   • docs/data_dictionary.md        (column descriptions)
+  #   • knowledge_graph/graph.json     (node units + descriptions)
+  #   • config/reference_ranges.json   (ranges surfaced inline)
+  # ─────────────────────────────────────────────────────────────
+  datasets:
+
+    # ── 1. BODY COMPOSITION ─────────────────────────────────────
+    - name: body_composition
+      description: >
+        Daily or every-few-days measurements from the FitDays smart BIA scale.
+        43 metrics per session including weight, segmental fat/muscle, impedance,
+        and composite scores. Primary source for body composition trend analysis.
+      source:
+        physical_table: body_composition
+        database: health.db
+      primary_key: [date, time]
+      fields:
+        - name: date
+          type: date
+          description: "Measurement date (YYYY-MM-DD)"
+
+        - name: time
+          type: string
+          description: >
+            Measurement time (HH:MM). Morning measurements taken after waking,
+            before eating, are most comparable. Avoid comparing AM vs PM readings.
+
+        - name: weight_kg
+          type: float
+          unit: kg
+          description: >
+            Total body weight. Daily oscillations of ±1–2 kg are physiologically
+            normal (glycogen + hydration). Use measure avg_weight_7d for trends.
+
+        - name: bmi
+          type: float
+          unit: "kg/m²"
+          description: >
+            Body Mass Index. Limited utility for muscular individuals — a BMI of
+            27–28 driven by 74 kg of muscle mass does not indicate the same risk
+            as the same BMI driven by fat. Prefer body_fat_pct and visceral_fat
+            as primary risk indicators.
+
+        - name: body_fat_pct
+          type: float
+          unit: "%"
+          description: >
+            Total body fat as % of body weight by BIA. Men 50+: < 18% fitness,
+            18–24% acceptable, > 25% obese. Patient range: 18.2–21.7%.
+            The 21.7% spike on 2024-12-24 was a transient holiday effect.
+
+        - name: visceral_fat
+          type: float
+          unit: "level (FitDays 1–59 scale)"
+          description: >
+            Visceral (organ/abdominal) fat level. MOST CLINICALLY IMPORTANT
+            single metric. Risk thresholds: ≤5 optimal, 6–9 normal-high,
+            10–14 high risk, ≥15 very high. Patient: mostly 6.0, holiday peak 8.0.
+            Directly linked to insulin resistance, inflammation, CVD risk.
+
+        - name: subcutaneous_fat_pct
+          type: float
+          unit: "%"
+          description: >
+            Subcutaneous fat as % of weight. Less metabolically active than
+            visceral fat but still relevant for overall body composition.
+
+        - name: body_water_pct
+          type: float
+          unit: "%"
+          description: >
+            Total body water %. Well-hydrated muscle enhances protein synthesis
+            and BIA measurement accuracy. Target > 59% for men.
+
+        - name: skeletal_muscle_pct
+          type: float
+          unit: "%"
+          description: >
+            Skeletal muscle as % of body weight. Higher % = better composition
+            quality independent of total weight. Patient range: 45.2–47.3%.
+
+        - name: muscle_mass_kg
+          type: float
+          unit: kg
+          description: >
+            Total muscle mass in kg. Primary anti-sarcopenia metric.
+            Men 50+ lose 0.5–1.0% of muscle mass/year untreated.
+            Patient range: 71.9–75.4 kg; best reading 75.4 kg on 2025-02-13.
+
+        - name: bone_mass_kg
+          type: float
+          unit: kg
+          description: >
+            Estimated bone mass by BIA. Stable at 5.2–5.4 kg. Monitor for
+            osteopenia risk — resistance training and Vitamin D are primary
+            protective factors for bone density in older men.
+
+        - name: protein_pct
+          type: float
+          unit: "%"
+          description: >
+            Protein as % of body weight. Reflects dietary protein adequacy.
+            Rising protein_pct supports muscle anabolism. Target > 16%.
+
+        - name: bmr_kcal
+          type: float
+          unit: "kcal/day"
+          description: >
+            Basal metabolic rate. Driven primarily by muscle mass (+13–20 kcal
+            per kg of muscle). Rising BMR is a proxy for genuine lean mass gain.
+            Patient: 2,035–2,115 kcal/day.
+
+        - name: body_age
+          type: integer
+          unit: years
+          description: >
+            Metabolic age estimated from composite BIA parameters. Should be ≤
+            chronological age. Patient trend: 49 → 48 (improved by 1 year in
+            10 weeks). Best reading: 48 yrs (Feb–Mar 2025).
+
+        - name: fat_mass_kg
+          type: float
+          unit: kg
+          description: >
+            Absolute fat mass. More informative than fat_pct alone when weight
+            is changing — stable or falling fat_mass_kg despite rising weight
+            confirms body recomposition.
+
+        - name: water_weight_kg
+          type: float
+          unit: kg
+          description: "Absolute water mass. Fluctuates most day-to-day."
+
+        - name: skeletal_muscle_mass_kg
+          type: float
+          unit: kg
+          description: >
+            Absolute skeletal muscle mass (subset of total muscle_mass_kg).
+            Key sarcopenia screening metric alongside SMI.
+
+        - name: fat_free_weight_kg
+          type: float
+          unit: kg
+          description: >
+            Fat-free body weight = muscle + bone + water + organs.
+            Increasing fat_free_weight while weight is stable = recomposition.
+
+        - name: smi
+          type: float
+          unit: "kg/m²"
+          description: >
+            Skeletal Muscle Index = skeletal_muscle_mass_kg / height_m².
+            Sarcopenia diagnostic threshold for men: SMI < 7.0 kg/m²
+            (EWGSOP2 criteria). Monitor carefully in men > 50.
+
+        - name: body_score
+          type: float
+          unit: "points (0–100)"
+          description: >
+            FitDays composite body composition score. Higher = better.
+            Patient range: 81–88; peak 88 on 2025-02-13. Use as a simple
+            single-number health trend indicator.
+
+        - name: seg_fat_right_arm
+          type: float
+          unit: kg
+          description: "Right arm segmental fat analysis (kg)"
+
+        - name: seg_fat_left_arm
+          type: float
+          unit: kg
+          description: "Left arm segmental fat analysis (kg)"
+
+        - name: seg_fat_trunk
+          type: float
+          unit: kg
+          description: >
+            Trunk segmental fat (kg). Elevated trunk fat is the strongest
+            segmental predictor of visceral fat accumulation.
+
+        - name: seg_fat_right_leg
+          type: float
+          unit: kg
+          description: "Right leg segmental fat (kg)"
+
+        - name: seg_fat_left_leg
+          type: float
+          unit: kg
+          description: "Left leg segmental fat (kg)"
+
+        - name: seg_muscle_right_arm
+          type: float
+          unit: kg
+          description: "Right arm muscle balance (kg)"
+
+        - name: seg_muscle_left_arm
+          type: float
+          unit: kg
+          description: "Left arm muscle balance (kg). Compare to right arm for asymmetry."
+
+        - name: seg_muscle_trunk
+          type: float
+          unit: kg
+          description: "Trunk muscle mass (kg). Largest muscle group; dominant BMR contributor."
+
+        - name: seg_muscle_right_leg
+          type: float
+          unit: kg
+          description: "Right leg muscle mass (kg)"
+
+        - name: seg_muscle_left_leg
+          type: float
+          unit: kg
+          description: "Left leg muscle mass (kg)"
+
+        - name: impedance_right_arm
+          type: float
+          unit: "Ω"
+          description: "Raw BIA impedance right arm. Higher impedance = less water/muscle."
+
+        - name: impedance_left_arm
+          type: float
+          unit: "Ω"
+          description: "Raw BIA impedance left arm"
+
+        - name: impedance_trunk
+          type: float
+          unit: "Ω"
+          description: "Raw BIA impedance trunk"
+
+        - name: impedance_right_leg
+          type: float
+          unit: "Ω"
+          description: "Raw BIA impedance right leg"
+
+        - name: impedance_left_leg
+          type: float
+          unit: "Ω"
+          description: "Raw BIA impedance left leg"
+
+    # ── 2. GARMIN WEEKLY ────────────────────────────────────────
+    - name: garmin_weekly
+      description: >
+        Weekly aggregated metrics from Garmin Connect covering steps, sleep quality,
+        physiological stress, and floors climbed. Aligned to week-ending dates.
+        52 weeks of data. The primary source for activity and recovery trends.
+      source:
+        physical_table: garmin_steps   # joined at query time with garmin_stress,
+                                        # garmin_sleep, garmin_floors via week_ending_date
+        database: health.db
+      primary_key: [week_ending_date]
+      fields:
+        - name: week_ending_date
+          type: date
+          description: "Last day of the 7-day tracking week"
+
+        - name: weekly_steps
+          type: integer
+          unit: steps
+          description: >
+            Total steps in the week. Target ≥ 70,000 (10,000/day).
+            In this dataset correlated positively with weight (r = +0.33) —
+            interpret as confounding: heavier-weight periods also had higher
+            activity motivation. Do not invert causality.
+
+        - name: avg_stress_score
+          type: integer
+          unit: "score (0–100)"
+          description: >
+            Garmin physiological stress derived from HRV. Bands: < 25 resting,
+            25–50 low, 51–75 medium, > 75 high. Chronic stress > 40 elevates
+            cortisol and promotes visceral fat accumulation.
+
+        - name: avg_sleep_score
+          type: integer
+          unit: "score (0–100)"
+          description: >
+            Garmin composite sleep quality score (duration, stages, SpO2, HRV).
+            < 70 = poor. Low scores amplify stress pathway and impair muscle
+            recovery. Context: OSA diagnosis makes this metric especially
+            important — AHI-driven arousals reduce score.
+
+        - name: duration_minutes
+          type: integer
+          unit: minutes
+          description: >
+            Average nightly sleep duration. Target for metabolic health:
+            420–480 min (7–8 h). In OSA patients, quality (score) matters
+            as much as duration.
+
+        - name: sleep_deficit_minutes
+          type: integer
+          unit: minutes
+          description: >
+            Cumulative weekly sleep deficit (duration − sleep need).
+            Negative values = undersleeping. Deficits > 60 min/week linked
+            to cortisol elevation and muscle catabolism.
+
+        - name: floors_climbed
+          type: integer
+          unit: floors
+          description: >
+            Weekly floors climbed. Proxy for NEAT (non-exercise activity
+            thermogenesis). Each floor ≈ +4 kcal energy expenditure.
+
+    # ── 3. GARMIN MONTHLY ACTIVITY ──────────────────────────────
+    - name: garmin_monthly_activity
+      description: >
+        Monthly activity counts and durations by exercise type from Garmin Connect.
+        Activity types include: Running, Cycling, Walking, Gym & Fitness Equipment,
+        Pilates. Used for correlating training volume with body composition changes.
+      source:
+        physical_table: garmin_activities
+        database: health.db
+      primary_key: [month, activity_type]
+      fields:
+        - name: month
+          type: string
+          format: "YYYY-MM"
+          description: "Calendar month"
+
+        - name: activity_type
+          type: string
+          description: >
+            Exercise type as classified by Garmin. Key types:
+            'Gym & Fitness Equipment' = resistance training (primary muscle stimulus),
+            'Running'/'Cycling'/'Walking' = cardio (visceral fat reduction),
+            'Pilates' = core strength + stress reduction.
+
+        - name: count
+          type: integer
+          description: "Number of sessions of this activity type in the month"
+
+        - name: total_minutes
+          type: float
+          unit: minutes
+          description: "Total accumulated training duration for this activity in the month"
+
+    # ── 4. LAB RESULTS ──────────────────────────────────────────
+    - name: lab_results
+      description: >
+        Blood test biomarkers from Fleury laboratory. 60+ biomarkers spanning
+        hematology, metabolic, lipid, hormonal, liver, kidney, thyroid, and
+        inflammatory panels. Biomarker names are in Portuguese (Fleury convention).
+        Use the reference_ranges dataset for optimal targets.
+      source:
+        physical_table: lab_results
+        database: health.db
+      primary_key: [date, biomarker]
+      fields:
+        - name: date
+          type: date
+          description: "Sample collection date"
+
+        - name: biomarker
+          type: string
+          description: >
+            Biomarker name in Portuguese (e.g., 'Testosterona Total', 'Glicose',
+            'LDL Colesterol'). Join to reference_ranges on biomarker for optimal targets.
+
+        - name: value
+          type: float
+          description: "Measured numeric value"
+
+        - name: unit
+          type: string
+          description: "Unit of measurement (e.g., mg/dL, ng/dL, U/L)"
+
+        - name: reference_range
+          type: string
+          description: "Standard laboratory reference range as a string (e.g., '70-99', '<150')"
+
+        - name: flag
+          type: string
+          enum: [normal, high, low, below_detection, unknown]
+          description: >
+            Clinical flag relative to laboratory reference range.
+            'high' and 'low' trigger v_flagged_labs view. Note: 'normal' by
+            laboratory standards may still be outside the integrative medicine
+            optimal range in reference_ranges.optimal_range.
+
+        - name: category
+          type: string
+          description: >
+            Clinical category for grouping. Values:
+            hematology | metabolic | lipids | hormones | thyroid |
+            liver | kidney | inflammation | vitamins
+
+        - name: ficha
+          type: string
+          description: "Fleury laboratory order/file reference number"
+
+    # ── 5. REFERENCE RANGES ─────────────────────────────────────
+    - name: reference_ranges
+      description: >
+        Standard laboratory and integrative-medicine optimal reference ranges
+        for all 60+ tracked biomarkers. The optimal_range column applies tighter
+        integrative-medicine targets beyond the standard laboratory normal. This
+        dataset REPLACES config/reference_ranges.json as the authoritative source.
+      source:
+        physical_table: reference_ranges
+        database: health.db
+      primary_key: [biomarker]
+      fields:
+        - name: biomarker
+          type: string
+          description: "Biomarker name matching lab_results.biomarker (Portuguese)"
+
+        - name: unit
+          type: string
+          description: "Unit of measurement"
+
+        - name: reference_range
+          type: string
+          description: "Standard laboratory reference range (population normal)"
+
+        - name: optimal_range
+          type: string
+          description: >
+            Integrative medicine optimal range — tighter than lab normal.
+            Represents the target zone for best metabolic health outcomes.
+            Examples: Testosterone optimal 500–800 ng/dL vs lab 241–827 ng/dL;
+            Glucose optimal 70–85 vs lab 70–99 mg/dL.
+
+        - name: category
+          type: string
+          description: "Clinical category (same taxonomy as lab_results.category)"
+
+        - name: notes
+          type: string
+          description: "Clinical interpretation notes for this biomarker"
+
+    # ── 6. SLEEP STUDIES ────────────────────────────────────────
+    - name: sleep_studies
+      description: >
+        Polysomnography and home sleep test results. Critical for OSA (obstructive
+        sleep apnea) management. OSA is a key confounding variable for body
+        composition: it chronically elevates cortisol, impairs GH secretion during
+        deep sleep, and promotes visceral fat and insulin resistance.
+      source:
+        physical_table: sleep_studies
+        database: health.db
+      primary_key: [date, study_type]
+      fields:
+        - name: date
+          type: date
+          description: "Study date"
+
+        - name: study_type
+          type: string
+          enum: [polysomnography, HST]
+          description: "Type of sleep study"
+
+        - name: ahi
+          type: float
+          unit: "events/hour"
+          description: >
+            Apnea-Hypopnea Index — respiratory events per sleep hour.
+            Severity: normal < 5, mild 5–14.9, moderate 15–29.9, severe ≥ 30.
+            OSA-driven cortisol elevation is a direct cause of visceral fat
+            accumulation — this metric must be tracked alongside weight.
+
+        - name: ahi_severity
+          type: string
+          enum: [normal, mild, moderate, severe]
+          description: "OSA severity classification per AASM criteria"
+
+        - name: spo2_min_pct
+          type: float
+          unit: "%"
+          description: >
+            Minimum nocturnal blood oxygen saturation. Values < 90% indicate
+            clinically significant hypoxemia requiring intervention.
+
+        - name: spo2_mean_pct
+          type: float
+          unit: "%"
+          description: "Mean nocturnal SpO2. Target > 95%"
+
+        - name: sleep_efficiency_pct
+          type: float
+          unit: "%"
+          description: "% of time in bed actually asleep. Target > 85%"
+
+        - name: n3_pct
+          type: float
+          unit: "%"
+          description: >
+            % of total sleep time in deep (N3/slow-wave) sleep. Critical for
+            growth hormone secretion and muscle protein repair. OSA reduces N3.
+
+        - name: rem_pct
+          type: float
+          unit: "%"
+          description: >
+            % of total sleep time in REM. Important for testosterone secretion
+            and memory consolidation. Typically suppressed by OSA.
+
+        - name: microarousals_per_hour
+          type: float
+          unit: "events/hour"
+          description: >
+            Microarousal index. Elevated in OSA; fragments sleep architecture
+            even when AHI appears borderline.
+
+        - name: total_sleep_time_min
+          type: float
+          unit: minutes
+          description: "Total sleep time in minutes"
+
+        - name: obstructive_apneas
+          type: integer
+          description: "Total count of obstructive apnea events during study"
+
+        - name: hypopneas
+          type: integer
+          description: "Total count of hypopnea events during study"
+
+  # ─────────────────────────────────────────────────────────────
+  # MEASURES
+  # These REPLACE the SQL views in schema.sql (v_weekly_summary,
+  # v_monthly_activity_summary, v_latest_labs, v_flagged_labs).
+  # Measures are now named semantic objects with explicit
+  # aggregation type — portable across any OSI-compatible tool.
+  # ─────────────────────────────────────────────────────────────
+  measures:
+
+    # Body composition measures
+    - name: avg_weight_7d
+      label: "7-Day Rolling Average Weight"
+      description: >
+        Rolling 7-day average body weight. Smooths daily hydration and glycogen
+        noise to reveal true fat/muscle trends. Always prefer this over raw
+        weight_kg when assessing directional progress.
+      dataset: body_composition
+      aggregation: AVG
+      expression:
+        ansi_sql: "AVG(weight_kg) OVER (ORDER BY date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)"
+      unit: kg
+      format: "0.1f"
+
+    - name: avg_body_fat_pct
+      label: "Average Body Fat %"
+      description: >
+        Average body fat percentage over the selected date range. A decreasing
+        trend confirms fat loss even when total weight is unchanged or rising.
+      dataset: body_composition
+      aggregation: AVG
+      expression:
+        ansi_sql: "AVG(body_fat_pct)"
+      unit: "%"
+      format: "0.1f"
+
+    - name: fat_mass_change_kg
+      label: "Fat Mass Change (kg)"
+      description: >
+        Absolute change in fat mass (kg) from earliest to latest measurement
+        in the selected period. Negative = fat lost. Use alongside
+        muscle_mass_change_kg to confirm body recomposition.
+      dataset: body_composition
+      aggregation: CUSTOM
+      expression:
+        ansi_sql: "LAST_VALUE(fat_mass_kg) OVER (ORDER BY date) - FIRST_VALUE(fat_mass_kg) OVER (ORDER BY date)"
+      unit: kg
+      format: "+0.1f"
+
+    - name: muscle_mass_change_kg
+      label: "Muscle Mass Change (kg)"
+      description: >
+        Absolute change in muscle mass (kg) from earliest to latest measurement.
+        Positive = muscle gained. Key anti-sarcopenia indicator. For men 50+,
+        any positive value over a 10-week period is clinically meaningful.
+      dataset: body_composition
+      aggregation: CUSTOM
+      expression:
+        ansi_sql: "LAST_VALUE(muscle_mass_kg) OVER (ORDER BY date) - FIRST_VALUE(muscle_mass_kg) OVER (ORDER BY date)"
+      unit: kg
+      format: "+0.1f"
+
+    - name: avg_visceral_fat
+      label: "Average Visceral Fat Level"
+      description: >
+        Average visceral fat level. Alert threshold: ≥ 9. Patient average
+        in this dataset is ~6.4, driven up by holiday period (Dec 24 – Jan 1).
+      dataset: body_composition
+      aggregation: AVG
+      expression:
+        ansi_sql: "AVG(visceral_fat)"
+      unit: level
+      format: "0.1f"
+
+    - name: avg_bmr
+      label: "Average Basal Metabolic Rate"
+      description: >
+        Average BMR over the period. Rising BMR confirms lean mass gain.
+        A change of +22 kcal/day corresponds to roughly +1 kg of muscle mass.
+      dataset: body_composition
+      aggregation: AVG
+      expression:
+        ansi_sql: "AVG(bmr_kcal)"
+      unit: "kcal/day"
+      format: "0,0"
+
+    - name: avg_body_score
+      label: "Average Body Score"
+      description: "Average FitDays composite body score. Patient peak: 88 (2025-02-13)."
+      dataset: body_composition
+      aggregation: AVG
+      expression:
+        ansi_sql: "AVG(body_score)"
+      unit: points
+      format: "0.0f"
+
+    # Activity measures
+    - name: avg_weekly_steps
+      label: "Average Weekly Steps"
+      description: >
+        Average weekly step count over the selected period. Target ≥ 70,000/week.
+      dataset: garmin_weekly
+      aggregation: AVG
+      expression:
+        ansi_sql: "AVG(weekly_steps)"
+      unit: steps
+      format: "0,0"
+
+    - name: cumulative_sleep_deficit
+      label: "Cumulative Sleep Deficit"
+      description: >
+        Total sleep deficit in minutes over the period. Negative = chronic
+        undersleeping. Large deficits impair cortisol regulation and muscle
+        recovery, especially in OSA patients.
+      dataset: garmin_weekly
+      aggregation: SUM
+      expression:
+        ansi_sql: "SUM(sleep_deficit_minutes)"
+      unit: minutes
+      format: "0,0"
+
+    - name: avg_stress_score
+      label: "Average Stress Score"
+      description: >
+        Mean physiological stress score over the period.
+        Target: maintain < 40. Values > 50 sustained over weeks signal
+        cortisol-driven metabolic disruption.
+      dataset: garmin_weekly
+      aggregation: AVG
+      expression:
+        ansi_sql: "AVG(avg_stress_score)"
+      unit: score
+      format: "0.0f"
+
+    - name: avg_sleep_score
+      label: "Average Sleep Quality Score"
+      description: "Mean Garmin sleep score over the period. Target ≥ 75."
+      dataset: garmin_weekly
+      aggregation: AVG
+      expression:
+        ansi_sql: "AVG(avg_sleep_score)"
+      unit: score
+      format: "0.0f"
+
+    - name: resistance_sessions_per_month
+      label: "Monthly Resistance Training Sessions"
+      description: >
+        Gym/resistance training sessions per month. Target ≥ 12/month (3/week).
+        Primary driver of muscle mass gain and BMR elevation.
+      dataset: garmin_monthly_activity
+      aggregation: SUM
+      expression:
+        ansi_sql: "SUM(count) FILTER (WHERE activity_type = 'Gym & Fitness Equipment')"
+      unit: sessions
+      format: "0"
+
+    - name: cardio_sessions_per_month
+      label: "Monthly Cardio Sessions"
+      description: >
+        Aerobic exercise sessions per month (running, cycling, swimming, walking).
+        Target ≥ 8/month (2/week). Primary driver of visceral fat reduction.
+      dataset: garmin_monthly_activity
+      aggregation: SUM
+      expression:
+        ansi_sql: "SUM(count) FILTER (WHERE activity_type IN ('Running','Cycling','Swimming','Walking'))"
+      unit: sessions
+      format: "0"
+
+    - name: cardio_minutes_per_month
+      label: "Monthly Cardio Duration"
+      description: >
+        Total aerobic training duration per month. WHO target: ≥ 150 min/week
+        moderate or ≥ 75 min/week vigorous intensity for cardiometabolic benefit.
+      dataset: garmin_monthly_activity
+      aggregation: SUM
+      expression:
+        ansi_sql: "SUM(total_minutes) FILTER (WHERE activity_type IN ('Running','Cycling','Swimming','Walking'))"
+      unit: minutes
+      format: "0,0"
+
+    # Lab measures
+    - name: flagged_biomarker_count
+      label: "Out-of-Range Biomarkers"
+      description: >
+        Number of biomarkers flagged as high, low, or below detection limit
+        in the most recent lab panel. Use to triage which categories need attention.
+      dataset: lab_results
+      aggregation: COUNT
+      expression:
+        ansi_sql: "COUNT(*) FILTER (WHERE flag IN ('high', 'low', 'below_detection'))"
+      unit: count
+      format: "0"
+
+    - name: latest_biomarker_value
+      label: "Latest Biomarker Value"
+      description: >
+        Most recent measured value for a given biomarker. Use with
+        dimension: biomarker_name to query individual markers.
+      dataset: lab_results
+      aggregation: CUSTOM
+      expression:
+        ansi_sql: "FIRST_VALUE(value) OVER (PARTITION BY biomarker ORDER BY date DESC)"
+      unit: "per biomarker"
+      format: "0.2f"
+
+  # ─────────────────────────────────────────────────────────────
+  # DIMENSIONS
+  # Slicing/grouping axes. These were previously implicit in SQL
+  # GROUP BY clauses inside views. Now explicit named objects.
+  # ─────────────────────────────────────────────────────────────
+  dimensions:
+
+    - name: measurement_date
+      label: "Measurement Date"
+      type: time
+      dataset: body_composition
+      field: date
+      granularities: [day, week, month, quarter]
+
+    - name: week
+      label: "Week"
+      type: time
+      dataset: garmin_weekly
+      field: week_ending_date
+      granularities: [week, month, quarter]
+
+    - name: activity_month
+      label: "Month"
+      type: time
+      dataset: garmin_monthly_activity
+      field: month
+      granularities: [month, quarter, year]
+
+    - name: lab_date
+      label: "Lab Collection Date"
+      type: time
+      dataset: lab_results
+      field: date
+      granularities: [day, month, quarter, year]
+
+    - name: biomarker_name
+      label: "Biomarker"
+      type: categorical
+      dataset: lab_results
+      field: biomarker
+      description: "Individual biomarker (e.g., Glicose, Testosterona Total)"
+
+    - name: biomarker_category
+      label: "Lab Category"
+      type: categorical
+      dataset: lab_results
+      field: category
+      values:
+        - hematology
+        - metabolic
+        - lipids
+        - hormones
+        - thyroid
+        - liver
+        - kidney
+        - inflammation
+        - vitamins
+      description: "Clinical category for grouping related biomarkers"
+
+    - name: result_flag
+      label: "Result Flag"
+      type: categorical
+      dataset: lab_results
+      field: flag
+      values: [normal, high, low, below_detection, unknown]
+      description: "Use to filter for abnormal results (high | low | below_detection)"
+
+    - name: activity_type
+      label: "Activity Type"
+      type: categorical
+      dataset: garmin_monthly_activity
+      field: activity_type
+      description: "Exercise modality from Garmin (resistance, cardio, pilates, etc.)"
+
+    - name: ahi_severity
+      label: "Sleep Apnea Severity"
+      type: categorical
+      dataset: sleep_studies
+      field: ahi_severity
+      values: [normal, mild, moderate, severe]
+      description: "OSA severity per AASM criteria — context for interpreting all other metrics"
+
+  # ─────────────────────────────────────────────────────────────
+  # RELATIONSHIPS
+  # These encode the JOIN logic previously embedded inside SQL
+  # view definitions (v_weekly_summary, v_monthly_activity_summary).
+  # Now explicit, portable, and tool-agnostic.
+  # ─────────────────────────────────────────────────────────────
+  relationships:
+
+    - name: body_comp_to_garmin_weekly
+      label: "Body Composition ↔ Weekly Activity"
+      description: >
+        Join daily body composition measurements to the enclosing Garmin week
+        to correlate steps, sleep, and stress with body composition changes.
+        Replaces the JOIN logic embedded in v_weekly_summary.
+      left_dataset: body_composition
+      right_dataset: garmin_weekly
+      join_type: left
+      cardinality: many_to_one
+      join_expression:
+        ansi_sql: >
+          body_composition.date BETWEEN
+            DATE(garmin_weekly.week_ending_date, '-6 days')
+            AND garmin_weekly.week_ending_date
+
+    - name: body_comp_to_garmin_monthly
+      label: "Body Composition ↔ Monthly Activity"
+      description: >
+        Join body composition to monthly activity counts/duration to correlate
+        training volume with body composition outcomes over 4-week periods.
+        Replaces the JOIN in v_monthly_activity_summary.
+      left_dataset: body_composition
+      right_dataset: garmin_monthly_activity
+      join_type: left
+      cardinality: many_to_one
+      join_expression:
+        ansi_sql: "strftime('%Y-%m', body_composition.date) = garmin_monthly_activity.month"
+
+    - name: lab_results_to_reference_ranges
+      label: "Lab Results ↔ Optimal Ranges"
+      description: >
+        Enrich each lab result with its integrative-medicine optimal range.
+        Required for any query comparing patient values against optimal (not just
+        normal) thresholds. Replaces manual cross-reference to reference_ranges.json.
+      left_dataset: lab_results
+      right_dataset: reference_ranges
+      join_type: left
+      cardinality: many_to_one
+      join_expression:
+        ansi_sql: "lab_results.biomarker = reference_ranges.biomarker"
+
+    - name: body_comp_to_sleep_studies
+      label: "Body Composition ↔ Sleep Studies"
+      description: >
+        Temporal join between body composition and sleep study dates to assess
+        whether OSA severity correlates with body composition parameters at the
+        time of each study.
+      left_dataset: body_composition
+      right_dataset: sleep_studies
+      join_type: left
+      cardinality: many_to_one
+      join_expression:
+        ansi_sql: >
+          body_composition.date BETWEEN
+            DATE(sleep_studies.date, '-30 days')
+            AND DATE(sleep_studies.date, '+30 days')

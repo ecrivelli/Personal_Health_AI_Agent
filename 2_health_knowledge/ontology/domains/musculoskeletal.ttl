@@ -1,0 +1,219 @@
+@prefix crv:     <https://crivelli.health/ontology/core#> .
+@prefix crv-msk: <https://crivelli.health/ontology/musculoskeletal#> .
+@prefix crv-anth: <https://crivelli.health/ontology/anthropometric#> .
+@prefix crv-end: <https://crivelli.health/ontology/endocrine#> .
+@prefix loinc:   <https://loinc.org/> .
+@prefix sct:     <http://snomed.info/id/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+
+###############################################################################
+# musculoskeletal.ttl — Musculoskeletal domain
+# Covers: muscle injury markers (CK), sarcopenia diagnosis (EWGSOP2),
+#         joint imaging findings (TC/MRI), surgical interventions
+#         (arthroscopic debridement), exercise interventions and their
+#         musculoskeletal effects.
+###############################################################################
+
+<https://crivelli.health/ontology/musculoskeletal>
+    a owl:Ontology ;
+    dct:title "Crivelli Health — Musculoskeletal Domain" ;
+    owl:imports <https://crivelli.health/ontology/core> ;
+    owl:versionInfo "2.0.0-alpha" ;
+    rdfs:comment "Muscle, joint, and skeletal observables and conditions. Sarcopenia diagnosis follows EWGSOP2 (2019). Knee imaging covers chondropathy, alignment, and arthroscopic toilette outcomes." .
+
+###############################################################################
+# OBSERVABLES — MUSCLE INJURY/TURNOVER
+###############################################################################
+
+crv-msk:CreatineKinase
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Creatine Kinase (CK)" ;
+    skos:altLabel "CK"@pt , "Creatinoquinase"@pt ;
+    crv:hasLOINC "2157-6" ;
+    crv:hasUnit "U/L" ;
+    crv:hasReferenceRangeLow "38"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "174"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='CK (Creatinoquinase)'" ;
+    rdfs:comment "Released by skeletal muscle damage (exertional or pathological). Routinely elevated 24-72h after intense resistance training. Persistent elevation >5x ULN warrants statin/myopathy workup." .
+
+###############################################################################
+# OBSERVABLES — KNEE IMAGING (specific to current case)
+###############################################################################
+
+crv-msk:TAGT
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Tibial Tuberosity-Trochlear Groove Distance (TT-TG)" ;
+    crv:hasUnit "mm" ;
+    crv:hasReferenceRangeLow "11"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "19"^^xsd:decimal ;
+    crv:measuredBy "imaging_studies.value WHERE key_finding LIKE '%TAGT%'" ;
+    rdfs:comment "Measured on knee CT. Reference 15±4 mm. >20 mm associated with patellar instability." .
+
+crv-msk:PatellarHeight
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Patellar Height (Insall-Salvati or Caton-Deschamps)" ;
+    crv:hasUnit "ratio" ;
+    crv:measuredBy "imaging_studies.value WHERE key_finding LIKE '%Altura Patelar%'" ;
+    rdfs:comment "Caton-Deschamps: <0.6 patella baja, 0.6-1.2 normal, >1.2 patella alta." .
+
+crv-msk:MechanicalAxis
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Lower Limb Mechanical Axis (Varus/Valgus)" ;
+    crv:hasUnit "degrees" ;
+    crv:hasReferenceRangeLow "0"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "3"^^xsd:decimal ;
+    crv:measuredBy "imaging_studies.value WHERE key_finding LIKE '%Eixo Mecânico%'" ;
+    rdfs:comment "Measured on standing panoramic lower-limb radiograph. Reference 1.2±2.2°. Higher varus accelerates medial compartment knee OA." .
+
+crv-msk:Chondropathy
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Cartilage Lesion (Chondropathy)" ;
+    crv:hasSNOMED "239724001" ;
+    crv:measuredBy "imaging_studies WHERE key_finding LIKE '%Condropatia%'" ;
+    rdfs:comment "MRI-graded cartilage loss. ICRS or Outerbridge grading. Subchondral edema indicates active disease." .
+
+###############################################################################
+# OBSERVABLES — DERIVED (cross-listed from anthropometric)
+###############################################################################
+# SkeletalMuscleIndex (SMI) is canonically defined in anthropometric.ttl;
+# referenced here for sarcopenia diagnosis.
+
+###############################################################################
+# CONDITIONS
+###############################################################################
+
+crv-msk:Sarcopenia
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Sarcopenia" ;
+    crv:hasSNOMED "73111009" ;
+    crv:hasFormulaCitation crv-anth:Evidence_EWGSOP2_2019 ;
+    rdfs:comment "Progressive loss of muscle mass and function. EWGSOP2 (2019) requires: (1) low muscle strength + (2) low muscle quantity/quality. Severity adds (3) low physical performance." .
+
+crv-msk:SarcopeniaRisk
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Sarcopenia Risk (probable)" ;
+    rdfs:comment "EWGSOP2: 'Probable sarcopenia' = low muscle strength alone (e.g., low grip strength, slow chair-rise). SMI confirmation upgrades to confirmed sarcopenia." .
+
+crv-msk:KneeOsteoarthritis
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Knee Osteoarthritis" ;
+    skos:altLabel "Artrose de Joelho"@pt ;
+    crv:hasSNOMED "239873007" ;
+    rdfs:comment "Degenerative joint disease of knee. Clinical + imaging diagnosis. Patellofemoral and medial tibiofemoral compartments most often affected." .
+
+crv-msk:Patellofemoral_Chondropathy
+    a owl:Class ;
+    rdfs:subClassOf crv-msk:KneeOsteoarthritis ;
+    rdfs:label "Patellofemoral Chondropathy" ;
+    rdfs:comment "Cartilage degeneration of patellofemoral joint. Often associated with elevated TT-TG, patellar maltracking, or biomechanical overload." .
+
+crv-msk:JointEffusion
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Joint Effusion" ;
+    crv:hasSNOMED "60728008" .
+
+###############################################################################
+# INTERVENTIONS — SURGICAL
+###############################################################################
+
+crv-msk:ArthroscopicToilette
+    a owl:Class ;
+    rdfs:subClassOf crv:Surgical ;
+    rdfs:label "Arthroscopic Joint Debridement (Toilette)" ;
+    skos:altLabel "Toilette Artroscópica"@pt ;
+    crv:hasSNOMED "239353009" ;
+    crv:treatsCondition crv-msk:KneeOsteoarthritis ;
+    rdfs:comment "Arthroscopic removal of loose bodies, damaged cartilage, osteophytes, and inflamed synovium. BMJ Rapid Recommendations 2017: weak benefit for OA without mechanical symptoms; reasonable for selected cases with locking/catching." .
+
+###############################################################################
+# INTERVENTIONS — BEHAVIORAL (exercise modalities affecting MSK system)
+###############################################################################
+
+crv-msk:ResistanceTraining
+    a owl:Class ;
+    rdfs:subClassOf crv:Behavioral ;
+    rdfs:label "Resistance (Strength) Training" ;
+    crv:hasSNOMED "229065009" ;
+    crv:treatsCondition crv-msk:Sarcopenia ;
+    rdfs:comment "Repeated muscle contractions against resistance. Cornerstone intervention for sarcopenia prevention in adults 50+. Recommended ≥2 sessions/week targeting major muscle groups." .
+
+crv-msk:CardioExercise
+    a owl:Class ;
+    rdfs:subClassOf crv:Behavioral ;
+    rdfs:label "Aerobic / Cardiovascular Exercise" ;
+    crv:hasSNOMED "229064008" ;
+    rdfs:comment "Sustained rhythmic activity (running, cycling, swimming, brisk walking) elevating HR. Targets visceral fat, lipids, insulin sensitivity, and aerobic capacity." .
+
+crv-msk:Pilates
+    a owl:Class ;
+    rdfs:subClassOf crv:Behavioral ;
+    rdfs:label "Pilates" ;
+    rdfs:comment "Low-impact movement system emphasizing core control, mobility, and segmental stabilization. Useful for postural support and joint-friendly conditioning." .
+
+###############################################################################
+# AXIOMS — KEY RELATIONSHIPS
+###############################################################################
+
+# Resistance training → muscle mass (sarcopenia prevention)
+crv-msk:_axiom_RT_to_muscleMass
+    a owl:Axiom ;
+    owl:annotatedSource crv-msk:ResistanceTraining ;
+    owl:annotatedProperty crv:upregulates ;
+    owl:annotatedTarget crv-anth:SkeletalMuscleMass ;
+    crv:hasEvidence crv-msk:Evidence_RT_Sarcopenia_2020 ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.95"^^xsd:decimal ;
+    rdfs:comment "Progressive resistance training is the most effective single intervention for muscle mass and strength preservation in adults >50. Effect size larger than nutritional interventions alone." .
+
+# Resistance training → testosterone (acute and chronic)
+crv-msk:_axiom_RT_to_testosterone
+    a owl:Axiom ;
+    owl:annotatedSource crv-msk:ResistanceTraining ;
+    owl:annotatedProperty crv:upregulates ;
+    owl:annotatedTarget crv-end:Testosterone ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.75"^^xsd:decimal ;
+    rdfs:comment "Compound, high-intensity resistance training acutely elevates testosterone (modest, transient) and chronically supports endogenous androgen production via reduced visceral adiposity." .
+
+# Resistance training acutely raises CK
+crv-msk:_axiom_RT_to_CK
+    a owl:Axiom ;
+    owl:annotatedSource crv-msk:ResistanceTraining ;
+    owl:annotatedProperty crv:upregulates ;
+    owl:annotatedTarget crv-msk:CreatineKinase ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.95"^^xsd:decimal ;
+    rdfs:comment "Eccentric and high-intensity training cause sarcolemmal disruption with CK leakage. Peak typically 24-72h post-exercise. Should be interpreted in training context — not a pathological signal." .
+
+# Mechanical varus → medial knee OA progression
+crv-msk:_axiom_varus_to_kneeOA
+    a owl:Axiom ;
+    owl:annotatedSource crv-msk:MechanicalAxis ;
+    owl:annotatedProperty crv:upregulates ;
+    owl:annotatedTarget crv-msk:KneeOsteoarthritis ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.85"^^xsd:decimal ;
+    rdfs:comment "Sharma et al. — varus alignment quadruples odds of medial tibiofemoral OA progression." .
+
+###############################################################################
+# EVIDENCE
+###############################################################################
+
+crv-msk:Evidence_RT_Sarcopenia_2020
+    a crv:EvidenceItem ;
+    rdfs:label "Resistance training for sarcopenia in older adults — meta-analysis" ;
+    crv:hasPMID "32450165" ;
+    rdfs:comment "Lopez P et al. Aging Clin Exp Res 2020. Network meta-analysis: progressive RT most effective single intervention for muscle mass/strength in adults ≥60." .

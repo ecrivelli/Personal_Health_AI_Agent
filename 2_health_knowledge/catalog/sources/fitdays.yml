@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: fitdays
+    description: |
+      FitDays smart scale (BIA — Bioelectrical Impedance Analysis) exports.
+      Source of all body composition data: weight, body fat %, visceral fat,
+      muscle mass, segmental analysis, and impedance signals.
+    loader: "Manual export from FitDays mobile app (XLS → CSV conversion)"
+    meta:
+      origin_path: "1_health_data/raw/scale/"
+      ontology_domain: "anthropometric"
+      device_model: "FitDays smart scale (model not specified)"
+      owner: "Eduardo Crivelli"
+      export_frequency: "ad-hoc, typically every 2-3 days"
+    freshness:
+      warn_after: { count: 14, period: day }
+      error_after: { count: 30, period: day }
+    loaded_at_field: "date"
+    tables:
+      - name: fitdays_eddie
+        description: |
+          Raw FitDays export — one row per weigh-in. Approximately 45 columns
+          including whole-body composition, segmental analysis (5 segments × fat/muscle),
+          and bioelectrical impedance values.
+        meta:
+          row_count_estimate: 109
+          first_record: "2024-01-04"
+          downstream: ["body_composition"]
+        columns:
+          - name: date
+            description: "Measurement date (ISO 8601)"
+            tests:
+              - not_null
+          - name: time
+            description: "Time of measurement (HH:MM)"
+          - name: weight_kg
+            description: "Total body weight (kg)"
+            tests:
+              - not_null

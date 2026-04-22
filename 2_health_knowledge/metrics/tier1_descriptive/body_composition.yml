@@ -1,0 +1,192 @@
+version: 2
+
+###############################################################################
+# Tier 1 Descriptive Metrics — Body Composition
+# Source: catalog/tables/body_composition.yml
+###############################################################################
+
+semantic_models:
+  - name: body_composition_sm
+    description: "Semantic model over body_composition table for BIA-derived metrics"
+    model: ref('body_composition')
+    defaults:
+      agg_time_dimension: date
+    entities:
+      - name: measurement_id
+        type: primary
+        expr: id
+    dimensions:
+      - name: date
+        type: time
+        type_params:
+          time_granularity: day
+    measures:
+      - name: weight_kg_avg
+        agg: average
+        expr: weight_kg
+      - name: weight_kg_latest
+        agg: max  # within a single date
+        expr: weight_kg
+      - name: bmi_avg
+        agg: average
+        expr: bmi
+      - name: body_fat_pct_avg
+        agg: average
+        expr: body_fat_pct
+      - name: visceral_fat_avg
+        agg: average
+        expr: visceral_fat
+      - name: muscle_mass_kg_avg
+        agg: average
+        expr: muscle_mass_kg
+      - name: skeletal_muscle_mass_kg_avg
+        agg: average
+        expr: skeletal_muscle_mass_kg
+      - name: smi_avg
+        agg: average
+        expr: smi
+      - name: bmr_kcal_avg
+        agg: average
+        expr: bmr_kcal
+      - name: measurement_count
+        agg: count
+        expr: id
+
+metrics:
+  # ── WEIGHT ──────────────────────────────────────────────────────────────
+  - name: avg_weight_7d
+    label: "Average Weight (7-day)"
+    description: "Mean body weight over the trailing 7 days"
+    type: simple
+    type_params:
+      measure: weight_kg_avg
+    filter: "{{ Dimension('date') }} >= dateadd('day', -7, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-anth:Weight"
+      catalog_table: "body_composition"
+      unit: "kg"
+
+  - name: avg_weight_30d
+    label: "Average Weight (30-day)"
+    description: "Mean body weight over the trailing 30 days — primary trend signal for weight loss program"
+    type: simple
+    type_params:
+      measure: weight_kg_avg
+    filter: "{{ Dimension('date') }} >= dateadd('day', -30, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-anth:Weight"
+      catalog_table: "body_composition"
+      unit: "kg"
+
+  - name: avg_weight_90d
+    label: "Average Weight (90-day)"
+    description: "Mean body weight over the trailing 90 days — slow trend signal smoothing daily noise"
+    type: simple
+    type_params:
+      measure: weight_kg_avg
+    filter: "{{ Dimension('date') }} >= dateadd('day', -90, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-anth:Weight"
+      catalog_table: "body_composition"
+      unit: "kg"
+
+  - name: weight_change_30d
+    label: "Weight Change (30-day Δ)"
+    description: "Difference between latest and 30-day-prior weight"
+    type: derived
+    type_params:
+      expr: "avg_weight_7d - avg_weight_30d"
+      metrics: [avg_weight_7d, avg_weight_30d]
+    meta:
+      tier: 1
+      ontology_class: "crv-anth:Weight"
+      catalog_table: "body_composition"
+      unit: "kg"
+      interpretation: "Negative = weight loss"
+
+  # ── BODY FAT ────────────────────────────────────────────────────────────
+  - name: avg_body_fat_pct_30d
+    label: "Average Body Fat % (30-day)"
+    type: simple
+    type_params:
+      measure: body_fat_pct_avg
+    filter: "{{ Dimension('date') }} >= dateadd('day', -30, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-anth:BodyFatPercentage"
+      catalog_table: "body_composition"
+      unit: "%"
+      target_optimal_max: 20
+
+  # ── VISCERAL FAT ────────────────────────────────────────────────────────
+  - name: avg_visceral_fat_30d
+    label: "Average Visceral Fat (30-day)"
+    description: "Average FitDays visceral fat level over trailing 30 days. Used as proxy for central obesity in metabolic syndrome composite (waist circumference not measured)."
+    type: simple
+    type_params:
+      measure: visceral_fat_avg
+    filter: "{{ Dimension('date') }} >= dateadd('day', -30, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-anth:VisceralFat"
+      catalog_table: "body_composition"
+      unit: "level (1-59 FitDays scale)"
+      target_optimal_max: 9
+
+  # ── MUSCLE MASS ─────────────────────────────────────────────────────────
+  - name: avg_muscle_mass_30d
+    label: "Average Muscle Mass (30-day)"
+    type: simple
+    type_params:
+      measure: muscle_mass_kg_avg
+    filter: "{{ Dimension('date') }} >= dateadd('day', -30, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-anth:MuscleMass"
+      catalog_table: "body_composition"
+      unit: "kg"
+
+  - name: latest_smi
+    label: "Latest Skeletal Muscle Index (SMI)"
+    description: "Most recent SMI (skeletal muscle / height²) — sarcopenia threshold per EWGSOP2 is <7.0 kg/m² in men by BIA"
+    type: simple
+    type_params:
+      measure: smi_avg
+    filter: "{{ Dimension('date') }} = (SELECT MAX(date) FROM body_composition WHERE smi IS NOT NULL)"
+    meta:
+      tier: 1
+      ontology_class: "crv-anth:SkeletalMuscleIndex"
+      catalog_table: "body_composition"
+      unit: "kg/m²"
+      sarcopenia_threshold_men: 7.0
+
+  # ── BMR ─────────────────────────────────────────────────────────────────
+  - name: avg_bmr_30d
+    label: "Average BMR (30-day)"
+    type: simple
+    type_params:
+      measure: bmr_kcal_avg
+    filter: "{{ Dimension('date') }} >= dateadd('day', -30, current_date)"
+    meta:
+      tier: 1
+      ontology_class: "crv-anth:BasalMetabolicRate"
+      catalog_table: "body_composition"
+      unit: "kcal/day"
+
+  # ── DATA FRESHNESS ──────────────────────────────────────────────────────
+  - name: days_since_last_weighin
+    label: "Days Since Last Weigh-in"
+    description: "Data freshness signal — nudges user to step on scale when stale"
+    type: simple
+    type_params:
+      measure: measurement_count
+    meta:
+      tier: 1
+      catalog_table: "body_composition"
+      unit: "days"
+      warn_threshold: 14
+      error_threshold: 30
+      sql_override: "SELECT julianday('now') - julianday(MAX(date)) FROM body_composition"

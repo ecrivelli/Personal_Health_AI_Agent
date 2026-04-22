@@ -1,0 +1,2085 @@
+{
+  "nodes": {
+    "weight": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Total body weight"
+    },
+    "body_fat_pct": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "%",
+      "description": "Body fat percentage"
+    },
+    "visceral_fat": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "level",
+      "description": "Visceral fat level"
+    },
+    "muscle_mass": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Total muscle mass"
+    },
+    "skeletal_muscle_pct": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "%",
+      "description": "Skeletal muscle percentage"
+    },
+    "bmr": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kcal",
+      "description": "Basal metabolic rate"
+    },
+    "body_water_pct": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "%",
+      "description": "Body water percentage"
+    },
+    "bmi": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg/m2",
+      "description": "Body Mass Index"
+    },
+    "subcutaneous_fat": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "%",
+      "description": "Subcutaneous fat percentage"
+    },
+    "bone_mass": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Bone mass"
+    },
+    "weekly_steps": {
+      "category": "activity",
+      "type": "metric",
+      "unit": "steps",
+      "description": "Weekly total steps"
+    },
+    "cardio_exercise": {
+      "category": "activity",
+      "type": "activity",
+      "unit": "sessions",
+      "description": "Cardio exercise (running, cycling, swimming)"
+    },
+    "resistance_training": {
+      "category": "activity",
+      "type": "activity",
+      "unit": "sessions",
+      "description": "Gym/resistance training"
+    },
+    "pilates": {
+      "category": "activity",
+      "type": "activity",
+      "unit": "sessions",
+      "description": "Pilates sessions"
+    },
+    "floors_climbed": {
+      "category": "activity",
+      "type": "metric",
+      "unit": "floors",
+      "description": "Weekly floors climbed"
+    },
+    "sleep_quality": {
+      "category": "lifestyle",
+      "type": "metric",
+      "unit": "score",
+      "description": "Average sleep quality score"
+    },
+    "sleep_duration": {
+      "category": "lifestyle",
+      "type": "metric",
+      "unit": "minutes",
+      "description": "Average sleep duration"
+    },
+    "stress_level": {
+      "category": "lifestyle",
+      "type": "metric",
+      "unit": "score",
+      "description": "Average stress score"
+    },
+    "glucose": {
+      "category": "metabolic",
+      "type": "biomarker",
+      "unit": "mg/dL",
+      "description": "Fasting blood glucose"
+    },
+    "insulin": {
+      "category": "metabolic",
+      "type": "biomarker",
+      "unit": "mU/L",
+      "description": "Fasting insulin"
+    },
+    "homa_ir": {
+      "category": "metabolic",
+      "type": "biomarker",
+      "unit": "",
+      "description": "Insulin resistance index"
+    },
+    "hba1c": {
+      "category": "metabolic",
+      "type": "biomarker",
+      "unit": "%",
+      "description": "Hemoglobin A1c (3-month glucose average)"
+    },
+    "uric_acid": {
+      "category": "metabolic",
+      "type": "biomarker",
+      "unit": "mg/dL",
+      "description": "Uric acid"
+    },
+    "total_cholesterol": {
+      "category": "lipids",
+      "type": "biomarker",
+      "unit": "mg/dL",
+      "description": "Total cholesterol"
+    },
+    "ldl": {
+      "category": "lipids",
+      "type": "biomarker",
+      "unit": "mg/dL",
+      "description": "LDL cholesterol"
+    },
+    "hdl": {
+      "category": "lipids",
+      "type": "biomarker",
+      "unit": "mg/dL",
+      "description": "HDL cholesterol"
+    },
+    "triglycerides": {
+      "category": "lipids",
+      "type": "biomarker",
+      "unit": "mg/dL",
+      "description": "Triglycerides"
+    },
+    "vldl": {
+      "category": "lipids",
+      "type": "biomarker",
+      "unit": "mg/dL",
+      "description": "VLDL cholesterol"
+    },
+    "testosterone": {
+      "category": "hormones",
+      "type": "biomarker",
+      "unit": "ng/dL",
+      "description": "Total testosterone"
+    },
+    "free_testosterone": {
+      "category": "hormones",
+      "type": "biomarker",
+      "unit": "pmol/L",
+      "description": "Free testosterone"
+    },
+    "shbg": {
+      "category": "hormones",
+      "type": "biomarker",
+      "unit": "nmol/L",
+      "description": "Sex hormone binding globulin"
+    },
+    "estradiol": {
+      "category": "hormones",
+      "type": "biomarker",
+      "unit": "ng/dL",
+      "description": "Estradiol"
+    },
+    "cortisol": {
+      "category": "hormones",
+      "type": "biomarker",
+      "unit": "mcg/dL",
+      "description": "Morning cortisol"
+    },
+    "igf1": {
+      "category": "hormones",
+      "type": "biomarker",
+      "unit": "ng/mL",
+      "description": "Insulin-like Growth Factor 1"
+    },
+    "dhea": {
+      "category": "hormones",
+      "type": "biomarker",
+      "unit": "ng/dL",
+      "description": "DHEA"
+    },
+    "tsh": {
+      "category": "thyroid",
+      "type": "biomarker",
+      "unit": "mUI/L",
+      "description": "Thyroid stimulating hormone"
+    },
+    "t4_livre": {
+      "category": "thyroid",
+      "type": "biomarker",
+      "unit": "ng/dL",
+      "description": "Free T4"
+    },
+    "lh": {
+      "category": "hormones",
+      "type": "biomarker",
+      "unit": "UI/L",
+      "description": "Luteinizing hormone"
+    },
+    "fsh": {
+      "category": "hormones",
+      "type": "biomarker",
+      "unit": "UI/L",
+      "description": "Follicle-stimulating hormone"
+    },
+    "prolactin": {
+      "category": "hormones",
+      "type": "biomarker",
+      "unit": "mcg/L",
+      "description": "Prolactin"
+    },
+    "ast": {
+      "category": "liver",
+      "type": "biomarker",
+      "unit": "U/L",
+      "description": "AST (TGO)"
+    },
+    "alt": {
+      "category": "liver",
+      "type": "biomarker",
+      "unit": "U/L",
+      "description": "ALT (TGP)"
+    },
+    "ggt": {
+      "category": "liver",
+      "type": "biomarker",
+      "unit": "U/L",
+      "description": "Gamma-GT"
+    },
+    "creatinine": {
+      "category": "kidney",
+      "type": "biomarker",
+      "unit": "mg/dL",
+      "description": "Serum creatinine"
+    },
+    "gfr": {
+      "category": "kidney",
+      "type": "biomarker",
+      "unit": "mL/min",
+      "description": "Glomerular filtration rate"
+    },
+    "urea": {
+      "category": "kidney",
+      "type": "biomarker",
+      "unit": "mg/dL",
+      "description": "Blood urea"
+    },
+    "crp": {
+      "category": "inflammation",
+      "type": "biomarker",
+      "unit": "mg/dL",
+      "description": "C-reactive protein (ultrasensitive)"
+    },
+    "vitamin_d": {
+      "category": "vitamins",
+      "type": "biomarker",
+      "unit": "ng/mL",
+      "description": "25-OH Vitamin D"
+    },
+    "vitamin_b12": {
+      "category": "vitamins",
+      "type": "biomarker",
+      "unit": "ng/L",
+      "description": "Vitamin B-12"
+    },
+    "ferritin": {
+      "category": "iron",
+      "type": "biomarker",
+      "unit": "mcg/L",
+      "description": "Ferritin (iron stores)"
+    },
+    "iron": {
+      "category": "iron",
+      "type": "biomarker",
+      "unit": "mcg/dL",
+      "description": "Serum iron"
+    },
+    "magnesium": {
+      "category": "vitamins",
+      "type": "biomarker",
+      "unit": "mg/dL",
+      "description": "Serum magnesium"
+    },
+    "zinc": {
+      "category": "vitamins",
+      "type": "biomarker",
+      "unit": "mcg/mL",
+      "description": "Plasma zinc"
+    },
+    "ck": {
+      "category": "muscle",
+      "type": "biomarker",
+      "unit": "U/L",
+      "description": "Creatine kinase (muscle damage)"
+    },
+    "insulin_resistance": {
+      "category": "condition",
+      "type": "condition",
+      "unit": "",
+      "description": "Insulin resistance syndrome"
+    },
+    "metabolic_syndrome": {
+      "category": "condition",
+      "type": "condition",
+      "unit": "",
+      "description": "Metabolic syndrome risk"
+    },
+    "cardiovascular_risk": {
+      "category": "condition",
+      "type": "condition",
+      "unit": "",
+      "description": "Cardiovascular risk profile"
+    },
+    "sarcopenia_risk": {
+      "category": "condition",
+      "type": "condition",
+      "unit": "",
+      "description": "Sarcopenia/muscle loss risk"
+    },
+    "hepatic_steatosis": {
+      "category": "condition",
+      "type": "condition",
+      "unit": "",
+      "description": "Fatty liver disease risk"
+    },
+    "overtraining": {
+      "category": "condition",
+      "type": "condition",
+      "unit": "",
+      "description": "Overtraining syndrome"
+    },
+    "recovery_status": {
+      "category": "condition",
+      "type": "condition",
+      "unit": "",
+      "description": "Physical recovery status"
+    },
+    "ahi": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "events/hour",
+      "description": "Apnea-Hypopnea Index — primary OSA severity measure"
+    },
+    "spo2_nadir": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "%",
+      "description": "Minimum oxygen saturation during sleep"
+    },
+    "n3_sleep_pct": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "%",
+      "description": "Deep/slow-wave sleep percentage (N3)"
+    },
+    "epworth_score": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "score",
+      "description": "Epworth Sleepiness Scale (0-24, daytime sleepiness)"
+    },
+    "microarousals": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "events/hour",
+      "description": "Sleep fragmentation index (microarousals per hour)"
+    },
+    "obstructive_sleep_apnea": {
+      "category": "condition",
+      "type": "condition",
+      "unit": "",
+      "description": "Obstructive sleep apnea (diagnosed moderate, AHI 18.1)"
+    },
+    "daytime_sleepiness": {
+      "category": "condition",
+      "type": "condition",
+      "unit": "",
+      "description": "Excessive daytime sleepiness affecting energy and activity"
+    },
+    "leptin": {
+      "category": "hormones",
+      "type": "biomarker",
+      "unit": "ng/mL",
+      "description": "Leptin — satiety hormone (not yet measured)"
+    },
+    "ghrelin": {
+      "category": "hormones",
+      "type": "biomarker",
+      "unit": "pg/mL",
+      "description": "Ghrelin — hunger hormone (not yet measured)"
+    },
+    "growth_hormone": {
+      "category": "hormones",
+      "type": "biomarker",
+      "unit": "ng/mL",
+      "description": "Growth hormone — released during N3 sleep (not yet measured)"
+    },
+    "weight_kg": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Total body weight. Daily oscillations of ±1–2 kg are physiologically normal (glycogen + hydration). Use measure avg_weig"
+    },
+    "subcutaneous_fat_pct": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "%",
+      "description": "Subcutaneous fat as % of weight. Less metabolically active than visceral fat but still relevant for overall body composi"
+    },
+    "muscle_mass_kg": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Total muscle mass in kg. Primary anti-sarcopenia metric. Men 50+ lose 0.5–1.0% of muscle mass/year untreated. Patient ra"
+    },
+    "bone_mass_kg": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Estimated bone mass by BIA. Stable at 5.2–5.4 kg. Monitor for osteopenia risk — resistance training and Vitamin D are pr"
+    },
+    "protein_pct": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "%",
+      "description": "Protein as % of body weight. Reflects dietary protein adequacy. Rising protein_pct supports muscle anabolism. Target > 1"
+    },
+    "bmr_kcal": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kcal/day",
+      "description": "Basal metabolic rate. Driven primarily by muscle mass (+13–20 kcal per kg of muscle). Rising BMR is a proxy for genuine "
+    },
+    "body_age": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "years",
+      "description": "Metabolic age estimated from composite BIA parameters. Should be ≤ chronological age. Patient trend: 49 → 48 (improved b"
+    },
+    "fat_mass_kg": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Absolute fat mass. More informative than fat_pct alone when weight is changing — stable or falling fat_mass_kg despite r"
+    },
+    "water_weight_kg": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Absolute water mass. Fluctuates most day-to-day."
+    },
+    "skeletal_muscle_mass_kg": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Absolute skeletal muscle mass (subset of total muscle_mass_kg). Key sarcopenia screening metric alongside SMI."
+    },
+    "fat_free_weight_kg": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Fat-free body weight = muscle + bone + water + organs. Increasing fat_free_weight while weight is stable = recomposition"
+    },
+    "smi": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg/m²",
+      "description": "Skeletal Muscle Index = skeletal_muscle_mass_kg / height_m². Sarcopenia diagnostic threshold for men: SMI < 7.0 kg/m² (E"
+    },
+    "body_score": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "points (0–100)",
+      "description": "FitDays composite body composition score. Higher = better. Patient range: 81–88; peak 88 on 2025-02-13. Use as a simple "
+    },
+    "seg_fat_right_arm": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Right arm segmental fat analysis (kg)"
+    },
+    "seg_fat_left_arm": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Left arm segmental fat analysis (kg)"
+    },
+    "seg_fat_trunk": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Trunk segmental fat (kg). Elevated trunk fat is the strongest segmental predictor of visceral fat accumulation."
+    },
+    "seg_fat_right_leg": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Right leg segmental fat (kg)"
+    },
+    "seg_fat_left_leg": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Left leg segmental fat (kg)"
+    },
+    "seg_muscle_right_arm": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Right arm muscle balance (kg)"
+    },
+    "seg_muscle_left_arm": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Left arm muscle balance (kg). Compare to right arm for asymmetry."
+    },
+    "seg_muscle_trunk": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Trunk muscle mass (kg). Largest muscle group; dominant BMR contributor."
+    },
+    "seg_muscle_right_leg": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Right leg muscle mass (kg)"
+    },
+    "seg_muscle_left_leg": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "kg",
+      "description": "Left leg muscle mass (kg)"
+    },
+    "impedance_right_arm": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "Ω",
+      "description": "Raw BIA impedance right arm. Higher impedance = less water/muscle."
+    },
+    "impedance_left_arm": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "Ω",
+      "description": "Raw BIA impedance left arm"
+    },
+    "impedance_trunk": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "Ω",
+      "description": "Raw BIA impedance trunk"
+    },
+    "impedance_right_leg": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "Ω",
+      "description": "Raw BIA impedance right leg"
+    },
+    "impedance_left_leg": {
+      "category": "body_composition",
+      "type": "metric",
+      "unit": "Ω",
+      "description": "Raw BIA impedance left leg"
+    },
+    "avg_stress_score": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "score",
+      "description": "Mean physiological stress score over the period. Target: maintain < 40. Values > 50 sustained over weeks signal cortisol"
+    },
+    "avg_sleep_score": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "score",
+      "description": "Mean Garmin sleep score over the period. Target ≥ 75."
+    },
+    "duration_minutes": {
+      "category": "activity",
+      "type": "metric",
+      "unit": "minutes",
+      "description": "Average nightly sleep duration. Target for metabolic health: 420–480 min (7–8 h). In OSA patients, quality (score) matte"
+    },
+    "sleep_deficit_minutes": {
+      "category": "activity",
+      "type": "metric",
+      "unit": "minutes",
+      "description": "Cumulative weekly sleep deficit (duration − sleep need). Negative values = undersleeping. Deficits > 60 min/week linked "
+    },
+    "ahi_severity": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "",
+      "description": "OSA severity classification per AASM criteria"
+    },
+    "spo2_min_pct": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "%",
+      "description": "Minimum nocturnal blood oxygen saturation. Values < 90% indicate clinically significant hypoxemia requiring intervention"
+    },
+    "spo2_mean_pct": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "%",
+      "description": "Mean nocturnal SpO2. Target > 95%"
+    },
+    "sleep_efficiency_pct": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "%",
+      "description": "% of time in bed actually asleep. Target > 85%"
+    },
+    "n3_pct": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "%",
+      "description": "% of total sleep time in deep (N3/slow-wave) sleep. Critical for growth hormone secretion and muscle protein repair. OSA"
+    },
+    "rem_pct": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "%",
+      "description": "% of total sleep time in REM. Important for testosterone secretion and memory consolidation. Typically suppressed by OSA"
+    },
+    "microarousals_per_hour": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "events/hour",
+      "description": "Microarousal index. Elevated in OSA; fragments sleep architecture even when AHI appears borderline."
+    },
+    "total_sleep_time_min": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "minutes",
+      "description": "Total sleep time in minutes"
+    },
+    "obstructive_apneas": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "",
+      "description": "Total count of obstructive apnea events during study"
+    },
+    "hypopneas": {
+      "category": "sleep",
+      "type": "metric",
+      "unit": "",
+      "description": "Total count of hypopnea events during study"
+    },
+    "avg_weight_7d": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "kg",
+      "description": "Rolling 7-day average body weight. Smooths daily hydration and glycogen noise to reveal true fat/muscle trends. Always p"
+    },
+    "avg_body_fat_pct": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "%",
+      "description": "Average body fat percentage over the selected date range. A decreasing trend confirms fat loss even when total weight is"
+    },
+    "fat_mass_change_kg": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "kg",
+      "description": "Absolute change in fat mass (kg) from earliest to latest measurement in the selected period. Negative = fat lost. Use al"
+    },
+    "muscle_mass_change_kg": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "kg",
+      "description": "Absolute change in muscle mass (kg) from earliest to latest measurement. Positive = muscle gained. Key anti-sarcopenia i"
+    },
+    "avg_visceral_fat": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "level",
+      "description": "Average visceral fat level. Alert threshold: ≥ 9. Patient average in this dataset is ~6.4, driven up by holiday period ("
+    },
+    "avg_bmr": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "kcal/day",
+      "description": "Average BMR over the period. Rising BMR confirms lean mass gain. A change of +22 kcal/day corresponds to roughly +1 kg o"
+    },
+    "avg_body_score": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "points",
+      "description": "Average FitDays composite body score. Patient peak: 88 (2025-02-13)."
+    },
+    "avg_weekly_steps": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "steps",
+      "description": "Average weekly step count over the selected period. Target ≥ 70,000/week."
+    },
+    "cumulative_sleep_deficit": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "minutes",
+      "description": "Total sleep deficit in minutes over the period. Negative = chronic undersleeping. Large deficits impair cortisol regulat"
+    },
+    "resistance_sessions_per_month": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "sessions",
+      "description": "Gym/resistance training sessions per month. Target ≥ 12/month (3/week). Primary driver of muscle mass gain and BMR eleva"
+    },
+    "cardio_sessions_per_month": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "sessions",
+      "description": "Aerobic exercise sessions per month (running, cycling, swimming, walking). Target ≥ 8/month (2/week). Primary driver of "
+    },
+    "cardio_minutes_per_month": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "minutes",
+      "description": "Total aerobic training duration per month. WHO target: ≥ 150 min/week moderate or ≥ 75 min/week vigorous intensity for c"
+    },
+    "flagged_biomarker_count": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "count",
+      "description": "Number of biomarkers flagged as high, low, or below detection limit in the most recent lab panel. Use to triage which ca"
+    },
+    "latest_biomarker_value": {
+      "category": "derived_metric",
+      "type": "measure",
+      "unit": "per biomarker",
+      "description": "Most recent measured value for a given biomarker. Use with dimension: biomarker_name to query individual markers."
+    }
+  },
+  "edges": [
+    {
+      "source": "weight",
+      "target": "metabolic_syndrome",
+      "relationship": "risk_factor",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "strong",
+      "mechanism": "Obesity is core component",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "weight",
+      "target": "bmi",
+      "relationship": "determines",
+      "direction_of_effect": "+",
+      "prior_strength": 0.95,
+      "evidence_level": "strong",
+      "mechanism": "BMI = weight / height²",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "body_fat_pct",
+      "target": "shbg",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Adiposity reduces SHBG production",
+      "computed_correlation": 0.0,
+      "lag_weeks": 4
+    },
+    {
+      "source": "body_fat_pct",
+      "target": "estradiol",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Adipose aromatase converts T to E2",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "body_fat_pct",
+      "target": "crp",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Adiposity promotes inflammation",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "body_fat_pct",
+      "target": "weight",
+      "relationship": "contributes",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Fat mass is a component of total weight",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "body_fat_pct",
+      "target": "subcutaneous_fat",
+      "relationship": "contains",
+      "direction_of_effect": "+",
+      "prior_strength": 0.8,
+      "evidence_level": "strong",
+      "mechanism": "Subcutaneous fat is largest fat depot",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "visceral_fat",
+      "target": "insulin_resistance",
+      "relationship": "promotes",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Visceral fat secretes inflammatory cytokines",
+      "computed_correlation": 0.0,
+      "lag_weeks": 2
+    },
+    {
+      "source": "visceral_fat",
+      "target": "crp",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Visceral adipose is inflammatory",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "visceral_fat",
+      "target": "cardiovascular_risk",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Independent CVD risk factor",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "visceral_fat",
+      "target": "hepatic_steatosis",
+      "relationship": "promotes",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Visceral fat drives hepatic fat deposition",
+      "computed_correlation": 0.0,
+      "lag_weeks": 8
+    },
+    {
+      "source": "visceral_fat",
+      "target": "metabolic_syndrome",
+      "relationship": "risk_factor",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Central adiposity is key criterion",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "muscle_mass",
+      "target": "creatinine",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.4,
+      "evidence_level": "moderate",
+      "mechanism": "More muscle produces more creatinine",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "muscle_mass",
+      "target": "bmr",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Muscle is metabolically active tissue",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "muscle_mass",
+      "target": "weight",
+      "relationship": "contributes",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Lean mass is a component of total weight",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "body_water_pct",
+      "target": "muscle_mass",
+      "relationship": "correlates",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Muscle tissue is ~75% water",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "weekly_steps",
+      "target": "weight",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.4,
+      "evidence_level": "moderate",
+      "mechanism": "NEAT contributes to daily energy expenditure",
+      "computed_correlation": 0.0,
+      "data_support": {
+        "pearson_r": 0.3324,
+        "n": 43,
+        "confirmed": false,
+        "correlation_label": "steps_vs_weight"
+      }
+    },
+    {
+      "source": "weekly_steps",
+      "target": "visceral_fat",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Habitual walking reduces visceral fat",
+      "computed_correlation": 0.0,
+      "data_support": {
+        "pearson_r": 0.2421,
+        "n": 43,
+        "confirmed": false,
+        "correlation_label": "steps_vs_visceral_fat"
+      }
+    },
+    {
+      "source": "weekly_steps",
+      "target": "homa_ir",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.4,
+      "evidence_level": "moderate",
+      "mechanism": "Regular movement improves insulin sensitivity",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "cardio_exercise",
+      "target": "body_fat_pct",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Aerobic exercise increases fat oxidation and energy expenditure",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "cardio_exercise",
+      "target": "visceral_fat",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.8,
+      "evidence_level": "strong",
+      "mechanism": "Cardio preferentially reduces visceral adipose tissue",
+      "computed_correlation": 0.0,
+      "lag_weeks": 3
+    },
+    {
+      "source": "cardio_exercise",
+      "target": "weight",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Energy expenditure contributes to caloric deficit",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "cardio_exercise",
+      "target": "hdl",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Regular aerobic exercise raises HDL cholesterol",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "cardio_exercise",
+      "target": "triglycerides",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Exercise improves triglyceride clearance",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "cardio_exercise",
+      "target": "cardiovascular_risk",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.8,
+      "evidence_level": "strong",
+      "mechanism": "Cardioprotective effects well established",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "cardio_exercise",
+      "target": "crp",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.4,
+      "evidence_level": "moderate",
+      "mechanism": "Regular exercise reduces systemic inflammation",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "resistance_training",
+      "target": "muscle_mass",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.8,
+      "evidence_level": "strong",
+      "mechanism": "Mechanical tension drives muscle protein synthesis",
+      "computed_correlation": 0.0,
+      "lag_weeks": 3
+    },
+    {
+      "source": "resistance_training",
+      "target": "skeletal_muscle_pct",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Progressive overload increases lean mass",
+      "computed_correlation": 0.0,
+      "lag_weeks": 4
+    },
+    {
+      "source": "resistance_training",
+      "target": "bmr",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "moderate",
+      "mechanism": "Increased muscle mass raises resting metabolic rate",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "resistance_training",
+      "target": "bone_mass",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Weight-bearing exercise promotes bone density",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "resistance_training",
+      "target": "testosterone",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.4,
+      "evidence_level": "moderate",
+      "mechanism": "Acute testosterone response to resistance exercise",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "resistance_training",
+      "target": "igf1",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Resistance training stimulates IGF-1 signaling",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "resistance_training",
+      "target": "ck",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.8,
+      "evidence_level": "strong",
+      "mechanism": "Training-induced muscle damage",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "resistance_training",
+      "target": "insulin",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Improved insulin sensitivity from muscle glucose uptake",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "resistance_training",
+      "target": "sarcopenia_risk",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.9,
+      "evidence_level": "strong",
+      "mechanism": "Primary intervention against age-related muscle loss",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "resistance_training",
+      "target": "creatinine",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.3,
+      "evidence_level": "moderate",
+      "mechanism": "Acute exercise elevates creatinine",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "pilates",
+      "target": "muscle_mass",
+      "relationship": "maintains",
+      "direction_of_effect": "+",
+      "prior_strength": 0.3,
+      "evidence_level": "moderate",
+      "mechanism": "Core strengthening with modest hypertrophy stimulus",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "pilates",
+      "target": "stress_level",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.4,
+      "evidence_level": "moderate",
+      "mechanism": "Mind-body exercise reduces perceived stress",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "floors_climbed",
+      "target": "cardio_exercise",
+      "relationship": "supplements",
+      "direction_of_effect": "+",
+      "prior_strength": 0.3,
+      "evidence_level": "weak",
+      "mechanism": "Additional cardiovascular stimulus",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "sleep_quality",
+      "target": "cortisol",
+      "relationship": "modulates",
+      "direction_of_effect": "-",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Poor sleep elevates morning cortisol",
+      "computed_correlation": 0.0,
+      "lag_weeks": 1
+    },
+    {
+      "source": "sleep_quality",
+      "target": "testosterone",
+      "relationship": "supports",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Testosterone primarily produced during deep sleep",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "sleep_quality",
+      "target": "homa_ir",
+      "relationship": "modulates",
+      "direction_of_effect": "-",
+      "prior_strength": 0.5,
+      "evidence_level": "strong",
+      "mechanism": "Sleep deprivation impairs insulin sensitivity",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "sleep_quality",
+      "target": "weight",
+      "relationship": "modulates",
+      "direction_of_effect": "-",
+      "prior_strength": 0.4,
+      "evidence_level": "strong",
+      "mechanism": "Poor sleep increases appetite hormones and weight gain",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "sleep_quality",
+      "target": "recovery_status",
+      "relationship": "supports",
+      "direction_of_effect": "+",
+      "prior_strength": 0.8,
+      "evidence_level": "strong",
+      "mechanism": "Sleep is primary recovery mechanism",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "sleep_quality",
+      "target": "crp",
+      "relationship": "modulates",
+      "direction_of_effect": "-",
+      "prior_strength": 0.4,
+      "evidence_level": "moderate",
+      "mechanism": "Sleep deprivation increases systemic inflammation",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "sleep_quality",
+      "target": "ck",
+      "relationship": "modulates",
+      "direction_of_effect": "-",
+      "prior_strength": 0.3,
+      "evidence_level": "moderate",
+      "mechanism": "Good sleep accelerates CK clearance",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "sleep_duration",
+      "target": "sleep_quality",
+      "relationship": "contributes",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Adequate duration necessary for quality sleep",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "sleep_duration",
+      "target": "cortisol",
+      "relationship": "modulates",
+      "direction_of_effect": "-",
+      "prior_strength": 0.5,
+      "evidence_level": "strong",
+      "mechanism": "Short sleep elevates cortisol",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "stress_level",
+      "target": "cortisol",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.8,
+      "evidence_level": "strong",
+      "mechanism": "Psychological stress activates HPA axis",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "stress_level",
+      "target": "sleep_quality",
+      "relationship": "impairs",
+      "direction_of_effect": "-",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Stress disrupts sleep architecture",
+      "computed_correlation": 0.0,
+      "lag_weeks": 0
+    },
+    {
+      "source": "stress_level",
+      "target": "visceral_fat",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "strong",
+      "mechanism": "Cortisol promotes visceral fat deposition",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "stress_level",
+      "target": "homa_ir",
+      "relationship": "worsens",
+      "direction_of_effect": "+",
+      "prior_strength": 0.4,
+      "evidence_level": "moderate",
+      "mechanism": "Chronic stress impairs glucose metabolism",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "glucose",
+      "target": "homa_ir",
+      "relationship": "defines",
+      "direction_of_effect": "+",
+      "prior_strength": 0.95,
+      "evidence_level": "strong",
+      "mechanism": "HOMA-IR = (glucose × insulin) / 405",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "glucose",
+      "target": "metabolic_syndrome",
+      "relationship": "risk_factor",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Hyperglycemia is a criterion",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "insulin",
+      "target": "homa_ir",
+      "relationship": "defines",
+      "direction_of_effect": "+",
+      "prior_strength": 0.95,
+      "evidence_level": "strong",
+      "mechanism": "HOMA-IR = (glucose × insulin) / 405",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "homa_ir",
+      "target": "insulin_resistance",
+      "relationship": "indicates",
+      "direction_of_effect": "+",
+      "prior_strength": 0.9,
+      "evidence_level": "strong",
+      "mechanism": "Direct measure of insulin resistance",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "hba1c",
+      "target": "glucose",
+      "relationship": "reflects",
+      "direction_of_effect": "+",
+      "prior_strength": 0.9,
+      "evidence_level": "strong",
+      "mechanism": "HbA1c reflects 3-month average glucose",
+      "computed_correlation": 0.0,
+      "lag_weeks": 12
+    },
+    {
+      "source": "total_cholesterol",
+      "target": "ldl",
+      "relationship": "contains",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Total = LDL + HDL + VLDL",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "ldl",
+      "target": "cardiovascular_risk",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.8,
+      "evidence_level": "strong",
+      "mechanism": "Primary atherogenic lipoprotein",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "hdl",
+      "target": "cardiovascular_risk",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Reverse cholesterol transport",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "hdl",
+      "target": "metabolic_syndrome",
+      "relationship": "protective",
+      "direction_of_effect": "-",
+      "prior_strength": 0.5,
+      "evidence_level": "strong",
+      "mechanism": "Low HDL is a criterion",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "triglycerides",
+      "target": "vldl",
+      "relationship": "determines",
+      "direction_of_effect": "+",
+      "prior_strength": 0.9,
+      "evidence_level": "strong",
+      "mechanism": "VLDL carries triglycerides",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "triglycerides",
+      "target": "cardiovascular_risk",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Independent risk factor",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "triglycerides",
+      "target": "metabolic_syndrome",
+      "relationship": "risk_factor",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "strong",
+      "mechanism": "Hypertriglyceridemia is a criterion",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "testosterone",
+      "target": "muscle_mass",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Anabolic hormone drives protein synthesis",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "testosterone",
+      "target": "body_fat_pct",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Testosterone promotes lipolysis",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "testosterone",
+      "target": "visceral_fat",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Testosterone particularly reduces visceral adiposity",
+      "computed_correlation": 0.0,
+      "lag_weeks": 6
+    },
+    {
+      "source": "testosterone",
+      "target": "bmr",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.4,
+      "evidence_level": "moderate",
+      "mechanism": "Testosterone increases metabolic rate",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "testosterone",
+      "target": "hdl",
+      "relationship": "modulates",
+      "direction_of_effect": "-",
+      "prior_strength": 0.3,
+      "evidence_level": "moderate",
+      "mechanism": "Exogenous testosterone can lower HDL",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "testosterone",
+      "target": "estradiol",
+      "relationship": "converts",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Aromatase converts testosterone to estradiol",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "testosterone",
+      "target": "lh",
+      "relationship": "suppresses",
+      "direction_of_effect": "-",
+      "prior_strength": 0.9,
+      "evidence_level": "strong",
+      "mechanism": "Exogenous T suppresses LH via negative feedback",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "testosterone",
+      "target": "fsh",
+      "relationship": "suppresses",
+      "direction_of_effect": "-",
+      "prior_strength": 0.9,
+      "evidence_level": "strong",
+      "mechanism": "Exogenous T suppresses FSH via negative feedback",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "shbg",
+      "target": "free_testosterone",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.8,
+      "evidence_level": "strong",
+      "mechanism": "SHBG binds testosterone reducing free fraction",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "cortisol",
+      "target": "visceral_fat",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Cortisol promotes visceral fat storage",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "cortisol",
+      "target": "muscle_mass",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.5,
+      "evidence_level": "strong",
+      "mechanism": "Cortisol is catabolic to muscle tissue",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "cortisol",
+      "target": "testosterone",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.4,
+      "evidence_level": "moderate",
+      "mechanism": "Chronic cortisol suppresses testosterone production",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "cortisol",
+      "target": "homa_ir",
+      "relationship": "worsens",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "strong",
+      "mechanism": "Cortisol impairs insulin signaling",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "cortisol",
+      "target": "glucose",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "strong",
+      "mechanism": "Cortisol promotes gluconeogenesis",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "igf1",
+      "target": "muscle_mass",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "strong",
+      "mechanism": "IGF-1 promotes muscle anabolism",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "igf1",
+      "target": "bone_mass",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.4,
+      "evidence_level": "moderate",
+      "mechanism": "IGF-1 supports bone formation",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "dhea",
+      "target": "testosterone",
+      "relationship": "precursor",
+      "direction_of_effect": "+",
+      "prior_strength": 0.3,
+      "evidence_level": "moderate",
+      "mechanism": "DHEA is upstream precursor to testosterone",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "dhea",
+      "target": "cortisol",
+      "relationship": "antagonizes",
+      "direction_of_effect": "-",
+      "prior_strength": 0.3,
+      "evidence_level": "moderate",
+      "mechanism": "DHEA/cortisol ratio reflects adrenal balance",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "tsh",
+      "target": "bmr",
+      "relationship": "modulates",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Thyroid hormones regulate metabolic rate",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "t4_livre",
+      "target": "bmr",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Free T4 directly drives metabolic rate",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "t4_livre",
+      "target": "weight",
+      "relationship": "modulates",
+      "direction_of_effect": "-",
+      "prior_strength": 0.4,
+      "evidence_level": "strong",
+      "mechanism": "Higher T4 increases energy expenditure",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "ast",
+      "target": "hepatic_steatosis",
+      "relationship": "indicates",
+      "direction_of_effect": "+",
+      "prior_strength": 0.4,
+      "evidence_level": "moderate",
+      "mechanism": "AST less specific than ALT for liver",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "ast",
+      "target": "overtraining",
+      "relationship": "indicates",
+      "direction_of_effect": "+",
+      "prior_strength": 0.3,
+      "evidence_level": "weak",
+      "mechanism": "Exercise can elevate AST",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "alt",
+      "target": "hepatic_steatosis",
+      "relationship": "indicates",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "moderate",
+      "mechanism": "ALT elevation suggests hepatocyte damage",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "ggt",
+      "target": "hepatic_steatosis",
+      "relationship": "indicates",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "GGT reflects hepatobiliary function",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "creatinine",
+      "target": "gfr",
+      "relationship": "inversely_related",
+      "direction_of_effect": "-",
+      "prior_strength": 0.9,
+      "evidence_level": "strong",
+      "mechanism": "Higher creatinine = lower GFR",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "crp",
+      "target": "cardiovascular_risk",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "strong",
+      "mechanism": "Inflammatory marker for CVD risk",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "vitamin_d",
+      "target": "testosterone",
+      "relationship": "supports",
+      "direction_of_effect": "+",
+      "prior_strength": 0.3,
+      "evidence_level": "moderate",
+      "mechanism": "Vitamin D supports testosterone production",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "vitamin_d",
+      "target": "bone_mass",
+      "relationship": "supports",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "strong",
+      "mechanism": "Essential for calcium absorption and bone health",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "vitamin_d",
+      "target": "insulin_resistance",
+      "relationship": "modulates",
+      "direction_of_effect": "-",
+      "prior_strength": 0.3,
+      "evidence_level": "moderate",
+      "mechanism": "Vitamin D deficiency associated with IR",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "iron",
+      "target": "ferritin",
+      "relationship": "stored_as",
+      "direction_of_effect": "+",
+      "prior_strength": 0.8,
+      "evidence_level": "strong",
+      "mechanism": "Ferritin reflects iron stores",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "magnesium",
+      "target": "sleep_quality",
+      "relationship": "supports",
+      "direction_of_effect": "+",
+      "prior_strength": 0.4,
+      "evidence_level": "moderate",
+      "mechanism": "Magnesium supports GABA-mediated sleep",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "magnesium",
+      "target": "insulin",
+      "relationship": "modulates",
+      "direction_of_effect": "-",
+      "prior_strength": 0.3,
+      "evidence_level": "moderate",
+      "mechanism": "Magnesium cofactor in insulin signaling",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "magnesium",
+      "target": "testosterone",
+      "relationship": "supports",
+      "direction_of_effect": "+",
+      "prior_strength": 0.3,
+      "evidence_level": "moderate",
+      "mechanism": "Magnesium supports testosterone production",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "zinc",
+      "target": "testosterone",
+      "relationship": "supports",
+      "direction_of_effect": "+",
+      "prior_strength": 0.4,
+      "evidence_level": "moderate",
+      "mechanism": "Zinc essential for testosterone synthesis",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "ck",
+      "target": "overtraining",
+      "relationship": "indicates",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Very high CK suggests excessive muscle damage",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "ck",
+      "target": "recovery_status",
+      "relationship": "inversely_related",
+      "direction_of_effect": "-",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "Elevated CK means incomplete recovery",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "insulin_resistance",
+      "target": "visceral_fat",
+      "relationship": "promotes",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "IR promotes fat storage",
+      "computed_correlation": 0.0,
+      "lag_weeks": 2
+    },
+    {
+      "source": "insulin_resistance",
+      "target": "triglycerides",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "IR increases hepatic VLDL production",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "insulin_resistance",
+      "target": "hdl",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.6,
+      "evidence_level": "strong",
+      "mechanism": "IR pattern: high TG, low HDL",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "insulin_resistance",
+      "target": "hepatic_steatosis",
+      "relationship": "promotes",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "IR drives hepatic fat accumulation",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "insulin_resistance",
+      "target": "metabolic_syndrome",
+      "relationship": "component",
+      "direction_of_effect": "+",
+      "prior_strength": 0.8,
+      "evidence_level": "strong",
+      "mechanism": "Core component of metabolic syndrome",
+      "computed_correlation": 0.0,
+      "lag_weeks": 8
+    },
+    {
+      "source": "weight",
+      "target": "obstructive_sleep_apnea",
+      "relationship": "risk_factor",
+      "direction_of_effect": "+",
+      "prior_strength": 0.8,
+      "evidence_level": "strong",
+      "mechanism": "Excess weight increases pharyngeal fat deposition and airway collapsibility. ~0.78 AHI reduction per kg lost.",
+      "computed_correlation": 0.0,
+      "lag_weeks": 4
+    },
+    {
+      "source": "body_fat_pct",
+      "target": "obstructive_sleep_apnea",
+      "relationship": "risk_factor",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Higher body fat increases neck circumference and pharyngeal collapsibility",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "visceral_fat",
+      "target": "obstructive_sleep_apnea",
+      "relationship": "promotes",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Visceral adiposity increases abdominal pressure reducing lung volume and upper airway patency",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "obstructive_sleep_apnea",
+      "target": "ahi",
+      "relationship": "determines",
+      "direction_of_effect": "+",
+      "prior_strength": 0.95,
+      "evidence_level": "strong",
+      "mechanism": "AHI is the diagnostic severity index for OSA",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "obstructive_sleep_apnea",
+      "target": "insulin_resistance",
+      "relationship": "promotes",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Intermittent hypoxia and sleep fragmentation increase insulin resistance independent of BMI",
+      "computed_correlation": 0.0,
+      "lag_weeks": 4
+    },
+    {
+      "source": "obstructive_sleep_apnea",
+      "target": "cortisol",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "moderate",
+      "mechanism": "Sleep fragmentation and hypoxia activate HPA axis, elevating nocturnal and morning cortisol",
+      "computed_correlation": 0.0,
+      "lag_weeks": 1
+    },
+    {
+      "source": "obstructive_sleep_apnea",
+      "target": "metabolic_syndrome",
+      "relationship": "risk_factor",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "OSA and MetS share bidirectional relationship; 60-70% comorbidity prevalence",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "obstructive_sleep_apnea",
+      "target": "cardiovascular_risk",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Intermittent hypoxia causes oxidative stress, sympathetic activation, endothelial dysfunction",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "obstructive_sleep_apnea",
+      "target": "crp",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Intermittent hypoxia triggers systemic inflammation via NF-kB pathway",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "obstructive_sleep_apnea",
+      "target": "n3_sleep_pct",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Respiratory arousals prevent descent into deep sleep stages",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "obstructive_sleep_apnea",
+      "target": "microarousals",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.9,
+      "evidence_level": "strong",
+      "mechanism": "Each apnea/hypopnea terminates with an arousal to restore airway tone",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "obstructive_sleep_apnea",
+      "target": "spo2_nadir",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.9,
+      "evidence_level": "strong",
+      "mechanism": "Airway obstruction causes cyclical desaturations",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "obstructive_sleep_apnea",
+      "target": "daytime_sleepiness",
+      "relationship": "causes",
+      "direction_of_effect": "+",
+      "prior_strength": 0.8,
+      "evidence_level": "strong",
+      "mechanism": "Sleep fragmentation prevents restorative sleep, causing excessive daytime sleepiness",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "n3_sleep_pct",
+      "target": "growth_hormone",
+      "relationship": "enables",
+      "direction_of_effect": "+",
+      "prior_strength": 0.8,
+      "evidence_level": "strong",
+      "mechanism": "70-80% of daily GH secretion occurs during N3 slow-wave sleep",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "n3_sleep_pct",
+      "target": "recovery_status",
+      "relationship": "improves",
+      "direction_of_effect": "+",
+      "prior_strength": 0.7,
+      "evidence_level": "strong",
+      "mechanism": "Deep sleep is essential for tissue repair, immune function, and metabolic restoration",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "n3_sleep_pct",
+      "target": "cortisol",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Adequate deep sleep suppresses nocturnal cortisol via HPA axis regulation",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "daytime_sleepiness",
+      "target": "weekly_steps",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Fatigue and sleepiness reduce spontaneous physical activity (NEAT)",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "daytime_sleepiness",
+      "target": "cardio_exercise",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Excessive sleepiness reduces exercise motivation and capacity",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "obstructive_sleep_apnea",
+      "target": "leptin",
+      "relationship": "disrupts",
+      "direction_of_effect": "+",
+      "prior_strength": 0.6,
+      "evidence_level": "moderate",
+      "mechanism": "OSA associated with leptin resistance — high leptin but reduced satiety signaling",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "obstructive_sleep_apnea",
+      "target": "ghrelin",
+      "relationship": "increases",
+      "direction_of_effect": "+",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Sleep fragmentation elevates ghrelin, increasing appetite and carbohydrate cravings",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "obstructive_sleep_apnea",
+      "target": "testosterone",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.6,
+      "evidence_level": "moderate",
+      "mechanism": "Intermittent hypoxia and sleep fragmentation suppress pulsatile testosterone secretion",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "cardio_exercise",
+      "target": "ahi",
+      "relationship": "reduces",
+      "direction_of_effect": "-",
+      "prior_strength": 0.5,
+      "evidence_level": "moderate",
+      "mechanism": "Aerobic exercise reduces AHI by ~7 events/h independent of weight loss via improved upper airway tone",
+      "computed_correlation": 0.0
+    },
+    {
+      "source": "daytime_sleepiness",
+      "target": "epworth_score",
+      "relationship": "determines",
+      "direction_of_effect": "+",
+      "prior_strength": 0.9,
+      "evidence_level": "strong",
+      "mechanism": "Epworth score is the standard subjective measure of daytime sleepiness",
+      "computed_correlation": 0.0
+    }
+  ]
+}

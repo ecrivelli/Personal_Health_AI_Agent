@@ -1,0 +1,231 @@
+@prefix crv:    <https://crivelli.health/ontology/core#> .
+@prefix crv-cv: <https://crivelli.health/ontology/cardiovascular#> .
+@prefix crv-met: <https://crivelli.health/ontology/metabolic#> .
+@prefix loinc:  <https://loinc.org/> .
+@prefix sct:    <http://snomed.info/id/> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+
+###############################################################################
+# cardiovascular.ttl — Cardiovascular domain
+# Covers: hs-CRP (inflammation), cardiac imaging findings (echocardiogram,
+#         coronary CT calcium score), vascular ultrasound (carotid IMT),
+#         cardiovascular risk states.
+# Lipid biomarkers themselves live in metabolic.ttl (atherogenic lipoproteins);
+# their CV consequences are referenced here via cross-domain axioms.
+###############################################################################
+
+<https://crivelli.health/ontology/cardiovascular>
+    a owl:Ontology ;
+    dct:title "Crivelli Health — Cardiovascular Domain" ;
+    owl:imports <https://crivelli.health/ontology/core> ;
+    owl:versionInfo "2.0.0-alpha" ;
+    rdfs:comment "Inflammation markers, vascular imaging, cardiac structure/function, and CV risk states for primary prevention in men 50+." .
+
+###############################################################################
+# OBSERVABLES — INFLAMMATION
+###############################################################################
+
+crv-cv:CRP
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "High-Sensitivity C-Reactive Protein (hs-CRP)" ;
+    skos:altLabel "PCR Ultrassensível"@pt ;
+    crv:hasLOINC "30522-7" ;
+    crv:hasUnit "mg/L" ;
+    crv:hasReferenceRangeHigh "3.0"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "1.0"^^xsd:decimal ;
+    crv:contributesToRisk crv-cv:AtheroscleroticCVD_Event ;
+    crv:measuredBy "lab_results.value WHERE biomarker='PCR Ultrassensível'" ;
+    rdfs:comment "AHA cardiovascular risk: <1 low, 1-3 intermediate, >3 high. Optimal <1 mg/L." .
+
+###############################################################################
+# OBSERVABLES — VASCULAR IMAGING
+###############################################################################
+
+crv-cv:CarotidIMT
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Carotid Intima-Media Thickness" ;
+    crv:hasUnit "cm" ;
+    crv:hasReferenceRangeHigh "0.09"^^xsd:decimal ;
+    crv:contributesToRisk crv-cv:AtheroscleroticCVD_Event ;
+    crv:measuredBy "imaging_studies.value WHERE study_name LIKE '%Doppler%Carótidas%' AND key_finding LIKE '%IMT%'" ;
+    rdfs:comment "Subclinical atherosclerosis marker. Values >p90 for age/sex indicate vascular aging acceleration." .
+
+crv-cv:CarotidPlaque
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Carotid Plaque" ;
+    crv:hasSNOMED "266231003" ;
+    crv:contributesToRisk crv-cv:AtheroscleroticCVD_Event ;
+    rdfs:comment "Focal atherosclerotic lesion. Stronger CV risk predictor than IMT alone." .
+
+crv-cv:CoronaryCalciumScore
+    a owl:Class ;
+    rdfs:subClassOf crv:CompositeScore ;
+    rdfs:label "Coronary Artery Calcium (CAC) Score" ;
+    crv:hasLOINC "82291-0" ;
+    crv:hasUnit "Agatston units" ;
+    crv:hasFormulaCitation crv-cv:Evidence_CAC_MESA ;
+    crv:contributesToRisk crv-cv:AtheroscleroticCVD_Event ;
+    crv:measuredBy "imaging_studies.value WHERE study_name LIKE '%Angiotomografia Coronariana%' AND key_finding LIKE '%Cálcio%'" ;
+    rdfs:comment "CAC = 0: very low 10y CV risk regardless of other factors. 1-99 mild, 100-399 moderate, ≥400 high. Powerful risk re-classifier." .
+
+crv-cv:CoronaryStenosis
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Coronary Artery Stenosis" ;
+    crv:hasUnit "%" ;
+    crv:measuredBy "imaging_studies.value WHERE study_name LIKE '%Angiotomografia Coronariana%' AND key_finding='Estenose'" .
+
+###############################################################################
+# OBSERVABLES — CARDIAC FUNCTION
+###############################################################################
+
+crv-cv:LVEjectionFraction
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Left Ventricular Ejection Fraction" ;
+    crv:hasLOINC "10230-1" ;
+    crv:hasUnit "%" ;
+    crv:hasReferenceRangeLow "55"^^xsd:decimal ;
+    crv:measuredBy "imaging_studies.value WHERE key_finding LIKE '%Ejeção%'" ;
+    rdfs:comment "Normal ≥55%. <40% systolic dysfunction." .
+
+crv-cv:LVMassIndex
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Left Ventricular Mass Index" ;
+    crv:hasUnit "g/m²" ;
+    crv:hasReferenceRangeHigh "115"^^xsd:decimal ;
+    crv:measuredBy "imaging_studies.value WHERE key_finding LIKE '%Massa VE%'" ;
+    rdfs:comment "Reference for men: ≤115 g/m² (echo). Higher = LV hypertrophy." .
+
+crv-cv:RestingHeartRate
+    a owl:Class ;
+    rdfs:subClassOf crv:PhysiologicalSignal ;
+    rdfs:label "Resting Heart Rate" ;
+    crv:hasLOINC "8867-4" ;
+    crv:hasUnit "bpm" ;
+    crv:hasOptimalRangeLow "50"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "70"^^xsd:decimal ;
+    crv:measuredBy "imaging_studies.value WHERE study_name='ECG de Repouso' AND key_finding='Frequência Cardíaca'" ;
+    rdfs:comment "Lower RHR = better cardiovascular fitness. Independent CV risk marker (each +10 bpm ≈ +10-20% all-cause mortality risk)." .
+
+###############################################################################
+# COMPOSITE RISK SCORES
+###############################################################################
+
+crv-cv:CardiovascularRisk_10yr
+    a owl:Class ;
+    rdfs:subClassOf crv:CompositeScore ;
+    rdfs:label "10-Year Atherosclerotic Cardiovascular Disease Risk" ;
+    crv:hasUnit "%" ;
+    crv:hasFormulaCitation crv-cv:Evidence_PCE_2013 ;
+    rdfs:comment "Pooled Cohort Equations (ACC/AHA) estimate 10y ASCVD risk from age, sex, race, BP, lipids, diabetes, smoking. <5% low, 5-7.5% borderline, 7.5-20% intermediate, ≥20% high." .
+
+crv-cv:CardiovascularRisk_Composite
+    a owl:Class ;
+    rdfs:subClassOf crv:CompositeScore ;
+    rdfs:label "Composite Cardiovascular Risk (multi-marker)" ;
+    rdfs:comment "Integrated risk combining traditional risk factors + Lp(a) + CAC score + hs-CRP + family history. Used as agent-facing summary." .
+
+###############################################################################
+# CONDITIONS
+###############################################################################
+
+crv-cv:AtheroscleroticCVD_Event
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "ASCVD Event (MI, Stroke, CV Death)" ;
+    crv:hasSNOMED "443502000" ;
+    rdfs:comment "Composite endpoint for primary prevention: myocardial infarction, ischemic stroke, or CV mortality." .
+
+crv-cv:Hypertension
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Hypertension" ;
+    crv:hasSNOMED "38341003" ;
+    rdfs:comment "BP ≥130/80 mmHg (ACC/AHA 2017) or ≥140/90 mmHg (ESC/ESH)." .
+
+crv-cv:LeftVentricularHypertrophy
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Left Ventricular Hypertrophy" ;
+    crv:hasSNOMED "55827005" .
+
+crv-cv:SubclinicalAtherosclerosis
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Subclinical Atherosclerosis" ;
+    rdfs:comment "Imaging evidence of atherosclerotic disease (CAC>0, carotid plaque, or elevated IMT) without clinical events. CAC=0 functionally excludes this state." .
+
+###############################################################################
+# AXIOMS — KEY RELATIONSHIPS
+###############################################################################
+
+# CAC = 0 → very low short-term CV risk (powerful negative risk marker)
+crv-cv:_axiom_CAC0_lowRisk
+    a owl:Axiom ;
+    owl:annotatedSource crv-cv:CoronaryCalciumScore ;
+    owl:annotatedProperty crv:downregulates ;
+    owl:annotatedTarget crv-cv:AtheroscleroticCVD_Event ;
+    crv:hasEvidence crv-cv:Evidence_CAC_MESA ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.95"^^xsd:decimal ;
+    rdfs:comment "MESA cohort: CAC=0 confers ~5-10y warranty period of very low ASCVD risk regardless of other risk factors (with some exceptions: family history of premature CAD, very high Lp(a), diabetes)." .
+
+# Higher hs-CRP → elevated CV risk
+crv-cv:_axiom_hsCRP_to_CVrisk
+    a owl:Axiom ;
+    owl:annotatedSource crv-cv:CRP ;
+    owl:annotatedProperty crv:upregulates ;
+    owl:annotatedTarget crv-cv:AtheroscleroticCVD_Event ;
+    crv:hasEvidence crv-cv:Evidence_JUPITER_CRP ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.85"^^xsd:decimal ;
+    rdfs:comment "JUPITER and meta-analyses confirm hs-CRP as independent predictor; risk reduction with statins greater in elevated hs-CRP subgroups." .
+
+# Lp(a) → CV risk (already declared in metabolic.ttl via contributesToRisk)
+# We re-state here as evidence-bearing axiom
+crv-cv:_axiom_Lpa_to_CVrisk
+    a owl:Axiom ;
+    owl:annotatedSource crv-met:Lp_a ;
+    owl:annotatedProperty crv:upregulates ;
+    owl:annotatedTarget crv-cv:AtheroscleroticCVD_Event ;
+    crv:hasEvidence crv-cv:Evidence_Lpa_Mendelian_2009 ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.95"^^xsd:decimal ;
+    rdfs:comment "Mendelian randomization studies establish Lp(a) as causal CV risk factor. Genetically determined, not modifiable by lifestyle." .
+
+###############################################################################
+# EVIDENCE
+###############################################################################
+
+crv-cv:Evidence_CAC_MESA
+    a crv:EvidenceItem ;
+    rdfs:label "MESA — Coronary Artery Calcium and CV risk" ;
+    crv:hasPMID "26031918" ;
+    rdfs:comment "Multi-Ethnic Study of Atherosclerosis. Establishes CAC as powerful risk reclassifier; CAC=0 confers very low 10y event rate." .
+
+crv-cv:Evidence_PCE_2013
+    a crv:EvidenceItem ;
+    rdfs:label "ACC/AHA Pooled Cohort Equations (2013)" ;
+    crv:hasPMID "24222018" ;
+    rdfs:comment "Goff DC et al. 2013 ACC/AHA Guideline on the Assessment of Cardiovascular Risk. Published 10-year ASCVD risk equations." .
+
+crv-cv:Evidence_JUPITER_CRP
+    a crv:EvidenceItem ;
+    rdfs:label "JUPITER — hs-CRP and statin benefit" ;
+    crv:hasPMID "18997196" ;
+    rdfs:comment "Ridker PM et al. NEJM 2008. Rosuvastatin in primary prevention with elevated hs-CRP showed 44% reduction in major CV events." .
+
+crv-cv:Evidence_Lpa_Mendelian_2009
+    a crv:EvidenceItem ;
+    rdfs:label "Lp(a) — Mendelian randomization for causal CV risk" ;
+    crv:hasPMID "20018826" ;
+    rdfs:comment "Kamstrup PR et al. JAMA 2009. Genetically elevated Lp(a) causally increases risk of myocardial infarction." .

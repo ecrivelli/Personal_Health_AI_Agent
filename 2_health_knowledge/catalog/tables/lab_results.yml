@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: lab_results
+    description: |
+      Central laboratory biomarker store. Long-format table — one row per
+      (date, biomarker) measurement. Each row records the biomarker name
+      (Portuguese, as it appears in Fleury PDFs), value, unit, reference
+      range, flag (normal/high/low), and category. Each biomarker name
+      maps to an ontology class via the `crv:measuredBy` annotation in
+      the corresponding ontology/domains/*.ttl file.
+    meta:
+      ontology_domain: "metabolic, endocrine, cardiovascular, renal_hepatic, hematologic"
+      ontology_imports:
+        - "ontology/domains/metabolic.ttl"
+        - "ontology/domains/endocrine.ttl"
+        - "ontology/domains/renal_hepatic.ttl"
+        - "ontology/domains/hematologic.ttl"
+        - "ontology/domains/cardiovascular.ttl"
+        - "ontology/domains/musculoskeletal.ttl"
+      lineage:
+        upstream: ["fleury.lab_pdf_reports"]
+        cleaning_step: "MANUAL: human transcription from PDF → 1_health_data/cleaned/lab_results.csv"
+        loading_step: "scripts/load_csv.py → load_lab_results() — auto-assigns category and ficha"
+      freshness:
+        warn_after_days: 365
+        error_after_days: 730
+        date_column: "date"
+      grain: "one row per (date, biomarker)"
+      row_count_estimate: 271
+      distinct_biomarkers_estimate: 73
+      distinct_categories: ["hematology", "metabolic", "lipids", "hormones", "liver", "thyroid", "inflammation", "vitamins_minerals", "iron", "prostate", "muscle", "serology"]
+    columns:
+      - name: id
+        data_type: INTEGER
+        tests: [not_null, unique]
+      - name: date
+        description: "Collection date (ISO 8601). Maps to a Fleury Ficha number."
+        data_type: DATE
+        tests: [not_null]
+      - name: biomarker
+        description: "Biomarker name in Portuguese as it appears in Fleury reports. Aliases handled in load_csv.py."
+        data_type: TEXT
+        tests: [not_null]
+      - name: value
+        description: "Numeric value. NULL for qualitative results (e.g. 'não reagente'); the original text remains in the source CSV."
+        data_type: REAL
+      - name: unit
+        description: "Unit of measurement (e.g. 'mg/dL', 'ng/mL', '%')."
+        data_type: TEXT
+      - name: reference_range
+        description: "Lab reference range as printed (e.g. '70-99', '<150', '>=10')"
+        data_type: TEXT
+      - name: flag
+        description: "Status of the value vs. reference range"
+        data_type: TEXT
+        tests:
+          - accepted_values: { values: ["normal", "high", "low", "below_detection", "unknown"] }
+      - name: category
+        description: "Auto-assigned by loader from the BIOMARKER_CATEGORIES dict in load_csv.py"
+        data_type: TEXT
+        tests:
+          - accepted_values: { values: ["hematology", "metabolic", "lipids", "hormones", "liver", "thyroid", "inflammation", "vitamins_minerals", "iron", "prostate", "muscle", "serology"] }
+      - name: source
+        description: "Always 'Fleury' for this table"
+        data_type: TEXT
+      - name: ficha
+        description: "Fleury order number for the collection date (auto-assigned by loader)"
+        data_type: TEXT
+      - name: notes
+        data_type: TEXT
+      - name: created_at
+        data_type: TIMESTAMP
+    tests:
+      - unique_combination_of_columns:
+          combination_of_columns: [date, biomarker]

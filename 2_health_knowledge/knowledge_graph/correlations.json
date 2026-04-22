@@ -1,0 +1,210 @@
+{
+  "steps_vs_weight": {
+    "r": 0.3324,
+    "n": 43,
+    "variables": [
+      "weekly_steps",
+      "avg_weight"
+    ]
+  },
+  "steps_vs_body_fat": {
+    "r": 0.2789,
+    "n": 43,
+    "variables": [
+      "weekly_steps",
+      "avg_body_fat"
+    ]
+  },
+  "steps_vs_visceral_fat": {
+    "r": 0.2421,
+    "n": 43,
+    "variables": [
+      "weekly_steps",
+      "avg_visceral_fat"
+    ]
+  },
+  "steps_vs_muscle_mass": {
+    "r": 0.1812,
+    "n": 43,
+    "variables": [
+      "weekly_steps",
+      "avg_muscle_mass"
+    ]
+  },
+  "stress_vs_weight": {
+    "r": -0.4015,
+    "n": 43,
+    "variables": [
+      "avg_stress_score",
+      "avg_weight"
+    ]
+  },
+  "stress_vs_body_fat": {
+    "r": 0.076,
+    "n": 43,
+    "variables": [
+      "avg_stress_score",
+      "avg_body_fat"
+    ]
+  },
+  "stress_vs_visceral_fat": {
+    "r": -0.0082,
+    "n": 43,
+    "variables": [
+      "avg_stress_score",
+      "avg_visceral_fat"
+    ]
+  },
+  "floors_vs_body_fat": {
+    "r": 0.2161,
+    "n": 43,
+    "variables": [
+      "floors_climbed",
+      "avg_body_fat"
+    ]
+  },
+  "floors_vs_visceral_fat": {
+    "r": 0.2727,
+    "n": 43,
+    "variables": [
+      "floors_climbed",
+      "avg_visceral_fat"
+    ]
+  },
+  "stress_vs_bmr": {
+    "r": -0.5717,
+    "n": 43,
+    "variables": [
+      "avg_stress_score",
+      "avg_bmr"
+    ]
+  },
+  "steps_vs_skeletal_muscle": {
+    "r": -0.2669,
+    "n": 43,
+    "variables": [
+      "weekly_steps",
+      "avg_skeletal_muscle"
+    ]
+  },
+  "weight_vs_body_fat": {
+    "r": 0.7266,
+    "n": 106,
+    "variables": [
+      "weight_kg",
+      "body_fat_pct"
+    ]
+  },
+  "weight_vs_muscle_mass": {
+    "r": 0.785,
+    "n": 106,
+    "variables": [
+      "weight_kg",
+      "muscle_mass_kg"
+    ]
+  },
+  "weight_vs_bmr": {
+    "r": 0.7863,
+    "n": 106,
+    "variables": [
+      "weight_kg",
+      "bmr_kcal"
+    ]
+  },
+  "body_fat_vs_visceral_fat": {
+    "r": 0.9317,
+    "n": 106,
+    "variables": [
+      "body_fat_pct",
+      "visceral_fat"
+    ]
+  },
+  "body_fat_vs_body_water": {
+    "r": -0.9988,
+    "n": 106,
+    "variables": [
+      "body_fat_pct",
+      "body_water_pct"
+    ]
+  },
+  "muscle_mass_vs_bmr": {
+    "r": 0.9995,
+    "n": 106,
+    "variables": [
+      "muscle_mass_kg",
+      "bmr_kcal"
+    ]
+  },
+  "muscle_vs_bone": {
+    "r": 0.9453,
+    "n": 106,
+    "variables": [
+      "muscle_mass_kg",
+      "bone_mass_kg"
+    ]
+  },
+  "visceral_vs_subcutaneous": {
+    "r": 0.9286,
+    "n": 106,
+    "variables": [
+      "visceral_fat",
+      "subcutaneous_fat_pct"
+    ]
+  },
+  "muscle_vs_body_water": {
+    "r": -0.1391,
+    "n": 106,
+    "variables": [
+      "muscle_mass_kg",
+      "body_water_pct"
+    ]
+  },
+  "fat_vs_muscle": {
+    "r": 0.146,
+    "n": 106,
+    "variables": [
+      "body_fat_pct",
+      "muscle_mass_kg"
+    ]
+  },
+  "weight_trend": {
+    "r": 0.7089,
+    "n": 106,
+    "direction": "increasing"
+  },
+  "body_fat_trend": {
+    "r": 0.6948,
+    "n": 106,
+    "direction": "increasing"
+  },
+  "visceral_fat_trend": {
+    "r": 0.7013,
+    "n": 106,
+    "direction": "increasing"
+  },
+  "muscle_mass_trend": {
+    "r": 0.3988,
+    "n": 106,
+    "direction": "increasing"
+  },
+  "bmr_trend": {
+    "r": 0.3986,
+    "n": 106,
+    "direction": "increasing"
+  },
+  "steps_lag1_vs_weight": {
+    "r": 0.3237,
+    "n": 42,
+    "type": "1-week lag"
+  },
+  "steps_lag1_vs_body_fat": {
+    "r": 0.1136,
+    "n": 42,
+    "type": "1-week lag"
+  },
+  "stress_lag1_vs_weight": {
+    "r": -0.2315,
+    "n": 42,
+    "type": "1-week lag"
+  }
+}

@@ -1,0 +1,264 @@
+@prefix crv:     <https://crivelli.health/ontology/core#> .
+@prefix crv-hem: <https://crivelli.health/ontology/hematologic#> .
+@prefix loinc:   <https://loinc.org/> .
+@prefix sct:     <http://snomed.info/id/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+
+###############################################################################
+# hematologic.ttl — Hematology domain
+# Covers: complete blood count (CBC), red cell indices, white cell differential,
+#         platelet markers, coagulation panel, iron metabolism, key minerals
+#         (magnesium, zinc) and serologies (HBV, HCV, HIV).
+###############################################################################
+
+<https://crivelli.health/ontology/hematologic>
+    a owl:Ontology ;
+    dct:title "Crivelli Health — Hematology Domain" ;
+    owl:imports <https://crivelli.health/ontology/core> ;
+    owl:versionInfo "2.0.0-alpha" ;
+    rdfs:comment "CBC, coagulation, iron metabolism, mineral markers, infectious serologies." .
+
+###############################################################################
+# OBSERVABLES — RED CELL SERIES
+###############################################################################
+
+crv-hem:Hemoglobin
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Hemoglobin" ;
+    crv:hasLOINC "718-7" ;
+    crv:hasUnit "g/dL" ;
+    crv:hasReferenceRangeLow "13.5"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "17.5"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Hemoglobina'" .
+
+crv-hem:Hematocrit
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Hematocrit" ;
+    crv:hasLOINC "4544-3" ;
+    crv:hasUnit "%" ;
+    crv:hasReferenceRangeLow "40"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "52"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Hematócrito'" .
+
+crv-hem:RBC
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Red Blood Cell Count" ;
+    crv:hasLOINC "789-8" ;
+    crv:hasUnit "millions/μL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Eritrócitos'" .
+
+crv-hem:MCV   a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Mean Corpuscular Volume" ; crv:hasLOINC "787-2" ; crv:hasUnit "fL" ; crv:measuredBy "lab_results.value WHERE biomarker='VCM'" .
+crv-hem:MCH   a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Mean Corpuscular Hemoglobin" ; crv:hasLOINC "785-6" ; crv:hasUnit "pg" ; crv:measuredBy "lab_results.value WHERE biomarker='HCM'" .
+crv-hem:MCHC  a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Mean Corpuscular Hemoglobin Concentration" ; crv:hasLOINC "786-4" ; crv:hasUnit "g/dL" ; crv:measuredBy "lab_results.value WHERE biomarker='CHCM'" .
+crv-hem:RDW   a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Red Cell Distribution Width" ; crv:hasLOINC "788-0" ; crv:hasUnit "%" ; crv:measuredBy "lab_results.value WHERE biomarker='RDW'" .
+
+###############################################################################
+# OBSERVABLES — WHITE CELL SERIES
+###############################################################################
+
+crv-hem:WBC
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "White Blood Cell Count" ;
+    crv:hasLOINC "6690-2" ;
+    crv:hasUnit "thousands/μL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Leucócitos'" .
+
+crv-hem:Neutrophils a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Neutrophils" ; crv:hasLOINC "751-8" ; crv:hasUnit "/μL" ; crv:measuredBy "lab_results.value WHERE biomarker='Neutrófilos'" .
+crv-hem:Lymphocytes a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Lymphocytes" ; crv:hasLOINC "731-0" ; crv:hasUnit "/μL" ; crv:measuredBy "lab_results.value WHERE biomarker='Linfócitos'" .
+crv-hem:Monocytes   a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Monocytes" ;   crv:hasLOINC "742-7" ; crv:hasUnit "/μL" ; crv:measuredBy "lab_results.value WHERE biomarker='Monócitos'" .
+crv-hem:Eosinophils a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Eosinophils" ; crv:hasLOINC "711-2" ; crv:hasUnit "/μL" ; crv:measuredBy "lab_results.value WHERE biomarker='Eosinófilos'" .
+crv-hem:Basophils   a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Basophils" ;   crv:hasLOINC "704-7" ; crv:hasUnit "/μL" ; crv:measuredBy "lab_results.value WHERE biomarker='Basófilos'" .
+
+###############################################################################
+# OBSERVABLES — PLATELETS & COAGULATION
+###############################################################################
+
+crv-hem:Platelets
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Platelet Count" ;
+    crv:hasLOINC "777-3" ;
+    crv:hasUnit "thousands/μL" ;
+    crv:hasReferenceRangeLow "150"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "450"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Plaquetas'" .
+
+crv-hem:MPV
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Mean Platelet Volume" ;
+    crv:hasLOINC "32623-1" ;
+    crv:hasUnit "fL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Volume Plaquetário Médio'" .
+
+crv-hem:ESR
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Erythrocyte Sedimentation Rate" ;
+    skos:altLabel "VHS"@pt , "Hemossedimentação"@pt ;
+    crv:hasLOINC "30341-2" ;
+    crv:hasUnit "mm/h" ;
+    crv:hasReferenceRangeHigh "28"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Hemossedimentação (VHS)'" .
+
+crv-hem:PT
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Prothrombin Time" ;
+    crv:hasLOINC "5902-2" ;
+    crv:hasUnit "s" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Tempo de Protrombina'" .
+
+crv-hem:INR
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "International Normalized Ratio" ;
+    crv:hasLOINC "6301-6" ;
+    crv:hasReferenceRangeLow "0.9"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "1.1"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='INR'" .
+
+crv-hem:aPTT
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Activated Partial Thromboplastin Time" ;
+    skos:altLabel "TTPA"@pt ;
+    crv:hasLOINC "14979-9" ;
+    crv:hasUnit "s" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='TTPA'" .
+
+###############################################################################
+# OBSERVABLES — IRON METABOLISM
+###############################################################################
+
+crv-hem:Iron
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Serum Iron" ;
+    crv:hasLOINC "2498-4" ;
+    crv:hasUnit "μg/dL" ;
+    crv:hasReferenceRangeLow "65"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "175"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Ferro'" .
+
+crv-hem:Ferritin
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Ferritin" ;
+    crv:hasLOINC "2276-4" ;
+    crv:hasUnit "ng/mL" ;
+    crv:hasReferenceRangeLow "30"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "400"^^xsd:decimal ;
+    crv:hasOptimalRangeLow "50"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "200"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Ferritina'" ;
+    rdfs:comment "Iron stores marker. Acute-phase reactant — elevated in inflammation, NAFLD, metabolic syndrome (independent of iron status)." .
+
+crv-hem:Transferrin
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Transferrin" ;
+    crv:hasLOINC "3034-6" ;
+    crv:hasUnit "mg/dL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Transferrina'" .
+
+crv-hem:TransferrinSaturation
+    a owl:Class ;
+    rdfs:subClassOf crv:CompositeScore ;
+    rdfs:label "Transferrin Saturation" ;
+    crv:hasLOINC "2502-3" ;
+    crv:hasUnit "%" ;
+    crv:hasReferenceRangeLow "20"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "50"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Saturação de Transferrina'" .
+
+###############################################################################
+# OBSERVABLES — VITAMINS & MINERALS (cross-listed; canonical home for B12, minerals)
+###############################################################################
+
+crv-hem:VitaminB12
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Vitamin B12 (Cobalamin)" ;
+    crv:hasLOINC "2132-9" ;
+    crv:hasUnit "pg/mL" ;
+    crv:hasReferenceRangeLow "200"^^xsd:decimal ;
+    crv:hasOptimalRangeLow "500"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker IN ('Vitamina B12','Vitamina B-12')" ;
+    rdfs:comment "Reference >200 pg/mL. Optimal >500 pg/mL — values 200-500 may be 'functionally low' particularly in age >50 (gastric atrophy reduces absorption)." .
+
+crv-hem:FolicAcid
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Folic Acid (Folate)" ;
+    crv:hasLOINC "2284-8" ;
+    crv:hasUnit "ng/mL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Ácido Fólico'" .
+
+crv-hem:Magnesium
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Serum Magnesium" ;
+    crv:hasLOINC "2601-3" ;
+    crv:hasUnit "mg/dL" ;
+    crv:hasReferenceRangeLow "1.7"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "2.4"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Magnésio'" ;
+    rdfs:comment "Serum reflects only ~1% of body magnesium. Functional deficiency may exist with normal serum levels." .
+
+crv-hem:Zinc
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Serum Zinc" ;
+    crv:hasLOINC "5763-8" ;
+    crv:hasUnit "μg/dL" ;
+    crv:hasReferenceRangeLow "70"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Zinco'" ;
+    rdfs:comment "Cofactor in testosterone biosynthesis and immune function." .
+
+crv-hem:Calcium    a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Serum Calcium" ;    crv:hasLOINC "17861-6" ; crv:hasUnit "mg/dL" ; crv:measuredBy "lab_results.value WHERE biomarker='Cálcio'" .
+crv-hem:Phosphorus a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Serum Phosphorus" ; crv:hasLOINC "2777-1" ; crv:hasUnit "mg/dL" ; crv:measuredBy "lab_results.value WHERE biomarker='Fósforo'" .
+crv-hem:Sodium     a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Serum Sodium" ;     crv:hasLOINC "2951-2" ; crv:hasUnit "mEq/L" ; crv:measuredBy "lab_results.value WHERE biomarker='Sódio'" .
+crv-hem:Potassium  a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Serum Potassium" ;  crv:hasLOINC "2823-3" ; crv:hasUnit "mEq/L" ; crv:measuredBy "lab_results.value WHERE biomarker='Potássio'" .
+
+###############################################################################
+# OBSERVABLES — INFECTIOUS SEROLOGIES
+###############################################################################
+
+crv-hem:AntiHBs    a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Hepatitis B Surface Antibody" ; crv:hasLOINC "16935-9" ; crv:hasUnit "IU/L" ; crv:measuredBy "lab_results.value WHERE biomarker='Anti-HBs'" .
+crv-hem:HBsAg      a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Hepatitis B Surface Antigen" ; crv:hasLOINC "5195-3" ; crv:measuredBy "lab_results.value WHERE biomarker='AgHBs'" .
+crv-hem:AntiHBc    a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Hepatitis B Core Antibody (Total)" ; crv:hasLOINC "16933-4" ; crv:measuredBy "lab_results.value WHERE biomarker='Anti-HBc Total'" .
+crv-hem:AntiHCV    a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "Hepatitis C Antibody" ; crv:hasLOINC "13955-0" ; crv:measuredBy "lab_results.value WHERE biomarker='Anti-HCV'" .
+crv-hem:HIV        a owl:Class ; rdfs:subClassOf crv:Biomarker ; rdfs:label "HIV-1/HIV-2 Antibody" ; crv:hasLOINC "75622-1" ; crv:measuredBy "lab_results.value WHERE biomarker='HIV'" .
+
+###############################################################################
+# CONDITIONS
+###############################################################################
+
+crv-hem:IronDeficiency
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Iron Deficiency (without anemia)" ;
+    crv:hasSNOMED "35240004" ;
+    rdfs:comment "Ferritin <30 ng/mL with normal hemoglobin." .
+
+crv-hem:IronDeficiencyAnemia
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Iron Deficiency Anemia" ;
+    crv:hasSNOMED "87522002" .
+
+crv-hem:VitaminB12Deficiency
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Vitamin B12 Deficiency" ;
+    crv:hasSNOMED "190634004" ;
+    rdfs:comment "B12 < 200 pg/mL or functional deficiency (elevated MMA/homocysteine despite borderline-normal B12)." .

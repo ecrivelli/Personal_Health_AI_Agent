@@ -1,0 +1,11 @@
+{
+  "name": "health-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server exposing Eduardo's health data warehouse and physiological knowledge graph as structured tools for clinical reasoning.",
+  "paths": {
+    "database": "../../1_health_data/database/health.db",
+    "osi_model": "../../2_health_knowledge/osi_semantic_model.yaml",
+    "knowledge_graph": "../../2_health_knowledge/knowledge_graph/graph.json",
+    "correlations": "../../2_health_knowledge/knowledge_graph/correlations.json"
+  }
+}

@@ -1,0 +1,311 @@
+@prefix crv:     <https://crivelli.health/ontology/core#> .
+@prefix crv-end: <https://crivelli.health/ontology/endocrine#> .
+@prefix crv-anth: <https://crivelli.health/ontology/anthropometric#> .
+@prefix loinc:   <https://loinc.org/> .
+@prefix sct:     <http://snomed.info/id/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+
+###############################################################################
+# endocrine.ttl — Endocrine domain
+# Covers: thyroid axis, sex steroids, adrenal axis, growth hormone/IGF-1,
+#         appetite hormones (leptin/ghrelin), vitamin D (steroid hormone).
+# Particularly relevant for men 50+: testosterone decline, late-onset
+# hypogonadism, somatopause, and obesity-related endocrine dysfunction.
+###############################################################################
+
+<https://crivelli.health/ontology/endocrine>
+    a owl:Ontology ;
+    dct:title "Crivelli Health — Endocrine Domain" ;
+    owl:imports <https://crivelli.health/ontology/core> ;
+    owl:versionInfo "2.0.0-alpha" ;
+    rdfs:comment "Hormonal axes relevant to weight management, sarcopenia prevention, and cardiometabolic risk in men 50+." .
+
+###############################################################################
+# OBSERVABLES — THYROID AXIS
+###############################################################################
+
+crv-end:TSH
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Thyroid Stimulating Hormone" ;
+    crv:hasLOINC "3016-3" ;
+    crv:hasUnit "μIU/mL" ;
+    crv:hasReferenceRangeLow "0.4"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "4.5"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "2.5"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='TSH'" ;
+    rdfs:comment "Reference 0.4-4.5 μIU/mL. Optimal target <2.5 μIU/mL per integrative endocrinology." .
+
+crv-end:FreeT4
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Free Thyroxine (T4)" ;
+    skos:altLabel "T4 Livre"@pt ;
+    crv:hasLOINC "3024-7" ;
+    crv:hasUnit "ng/dL" ;
+    crv:hasReferenceRangeLow "0.8"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "1.8"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='T4 Livre'" .
+
+crv-end:FreeT3
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Free Triiodothyronine (T3)" ;
+    skos:altLabel "T3 Livre"@pt ;
+    crv:hasLOINC "3051-0" ;
+    crv:hasUnit "ng/dL" ;
+    crv:hasReferenceRangeLow "0.23"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "0.42"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='T3 Livre'" .
+
+###############################################################################
+# OBSERVABLES — SEX STEROIDS (men)
+###############################################################################
+
+crv-end:Testosterone
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Total Testosterone" ;
+    skos:altLabel "Testosterona Total"@pt ;
+    crv:hasLOINC "2986-8" ;
+    crv:hasUnit "ng/dL" ;
+    crv:hasReferenceRangeLow "240"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "816"^^xsd:decimal ;
+    crv:hasOptimalRangeLow "500"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "800"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Testosterona Total'" ;
+    rdfs:comment "Reference 240-816 ng/dL (lab). Optimal 500-800 ng/dL for men 50+. Below 300 ng/dL with symptoms suggests late-onset hypogonadism." .
+
+crv-end:FreeTestosterone
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Free Testosterone" ;
+    skos:altLabel "Testosterona Livre"@pt ;
+    crv:hasLOINC "2991-8" ;
+    crv:hasUnit "pg/mL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Testosterona Livre'" ;
+    rdfs:comment "Bioavailable fraction. Often more clinically meaningful than total when SHBG is altered (obesity decreases SHBG)." .
+
+crv-end:BioavailableTestosterone
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Bioavailable Testosterone" ;
+    skos:altLabel "Testosterona Biodisponível"@pt ;
+    crv:hasUnit "ng/dL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Testosterona Biodisponível'" .
+
+crv-end:SHBG
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Sex Hormone Binding Globulin" ;
+    crv:hasLOINC "13967-5" ;
+    crv:hasUnit "nmol/L" ;
+    crv:hasReferenceRangeLow "10"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "57"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='SHBG'" ;
+    rdfs:comment "Carrier protein. Suppressed by hyperinsulinemia and obesity, elevated by hyperthyroidism." .
+
+crv-end:Estradiol
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Estradiol (E2)" ;
+    crv:hasLOINC "2243-4" ;
+    crv:hasUnit "pg/mL" ;
+    crv:hasReferenceRangeHigh "39"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Estradiol'" ;
+    rdfs:comment "In men, derived from peripheral aromatization of testosterone. Elevated in central obesity due to adipose aromatase activity." .
+
+crv-end:LH
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Luteinizing Hormone" ;
+    crv:hasLOINC "10501-5" ;
+    crv:hasUnit "mIU/mL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='LH'" ;
+    rdfs:comment "Pituitary gonadotropin. Distinguishes primary (high LH + low T) from secondary (low LH + low T) hypogonadism." .
+
+crv-end:FSH
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Follicle Stimulating Hormone" ;
+    crv:hasLOINC "15067-2" ;
+    crv:hasUnit "mIU/mL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='FSH'" .
+
+crv-end:Prolactin
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Prolactin" ;
+    skos:altLabel "Prolactina"@pt ;
+    crv:hasLOINC "2842-3" ;
+    crv:hasUnit "ng/mL" ;
+    crv:hasReferenceRangeHigh "20"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Prolactina'" ;
+    rdfs:comment "Elevated prolactin can suppress GnRH → secondary hypogonadism." .
+
+###############################################################################
+# OBSERVABLES — ADRENAL AXIS
+###############################################################################
+
+crv-end:Cortisol
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Serum Cortisol (morning)" ;
+    crv:hasLOINC "2143-6" ;
+    crv:hasUnit "μg/dL" ;
+    crv:hasReferenceRangeLow "5"^^xsd:decimal ;
+    crv:hasReferenceRangeHigh "25"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker='Cortisol'" ;
+    rdfs:comment "Morning peak. Elevated in chronic stress, sleep deprivation. Drives visceral fat deposition and insulin resistance when chronically high." .
+
+crv-end:DHEA
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Dehydroepiandrosterone (DHEA)" ;
+    crv:hasLOINC "2191-5" ;
+    crv:hasUnit "ng/dL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='DHEA'" .
+
+crv-end:DHEA_S
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "DHEA-Sulfate" ;
+    crv:hasLOINC "2192-3" ;
+    crv:hasUnit "μg/dL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='DHEA-S'" ;
+    rdfs:comment "Adrenal androgen reservoir. Declines with age (adrenopause)." .
+
+###############################################################################
+# OBSERVABLES — GROWTH/METABOLISM AXIS
+###############################################################################
+
+crv-end:GrowthHormone
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Growth Hormone (GH)" ;
+    crv:hasLOINC "2963-7" ;
+    crv:hasUnit "ng/mL" ;
+    rdfs:comment "Pulsatile, peaks during slow-wave (N3) sleep. Single random levels are rarely useful." .
+
+crv-end:IGF1
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Insulin-like Growth Factor 1" ;
+    crv:hasLOINC "2484-4" ;
+    crv:hasUnit "ng/mL" ;
+    crv:measuredBy "lab_results.value WHERE biomarker='IGF-1'" ;
+    rdfs:comment "Stable surrogate of integrated GH activity. Declines with age (somatopause). Critical for muscle protein synthesis." .
+
+crv-end:Ghrelin
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Ghrelin" ;
+    rdfs:comment "Pre-meal hunger hormone secreted by stomach. Rises after caloric restriction and weight loss (driver of weight regain)." .
+
+crv-end:Leptin
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "Leptin" ;
+    crv:hasLOINC "23930-1" ;
+    rdfs:comment "Adipokine signaling satiety. Chronically elevated in obesity (leptin resistance)." .
+
+###############################################################################
+# OBSERVABLES — VITAMIN D (steroid hormone)
+###############################################################################
+
+crv-end:VitaminD
+    a owl:Class ;
+    rdfs:subClassOf crv:Biomarker ;
+    rdfs:label "25-OH Vitamin D" ;
+    crv:hasLOINC "1989-3" ;
+    crv:hasUnit "ng/mL" ;
+    crv:hasReferenceRangeLow "20"^^xsd:decimal ;
+    crv:hasOptimalRangeLow "40"^^xsd:decimal ;
+    crv:hasOptimalRangeHigh "60"^^xsd:decimal ;
+    crv:measuredBy "lab_results.value WHERE biomarker IN ('Vitamina D (25-OH)','25-OH Vitamina D')" ;
+    rdfs:comment "Steroid hormone, not just a vitamin. Reference >20 ng/mL (sufficiency). Optimal 40-60 ng/mL for cardiometabolic and musculoskeletal benefits." .
+
+###############################################################################
+# CONDITIONS
+###############################################################################
+
+crv-end:LateOnsetHypogonadism
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Late-Onset Hypogonadism (LOH)" ;
+    crv:hasSNOMED "1144988002" ;
+    rdfs:comment "Age-related decline in testosterone with symptoms (low libido, fatigue, mood, muscle loss). Threshold: total T < 300 ng/dL with consistent symptoms." .
+
+crv-end:ObesityRelatedHypogonadism
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Obesity-Related (Pseudo)Hypogonadism" ;
+    rdfs:comment "Functional hypogonadism driven by adiposity (↑aromatase, ↓SHBG, ↑estrogen, central HPG suppression). Often reversible with ≥10% weight loss." .
+
+crv-end:Hypothyroidism
+    a owl:Class ;
+    rdfs:subClassOf crv:Disease ;
+    rdfs:label "Hypothyroidism" ;
+    crv:hasSNOMED "40930008" .
+
+crv-end:VitaminDDeficiency
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Vitamin D Deficiency" ;
+    crv:hasSNOMED "34713006" ;
+    rdfs:comment "25-OH vitamin D < 20 ng/mL." .
+
+crv-end:VitaminDInsufficiency
+    a owl:Class ;
+    rdfs:subClassOf crv:RiskState ;
+    rdfs:label "Vitamin D Insufficiency" ;
+    rdfs:comment "25-OH vitamin D 20-29 ng/mL." .
+
+crv-end:Somatopause
+    a owl:Class ;
+    rdfs:subClassOf crv:LifeStage ;
+    rdfs:label "Somatopause" ;
+    rdfs:comment "Age-related decline in GH/IGF-1 axis. Contributes to sarcopenia and central adiposity." .
+
+###############################################################################
+# AXIOMS — KEY MECHANISTIC RELATIONSHIPS (strong evidence only)
+###############################################################################
+
+# Visceral adiposity → low testosterone (obesity-related hypogonadism)
+crv-end:_axiom_visceralFat_to_lowT
+    a owl:Axiom ;
+    owl:annotatedSource crv-anth:VisceralFat ;
+    owl:annotatedProperty crv:downregulates ;
+    owl:annotatedTarget crv-end:Testosterone ;
+    crv:hasEvidence crv-end:Evidence_ObHypogonadism_2018 ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.85"^^xsd:decimal ;
+    rdfs:comment "Adipose aromatase converts T → E2; ↑E2 + central HPG suppression + ↓SHBG → low total and free testosterone. Reversible with weight loss." .
+
+# Weight loss → restored testosterone
+crv-end:_axiom_weightLoss_restoresT
+    a owl:Axiom ;
+    owl:annotatedSource crv-anth:Weight ;
+    owl:annotatedProperty crv:downregulates ;
+    owl:annotatedTarget crv-end:Testosterone ;
+    crv:hasEvidence crv-end:Evidence_ObHypogonadism_2018 ;
+    crv:hasEvidenceLevel "STRONG" ;
+    crv:hasPriorStrength "0.8"^^xsd:decimal ;
+    rdfs:comment "Inverse axis of the above: weight loss reverses obesity-related hypogonadism in many men. Effect proportional to fat loss." .
+
+# Vitamin D → testosterone (moderate, not asserted as STRONG)
+# (omitted — evidence is mixed; included only as reference range data)
+
+###############################################################################
+# EVIDENCE
+###############################################################################
+
+crv-end:Evidence_ObHypogonadism_2018
+    a crv:EvidenceItem ;
+    rdfs:label "Obesity-related hypogonadism — review (men)" ;
+    crv:hasPMID "30342593" ;
+    rdfs:comment "Calderón B et al. Mechanisms and management of obesity-related secondary hypogonadism in men. Demonstrates dose-response between adiposity reduction and testosterone restoration." .

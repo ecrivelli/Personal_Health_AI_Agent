@@ -1,0 +1,94 @@
+version: 2
+
+###############################################################################
+# Tier 2 — Metabolic Syndrome Score (NCEP ATP III)
+#
+# Counts the number of NCEP ATP III metabolic syndrome criteria currently met.
+# ≥3 = metabolic syndrome diagnosis.
+#
+# Original 5 criteria (men):
+#   1. Abdominal obesity: waist circumference > 102 cm
+#   2. Triglycerides ≥ 150 mg/dL
+#   3. HDL cholesterol < 40 mg/dL
+#   4. Blood pressure ≥ 130/85 mmHg
+#   5. Fasting glucose ≥ 100 mg/dL
+#
+# DATA AVAILABILITY:
+#   ✓ Triglycerides (lab_results)
+#   ✓ HDL (lab_results)
+#   ✓ Fasting glucose (lab_results)
+#   ✗ Waist circumference (NOT MEASURED) — substituted with visceral fat ≥10
+#     as proxy. This is a justified substitution but DEVIATES from the
+#     published criterion. Calling it ATP III-derived rather than ATP III.
+#   ✗ Blood pressure (NOT MEASURED) — flagged as missing. Score is
+#     incomplete; clinical interpretation should request a BP measurement.
+###############################################################################
+
+metrics:
+  - name: metabolic_syndrome_score
+    label: "Metabolic Syndrome Component Score (ATP III-derived, partial)"
+    description: |
+      Number of NCEP ATP III metabolic syndrome criteria currently met (0-5).
+      ≥3 = metabolic syndrome diagnosis. Score is partial because blood
+      pressure is not measured. Visceral fat ≥10 substitutes for waist
+      circumference (proxy substitution, not strict ATP III).
+    type: derived
+    type_params:
+      expr: |
+        (CASE WHEN avg_visceral_fat_30d >= 10 THEN 1 ELSE 0 END)
+        + (CASE WHEN latest_triglycerides >= 150 THEN 1 ELSE 0 END)
+        + (CASE WHEN latest_hdl < 40 THEN 1 ELSE 0 END)
+        + (CASE WHEN latest_glucose >= 100 THEN 1 ELSE 0 END)
+      metrics:
+        - avg_visceral_fat_30d
+        - latest_triglycerides
+        - latest_hdl
+        - latest_glucose
+    meta:
+      tier: 2
+      ontology_class: "crv-met:MetabolicSyndrome"
+      formula_citation:
+        pmid: "11368702"
+        title: "NCEP ATP III — Detection, Evaluation, and Treatment of High Blood Cholesterol in Adults"
+        ontology_evidence_iri: "crv-met:Evidence_NCEP_ATPIII"
+      missing_components: ["blood_pressure_systolic", "blood_pressure_diastolic", "waist_circumference"]
+      proxy_substitutions:
+        waist_circumference_above_102cm: "visceral_fat >= 10 (FitDays scale)"
+      thresholds:
+        normal: 0
+        elevated_risk: 1
+        prediabetic_pattern: 2
+        metabolic_syndrome: 3
+        severe: 4
+      max_possible_score_with_data: 4
+      interpretation: |
+        Without blood pressure data, the maximum achievable score is 4 (out of 5).
+        A score of 3 with this partial dataset already meets criteria for MetSyn.
+        Clinical follow-up should confirm with home BP monitoring.
+
+  - name: metabolic_syndrome_components_met_list
+    label: "Metabolic Syndrome — List of Components Met"
+    description: "Diagnostic detail showing which specific criteria are positive"
+    type: derived
+    type_params:
+      expr: |
+        TRIM(
+          (CASE WHEN avg_visceral_fat_30d >= 10 THEN 'central_adiposity, ' ELSE '' END)
+          || (CASE WHEN latest_triglycerides >= 150 THEN 'hypertriglyceridemia, ' ELSE '' END)
+          || (CASE WHEN latest_hdl < 40 THEN 'low_HDL, ' ELSE '' END)
+          || (CASE WHEN latest_glucose >= 100 THEN 'impaired_fasting_glucose, ' ELSE '' END),
+          ', '
+        )
+      metrics:
+        - avg_visceral_fat_30d
+        - latest_triglycerides
+        - latest_hdl
+        - latest_glucose
+    meta:
+      tier: 2
+      ontology_class: "crv-met:MetabolicSyndrome"
+      formula_citation:
+        pmid: "11368702"
+        title: "NCEP ATP III"
+        ontology_evidence_iri: "crv-met:Evidence_NCEP_ATPIII"
+      output_format: "comma-separated component names"

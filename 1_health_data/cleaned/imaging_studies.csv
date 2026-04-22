@@ -1,0 +1,26 @@
+date,study_type,study_name,ficha,key_finding,value,unit,reference,flag,notes
+2025-05-17,vascular,Doppler de Carótidas e Vertebrais,4602392652,IMT Direita,0.10,cm,>p90 for age/sex,normal,Sem placas. Fluxos normais.
+2025-05-17,vascular,Doppler de Carótidas e Vertebrais,4602392652,IMT Esquerda,0.10,cm,>p90 for age/sex,normal,Sem placas. Fluxos normais.
+2025-05-17,vascular,Doppler de Carótidas e Vertebrais,4602392652,VPS ACI Direita,63,cm/s,,normal,
+2025-05-17,vascular,Doppler de Carótidas e Vertebrais,4602392652,VPS ACI Esquerda,62,cm/s,,normal,
+2025-05-17,cardiac,Ecocardiograma,4602392652,Fração de Ejeção (Teichholz),69,%,>=55,normal,Peso 100kg. Altura 189cm. SC 2.27m².
+2025-05-17,cardiac,Ecocardiograma,4602392652,Índice de Massa VE,54,g/m²,<=115,normal,Câmaras normais. Sem valvopatia.
+2025-06-21,cardiac,Angiotomografia Coronariana,5004815625,Escore de Cálcio,0,,0,normal,Dominância direita. Todas as coronárias livres de placas ou estenoses.
+2025-06-21,cardiac,Angiotomografia Coronariana,5004815625,Estenose,0,%,0,normal,Variante anatômica: DA afilada não alcança ápice (D1 contorna o ápice).
+2025-07-23,orthopedic,TC Joelhos Bilateral,5004829654,TAGT Direito,12.2,mm,15±4,normal,Osteófitos femoropatelares. Alterações degenerativas leves.
+2025-07-23,orthopedic,TC Joelhos Bilateral,5004829654,TAGT Esquerdo,13.6,mm,15±4,normal,Pequeno derrame articular à esquerda.
+2025-07-23,orthopedic,TC Joelhos Bilateral,5004829654,Altura Patelar Direita,0.91,,,normal,
+2025-07-23,orthopedic,TC Joelhos Bilateral,5004829654,Altura Patelar Esquerda,1.21,,,normal,
+2025-07-23,orthopedic,Panorâmica MMII,5004829654,Eixo Mecânico Direito Varo,5.3,graus,1.2±2.2,high,Varo significativo à direita.
+2025-07-23,orthopedic,Panorâmica MMII,5004829654,Eixo Mecânico Esquerdo Varo,1.7,graus,1.2±2.2,normal,
+2025-07-23,orthopedic,Panorâmica MMII,5004829654,Comprimento Funcional Direito,100.6,cm,,normal,
+2025-07-23,orthopedic,Panorâmica MMII,5004829654,Comprimento Funcional Esquerdo,100.9,cm,,normal,
+2025-07-23,orthopedic,RM Joelhos Bilateral,5004829654,Condropatia Femoropatelar,,,,high,Edema subcondral. Melhora vs 21/08/2023.
+2025-07-23,orthopedic,RM Joelhos Bilateral,5004829654,Condropatia Côndilo Femoral Medial,,,,high,Condropatia tibial lateral.
+2025-07-23,orthopedic,RM Joelhos Bilateral,5004829654,Meniscos e Ligamentos,,,,normal,Íntegros bilateralmente.
+2025-08-10,cardiac,ECG de Repouso,4602413362,Frequência Cardíaca,57,bpm,,normal,Ritmo sinusal. Repolarização precoce. Avaliação pré-operatória.
+2025-08-10,pulmonary,Radiografia de Tórax,4602413362,Resultado,,,,normal,Sem alterações vs 09/06/2024.
+2025-01-08,pulmonary,Prova de Função Pulmonar,4602361937,CVF,5.34,L,>=80% predito,normal,Sem distúrbios ventilatórios. Sem resposta significativa ao broncodilatador.
+2025-01-08,pulmonary,Prova de Função Pulmonar,4602361937,VEF1,4.27,L,>=80% predito,normal,
+2025-01-08,pulmonary,Prova de Função Pulmonar,4602361937,VEF1/CVF,80,%,>=70,normal,
+2025-01-08,pulmonary,Prova de Função Pulmonar,4602361937,DLCO,32.6,mL/min/mmHg,>=80% predito,normal,Difusão normal.

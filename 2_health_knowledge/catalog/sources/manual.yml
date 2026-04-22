@@ -1,0 +1,52 @@
+version: 2
+
+sources:
+  - name: manual
+    description: |
+      Human-curated data with no external system of record. Currently:
+      supplementation regimen and surgical history. These are maintained
+      directly by the user as small CSV files in 1_health_data/raw/.
+    loader: "Manual edit (Eduardo)"
+    meta:
+      origin_path: "1_health_data/raw/supplementation/, 1_health_data/raw/surgeries/"
+      ontology_domain: "intervention (supplements, surgeries)"
+      owner: "Eduardo Crivelli"
+    tables:
+      - name: current_supplements
+        description: "Active supplement regimen with brand, dose, and start dates"
+        meta:
+          row_count_estimate: 2
+          downstream: ["clinical_observations"]
+          location: "1_health_data/raw/supplementation/current_supplements.csv"
+        columns:
+          - name: supplement
+            description: "Generic name of the supplement"
+          - name: brand
+            description: "Manufacturer brand"
+          - name: product_name
+            description: "Specific product name (e.g., 'Isopro Definition')"
+          - name: daily_dose
+            description: "Daily intake amount"
+          - name: unit
+            description: "Unit of measurement (e.g., 'g', 'mg', 'IU')"
+          - name: active
+            description: "Whether currently being taken (1) or discontinued (0)"
+
+      - name: surgical_history
+        description: "Past and scheduled surgical procedures"
+        meta:
+          row_count_estimate: 2
+          downstream: ["clinical_observations"]
+          location: "1_health_data/raw/surgeries/surgical_history.csv"
+        columns:
+          - name: date
+            description: "Date of procedure"
+            tests: [not_null]
+          - name: procedure
+            description: "Common name of the procedure"
+          - name: laterality
+            description: "Side affected: right, left, bilateral, NA"
+          - name: indication
+            description: "Clinical reason for the procedure"
+          - name: pre_op_ficha
+            description: "Fleury order number for the pre-operative evaluation labs (links to lab_results)"

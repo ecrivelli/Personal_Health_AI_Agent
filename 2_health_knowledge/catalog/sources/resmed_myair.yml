@@ -1,0 +1,71 @@
+version: 2
+
+sources:
+  - name: resmed_myair
+    description: |
+      ResMed myAir cloud account exports — DynamoDB stream dump containing
+      patient profile, device registry, mask info, and (most importantly)
+      nightly CPAP therapy sessions. Most files are app telemetry; the
+      clinically relevant ones are SLEEP_RECORD, FLOWGEN, and MASK.
+    loader: "User-initiated 'Download My Data' from ResMed myAir → email link → ZIP"
+    meta:
+      origin_path: "1_health_data/raw/cpap/"
+      ontology_domain: "sleep"
+      owner: "Eduardo Crivelli"
+      device_model: "ResMed AirSense (PAP, serial 22251830640)"
+      mask_model: "ResMed Mirage FX"
+      therapy_started: "2026-04-01 (resumed)"
+    freshness:
+      warn_after: { count: 7, period: day }
+      error_after: { count: 14, period: day }
+    loaded_at_field: "session_date"
+    tables:
+      - name: SLEEP_RECORD
+        description: |
+          Nightly CPAP therapy session data. The clinically central file —
+          one row per night with usage hours, residual AHI, mask leak
+          percentiles, and myAir composite sleep score.
+        meta:
+          row_count_estimate: 13
+          downstream: ["cpap_sessions"]
+          first_record: "2026-03-31"
+        columns:
+          - name: SESSION_DATE
+            tests: [not_null, unique]
+          - name: USAGE_HOURS
+            description: "Total CPAP use that night (hours)"
+            tests: [not_null]
+          - name: AHI
+            description: "Residual Apnea-Hypopnea Index on therapy (events/hour)"
+
+      - name: FLOWGEN
+        description: "CPAP device registry (flow generator hardware)"
+        meta:
+          downstream: ["cpap_devices"]
+          row_count_estimate: 1
+
+      - name: MASK
+        description: "CPAP mask registry (mask hardware)"
+        meta:
+          downstream: ["cpap_devices"]
+          row_count_estimate: 1
+
+      - name: PATIENT
+        description: "Patient profile from myAir account (demographics, height, USER_ENTERED_AHI from diagnosis)"
+        meta:
+          row_count_estimate: 1
+          downstream: []
+          notes: "Not currently loaded — could feed patient_profile if needed"
+
+      - name: ACHIEVEMENT
+        description: "myAir gamification milestones — compliance day badges"
+        meta:
+          row_count_estimate: 6
+          downstream: []
+          notes: "Telemetry only, not loaded into DB"
+
+      - name: HEALTH_METRICS
+        description: "Aggregated daily health metrics from connected wearables (Garmin in this case)"
+        meta:
+          row_count_estimate: 0
+          notes: "Telemetry — duplicates Garmin export; not loaded"

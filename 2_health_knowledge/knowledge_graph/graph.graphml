@@ -1,0 +1,1226 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d9" for="edge" attr.name="computed_correlation" attr.type="double"/>
+<key id="d8" for="edge" attr.name="mechanism" attr.type="string"/>
+<key id="d7" for="edge" attr.name="evidence_level" attr.type="string"/>
+<key id="d6" for="edge" attr.name="prior_strength" attr.type="double"/>
+<key id="d5" for="edge" attr.name="direction_of_effect" attr.type="string"/>
+<key id="d4" for="edge" attr.name="relationship" attr.type="string"/>
+<key id="d3" for="node" attr.name="description" attr.type="string"/>
+<key id="d2" for="node" attr.name="unit" attr.type="string"/>
+<key id="d1" for="node" attr.name="type" attr.type="string"/>
+<key id="d0" for="node" attr.name="category" attr.type="string"/>
+<graph edgedefault="directed"><node id="weight">
+  <data key="d0">body_composition</data>
+  <data key="d1">metric</data>
+  <data key="d2">kg</data>
+  <data key="d3">Total body weight</data>
+</node>
+<node id="body_fat_pct">
+  <data key="d0">body_composition</data>
+  <data key="d1">metric</data>
+  <data key="d2">%</data>
+  <data key="d3">Body fat percentage</data>
+</node>
+<node id="visceral_fat">
+  <data key="d0">body_composition</data>
+  <data key="d1">metric</data>
+  <data key="d2">level</data>
+  <data key="d3">Visceral fat level</data>
+</node>
+<node id="muscle_mass">
+  <data key="d0">body_composition</data>
+  <data key="d1">metric</data>
+  <data key="d2">kg</data>
+  <data key="d3">Total muscle mass</data>
+</node>
+<node id="skeletal_muscle_pct">
+  <data key="d0">body_composition</data>
+  <data key="d1">metric</data>
+  <data key="d2">%</data>
+  <data key="d3">Skeletal muscle percentage</data>
+</node>
+<node id="bmr">
+  <data key="d0">body_composition</data>
+  <data key="d1">metric</data>
+  <data key="d2">kcal</data>
+  <data key="d3">Basal metabolic rate</data>
+</node>
+<node id="body_water_pct">
+  <data key="d0">body_composition</data>
+  <data key="d1">metric</data>
+  <data key="d2">%</data>
+  <data key="d3">Body water percentage</data>
+</node>
+<node id="bmi">
+  <data key="d0">body_composition</data>
+  <data key="d1">metric</data>
+  <data key="d2">kg/m2</data>
+  <data key="d3">Body Mass Index</data>
+</node>
+<node id="subcutaneous_fat">
+  <data key="d0">body_composition</data>
+  <data key="d1">metric</data>
+  <data key="d2">%</data>
+  <data key="d3">Subcutaneous fat percentage</data>
+</node>
+<node id="bone_mass">
+  <data key="d0">body_composition</data>
+  <data key="d1">metric</data>
+  <data key="d2">kg</data>
+  <data key="d3">Bone mass</data>
+</node>
+<node id="weekly_steps">
+  <data key="d0">activity</data>
+  <data key="d1">metric</data>
+  <data key="d2">steps</data>
+  <data key="d3">Weekly total steps</data>
+</node>
+<node id="cardio_exercise">
+  <data key="d0">activity</data>
+  <data key="d1">activity</data>
+  <data key="d2">sessions</data>
+  <data key="d3">Cardio exercise (running, cycling, swimming)</data>
+</node>
+<node id="resistance_training">
+  <data key="d0">activity</data>
+  <data key="d1">activity</data>
+  <data key="d2">sessions</data>
+  <data key="d3">Gym/resistance training</data>
+</node>
+<node id="pilates">
+  <data key="d0">activity</data>
+  <data key="d1">activity</data>
+  <data key="d2">sessions</data>
+  <data key="d3">Pilates sessions</data>
+</node>
+<node id="floors_climbed">
+  <data key="d0">activity</data>
+  <data key="d1">metric</data>
+  <data key="d2">floors</data>
+  <data key="d3">Weekly floors climbed</data>
+</node>
+<node id="sleep_quality">
+  <data key="d0">lifestyle</data>
+  <data key="d1">metric</data>
+  <data key="d2">score</data>
+  <data key="d3">Average sleep quality score</data>
+</node>
+<node id="sleep_duration">
+  <data key="d0">lifestyle</data>
+  <data key="d1">metric</data>
+  <data key="d2">minutes</data>
+  <data key="d3">Average sleep duration</data>
+</node>
+<node id="stress_level">
+  <data key="d0">lifestyle</data>
+  <data key="d1">metric</data>
+  <data key="d2">score</data>
+  <data key="d3">Average stress score</data>
+</node>
+<node id="glucose">
+  <data key="d0">metabolic</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mg/dL</data>
+  <data key="d3">Fasting blood glucose</data>
+</node>
+<node id="insulin">
+  <data key="d0">metabolic</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mU/L</data>
+  <data key="d3">Fasting insulin</data>
+</node>
+<node id="homa_ir">
+  <data key="d0">metabolic</data>
+  <data key="d1">biomarker</data>
+  <data key="d2"></data>
+  <data key="d3">Insulin resistance index</data>
+</node>
+<node id="hba1c">
+  <data key="d0">metabolic</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">%</data>
+  <data key="d3">Hemoglobin A1c (3-month glucose average)</data>
+</node>
+<node id="uric_acid">
+  <data key="d0">metabolic</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mg/dL</data>
+  <data key="d3">Uric acid</data>
+</node>
+<node id="total_cholesterol">
+  <data key="d0">lipids</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mg/dL</data>
+  <data key="d3">Total cholesterol</data>
+</node>
+<node id="ldl">
+  <data key="d0">lipids</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mg/dL</data>
+  <data key="d3">LDL cholesterol</data>
+</node>
+<node id="hdl">
+  <data key="d0">lipids</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mg/dL</data>
+  <data key="d3">HDL cholesterol</data>
+</node>
+<node id="triglycerides">
+  <data key="d0">lipids</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mg/dL</data>
+  <data key="d3">Triglycerides</data>
+</node>
+<node id="vldl">
+  <data key="d0">lipids</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mg/dL</data>
+  <data key="d3">VLDL cholesterol</data>
+</node>
+<node id="testosterone">
+  <data key="d0">hormones</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">ng/dL</data>
+  <data key="d3">Total testosterone</data>
+</node>
+<node id="free_testosterone">
+  <data key="d0">hormones</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">pmol/L</data>
+  <data key="d3">Free testosterone</data>
+</node>
+<node id="shbg">
+  <data key="d0">hormones</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">nmol/L</data>
+  <data key="d3">Sex hormone binding globulin</data>
+</node>
+<node id="estradiol">
+  <data key="d0">hormones</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">ng/dL</data>
+  <data key="d3">Estradiol</data>
+</node>
+<node id="cortisol">
+  <data key="d0">hormones</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mcg/dL</data>
+  <data key="d3">Morning cortisol</data>
+</node>
+<node id="igf1">
+  <data key="d0">hormones</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">ng/mL</data>
+  <data key="d3">Insulin-like Growth Factor 1</data>
+</node>
+<node id="dhea">
+  <data key="d0">hormones</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">ng/dL</data>
+  <data key="d3">DHEA</data>
+</node>
+<node id="tsh">
+  <data key="d0">thyroid</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mUI/L</data>
+  <data key="d3">Thyroid stimulating hormone</data>
+</node>
+<node id="t4_livre">
+  <data key="d0">thyroid</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">ng/dL</data>
+  <data key="d3">Free T4</data>
+</node>
+<node id="lh">
+  <data key="d0">hormones</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">UI/L</data>
+  <data key="d3">Luteinizing hormone</data>
+</node>
+<node id="fsh">
+  <data key="d0">hormones</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">UI/L</data>
+  <data key="d3">Follicle-stimulating hormone</data>
+</node>
+<node id="prolactin">
+  <data key="d0">hormones</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mcg/L</data>
+  <data key="d3">Prolactin</data>
+</node>
+<node id="ast">
+  <data key="d0">liver</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">U/L</data>
+  <data key="d3">AST (TGO)</data>
+</node>
+<node id="alt">
+  <data key="d0">liver</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">U/L</data>
+  <data key="d3">ALT (TGP)</data>
+</node>
+<node id="ggt">
+  <data key="d0">liver</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">U/L</data>
+  <data key="d3">Gamma-GT</data>
+</node>
+<node id="creatinine">
+  <data key="d0">kidney</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mg/dL</data>
+  <data key="d3">Serum creatinine</data>
+</node>
+<node id="gfr">
+  <data key="d0">kidney</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mL/min</data>
+  <data key="d3">Glomerular filtration rate</data>
+</node>
+<node id="urea">
+  <data key="d0">kidney</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mg/dL</data>
+  <data key="d3">Blood urea</data>
+</node>
+<node id="crp">
+  <data key="d0">inflammation</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mg/dL</data>
+  <data key="d3">C-reactive protein (ultrasensitive)</data>
+</node>
+<node id="vitamin_d">
+  <data key="d0">vitamins</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">ng/mL</data>
+  <data key="d3">25-OH Vitamin D</data>
+</node>
+<node id="vitamin_b12">
+  <data key="d0">vitamins</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">ng/L</data>
+  <data key="d3">Vitamin B-12</data>
+</node>
+<node id="ferritin">
+  <data key="d0">iron</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mcg/L</data>
+  <data key="d3">Ferritin (iron stores)</data>
+</node>
+<node id="iron">
+  <data key="d0">iron</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mcg/dL</data>
+  <data key="d3">Serum iron</data>
+</node>
+<node id="magnesium">
+  <data key="d0">vitamins</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mg/dL</data>
+  <data key="d3">Serum magnesium</data>
+</node>
+<node id="zinc">
+  <data key="d0">vitamins</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">mcg/mL</data>
+  <data key="d3">Plasma zinc</data>
+</node>
+<node id="ck">
+  <data key="d0">muscle</data>
+  <data key="d1">biomarker</data>
+  <data key="d2">U/L</data>
+  <data key="d3">Creatine kinase (muscle damage)</data>
+</node>
+<node id="insulin_resistance">
+  <data key="d0">condition</data>
+  <data key="d1">condition</data>
+  <data key="d2"></data>
+  <data key="d3">Insulin resistance syndrome</data>
+</node>
+<node id="metabolic_syndrome">
+  <data key="d0">condition</data>
+  <data key="d1">condition</data>
+  <data key="d2"></data>
+  <data key="d3">Metabolic syndrome risk</data>
+</node>
+<node id="cardiovascular_risk">
+  <data key="d0">condition</data>
+  <data key="d1">condition</data>
+  <data key="d2"></data>
+  <data key="d3">Cardiovascular risk profile</data>
+</node>
+<node id="sarcopenia_risk">
+  <data key="d0">condition</data>
+  <data key="d1">condition</data>
+  <data key="d2"></data>
+  <data key="d3">Sarcopenia/muscle loss risk</data>
+</node>
+<node id="hepatic_steatosis">
+  <data key="d0">condition</data>
+  <data key="d1">condition</data>
+  <data key="d2"></data>
+  <data key="d3">Fatty liver disease risk</data>
+</node>
+<node id="overtraining">
+  <data key="d0">condition</data>
+  <data key="d1">condition</data>
+  <data key="d2"></data>
+  <data key="d3">Overtraining syndrome</data>
+</node>
+<node id="recovery_status">
+  <data key="d0">condition</data>
+  <data key="d1">condition</data>
+  <data key="d2"></data>
+  <data key="d3">Physical recovery status</data>
+</node>
+<edge source="weight" target="metabolic_syndrome">
+  <data key="d4">risk_factor</data>
+  <data key="d5">+</data>
+  <data key="d6">0.5</data>
+  <data key="d7">strong</data>
+  <data key="d8">Obesity is core component</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="weight" target="bmi">
+  <data key="d4">determines</data>
+  <data key="d5">+</data>
+  <data key="d6">0.95</data>
+  <data key="d7">strong</data>
+  <data key="d8">BMI = weight / height²</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="body_fat_pct" target="shbg">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.5</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Adiposity reduces SHBG production</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="body_fat_pct" target="estradiol">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Adipose aromatase converts T to E2</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="body_fat_pct" target="crp">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.5</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Adiposity promotes inflammation</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="body_fat_pct" target="weight">
+  <data key="d4">contributes</data>
+  <data key="d5">+</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Fat mass is a component of total weight</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="body_fat_pct" target="subcutaneous_fat">
+  <data key="d4">contains</data>
+  <data key="d5">+</data>
+  <data key="d6">0.8</data>
+  <data key="d7">strong</data>
+  <data key="d8">Subcutaneous fat is largest fat depot</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="visceral_fat" target="insulin_resistance">
+  <data key="d4">promotes</data>
+  <data key="d5">+</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">Visceral fat secretes inflammatory cytokines</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="visceral_fat" target="crp">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.5</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Visceral adipose is inflammatory</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="visceral_fat" target="cardiovascular_risk">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">Independent CVD risk factor</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="visceral_fat" target="hepatic_steatosis">
+  <data key="d4">promotes</data>
+  <data key="d5">+</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">Visceral fat drives hepatic fat deposition</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="visceral_fat" target="metabolic_syndrome">
+  <data key="d4">risk_factor</data>
+  <data key="d5">+</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">Central adiposity is key criterion</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="muscle_mass" target="creatinine">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.4</data>
+  <data key="d7">moderate</data>
+  <data key="d8">More muscle produces more creatinine</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="muscle_mass" target="bmr">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">Muscle is metabolically active tissue</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="muscle_mass" target="weight">
+  <data key="d4">contributes</data>
+  <data key="d5">+</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Lean mass is a component of total weight</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="body_water_pct" target="muscle_mass">
+  <data key="d4">correlates</data>
+  <data key="d5">+</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Muscle tissue is ~75% water</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="weekly_steps" target="weight">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.4</data>
+  <data key="d7">moderate</data>
+  <data key="d8">NEAT contributes to daily energy expenditure</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="weekly_steps" target="visceral_fat">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.5</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Habitual walking reduces visceral fat</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="weekly_steps" target="homa_ir">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.4</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Regular movement improves insulin sensitivity</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="cardio_exercise" target="body_fat_pct">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">Aerobic exercise increases fat oxidation and energy expenditure</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="cardio_exercise" target="visceral_fat">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.8</data>
+  <data key="d7">strong</data>
+  <data key="d8">Cardio preferentially reduces visceral adipose tissue</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="cardio_exercise" target="weight">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.5</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Energy expenditure contributes to caloric deficit</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="cardio_exercise" target="hdl">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Regular aerobic exercise raises HDL cholesterol</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="cardio_exercise" target="triglycerides">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Exercise improves triglyceride clearance</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="cardio_exercise" target="cardiovascular_risk">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.8</data>
+  <data key="d7">strong</data>
+  <data key="d8">Cardioprotective effects well established</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="cardio_exercise" target="crp">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.4</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Regular exercise reduces systemic inflammation</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="resistance_training" target="muscle_mass">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.8</data>
+  <data key="d7">strong</data>
+  <data key="d8">Mechanical tension drives muscle protein synthesis</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="resistance_training" target="skeletal_muscle_pct">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">Progressive overload increases lean mass</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="resistance_training" target="bmr">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.6</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Increased muscle mass raises resting metabolic rate</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="resistance_training" target="bone_mass">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.5</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Weight-bearing exercise promotes bone density</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="resistance_training" target="testosterone">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.4</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Acute testosterone response to resistance exercise</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="resistance_training" target="igf1">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.5</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Resistance training stimulates IGF-1 signaling</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="resistance_training" target="ck">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.8</data>
+  <data key="d7">strong</data>
+  <data key="d8">Training-induced muscle damage</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="resistance_training" target="insulin">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.5</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Improved insulin sensitivity from muscle glucose uptake</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="resistance_training" target="sarcopenia_risk">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.9</data>
+  <data key="d7">strong</data>
+  <data key="d8">Primary intervention against age-related muscle loss</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="resistance_training" target="creatinine">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.3</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Acute exercise elevates creatinine</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="pilates" target="muscle_mass">
+  <data key="d4">maintains</data>
+  <data key="d5">+</data>
+  <data key="d6">0.3</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Core strengthening with modest hypertrophy stimulus</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="pilates" target="stress_level">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.4</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Mind-body exercise reduces perceived stress</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="floors_climbed" target="cardio_exercise">
+  <data key="d4">supplements</data>
+  <data key="d5">+</data>
+  <data key="d6">0.3</data>
+  <data key="d7">weak</data>
+  <data key="d8">Additional cardiovascular stimulus</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="sleep_quality" target="cortisol">
+  <data key="d4">modulates</data>
+  <data key="d5">-</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">Poor sleep elevates morning cortisol</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="sleep_quality" target="testosterone">
+  <data key="d4">supports</data>
+  <data key="d5">+</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Testosterone primarily produced during deep sleep</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="sleep_quality" target="homa_ir">
+  <data key="d4">modulates</data>
+  <data key="d5">-</data>
+  <data key="d6">0.5</data>
+  <data key="d7">strong</data>
+  <data key="d8">Sleep deprivation impairs insulin sensitivity</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="sleep_quality" target="weight">
+  <data key="d4">modulates</data>
+  <data key="d5">-</data>
+  <data key="d6">0.4</data>
+  <data key="d7">strong</data>
+  <data key="d8">Poor sleep increases appetite hormones and weight gain</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="sleep_quality" target="recovery_status">
+  <data key="d4">supports</data>
+  <data key="d5">+</data>
+  <data key="d6">0.8</data>
+  <data key="d7">strong</data>
+  <data key="d8">Sleep is primary recovery mechanism</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="sleep_quality" target="crp">
+  <data key="d4">modulates</data>
+  <data key="d5">-</data>
+  <data key="d6">0.4</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Sleep deprivation increases systemic inflammation</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="sleep_quality" target="ck">
+  <data key="d4">modulates</data>
+  <data key="d5">-</data>
+  <data key="d6">0.3</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Good sleep accelerates CK clearance</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="sleep_duration" target="sleep_quality">
+  <data key="d4">contributes</data>
+  <data key="d5">+</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Adequate duration necessary for quality sleep</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="sleep_duration" target="cortisol">
+  <data key="d4">modulates</data>
+  <data key="d5">-</data>
+  <data key="d6">0.5</data>
+  <data key="d7">strong</data>
+  <data key="d8">Short sleep elevates cortisol</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="stress_level" target="cortisol">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.8</data>
+  <data key="d7">strong</data>
+  <data key="d8">Psychological stress activates HPA axis</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="stress_level" target="sleep_quality">
+  <data key="d4">impairs</data>
+  <data key="d5">-</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Stress disrupts sleep architecture</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="stress_level" target="visceral_fat">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.5</data>
+  <data key="d7">strong</data>
+  <data key="d8">Cortisol promotes visceral fat deposition</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="stress_level" target="homa_ir">
+  <data key="d4">worsens</data>
+  <data key="d5">+</data>
+  <data key="d6">0.4</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Chronic stress impairs glucose metabolism</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="glucose" target="homa_ir">
+  <data key="d4">defines</data>
+  <data key="d5">+</data>
+  <data key="d6">0.95</data>
+  <data key="d7">strong</data>
+  <data key="d8">HOMA-IR = (glucose × insulin) / 405</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="glucose" target="metabolic_syndrome">
+  <data key="d4">risk_factor</data>
+  <data key="d5">+</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Hyperglycemia is a criterion</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="insulin" target="homa_ir">
+  <data key="d4">defines</data>
+  <data key="d5">+</data>
+  <data key="d6">0.95</data>
+  <data key="d7">strong</data>
+  <data key="d8">HOMA-IR = (glucose × insulin) / 405</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="homa_ir" target="insulin_resistance">
+  <data key="d4">indicates</data>
+  <data key="d5">+</data>
+  <data key="d6">0.9</data>
+  <data key="d7">strong</data>
+  <data key="d8">Direct measure of insulin resistance</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="hba1c" target="glucose">
+  <data key="d4">reflects</data>
+  <data key="d5">+</data>
+  <data key="d6">0.9</data>
+  <data key="d7">strong</data>
+  <data key="d8">HbA1c reflects 3-month average glucose</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="total_cholesterol" target="ldl">
+  <data key="d4">contains</data>
+  <data key="d5">+</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">Total = LDL + HDL + VLDL</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="ldl" target="cardiovascular_risk">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.8</data>
+  <data key="d7">strong</data>
+  <data key="d8">Primary atherogenic lipoprotein</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="hdl" target="cardiovascular_risk">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Reverse cholesterol transport</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="hdl" target="metabolic_syndrome">
+  <data key="d4">protective</data>
+  <data key="d5">-</data>
+  <data key="d6">0.5</data>
+  <data key="d7">strong</data>
+  <data key="d8">Low HDL is a criterion</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="triglycerides" target="vldl">
+  <data key="d4">determines</data>
+  <data key="d5">+</data>
+  <data key="d6">0.9</data>
+  <data key="d7">strong</data>
+  <data key="d8">VLDL carries triglycerides</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="triglycerides" target="cardiovascular_risk">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.5</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Independent risk factor</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="triglycerides" target="metabolic_syndrome">
+  <data key="d4">risk_factor</data>
+  <data key="d5">+</data>
+  <data key="d6">0.5</data>
+  <data key="d7">strong</data>
+  <data key="d8">Hypertriglyceridemia is a criterion</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="testosterone" target="muscle_mass">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">Anabolic hormone drives protein synthesis</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="testosterone" target="body_fat_pct">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Testosterone promotes lipolysis</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="testosterone" target="visceral_fat">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">Testosterone particularly reduces visceral adiposity</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="testosterone" target="bmr">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.4</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Testosterone increases metabolic rate</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="testosterone" target="hdl">
+  <data key="d4">modulates</data>
+  <data key="d5">-</data>
+  <data key="d6">0.3</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Exogenous testosterone can lower HDL</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="testosterone" target="estradiol">
+  <data key="d4">converts</data>
+  <data key="d5">+</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Aromatase converts testosterone to estradiol</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="testosterone" target="lh">
+  <data key="d4">suppresses</data>
+  <data key="d5">-</data>
+  <data key="d6">0.9</data>
+  <data key="d7">strong</data>
+  <data key="d8">Exogenous T suppresses LH via negative feedback</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="testosterone" target="fsh">
+  <data key="d4">suppresses</data>
+  <data key="d5">-</data>
+  <data key="d6">0.9</data>
+  <data key="d7">strong</data>
+  <data key="d8">Exogenous T suppresses FSH via negative feedback</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="shbg" target="free_testosterone">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.8</data>
+  <data key="d7">strong</data>
+  <data key="d8">SHBG binds testosterone reducing free fraction</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="cortisol" target="visceral_fat">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">Cortisol promotes visceral fat storage</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="cortisol" target="muscle_mass">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.5</data>
+  <data key="d7">strong</data>
+  <data key="d8">Cortisol is catabolic to muscle tissue</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="cortisol" target="testosterone">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.4</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Chronic cortisol suppresses testosterone production</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="cortisol" target="homa_ir">
+  <data key="d4">worsens</data>
+  <data key="d5">+</data>
+  <data key="d6">0.5</data>
+  <data key="d7">strong</data>
+  <data key="d8">Cortisol impairs insulin signaling</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="cortisol" target="glucose">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.5</data>
+  <data key="d7">strong</data>
+  <data key="d8">Cortisol promotes gluconeogenesis</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="igf1" target="muscle_mass">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.5</data>
+  <data key="d7">strong</data>
+  <data key="d8">IGF-1 promotes muscle anabolism</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="igf1" target="bone_mass">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.4</data>
+  <data key="d7">moderate</data>
+  <data key="d8">IGF-1 supports bone formation</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="dhea" target="testosterone">
+  <data key="d4">precursor</data>
+  <data key="d5">+</data>
+  <data key="d6">0.3</data>
+  <data key="d7">moderate</data>
+  <data key="d8">DHEA is upstream precursor to testosterone</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="dhea" target="cortisol">
+  <data key="d4">antagonizes</data>
+  <data key="d5">-</data>
+  <data key="d6">0.3</data>
+  <data key="d7">moderate</data>
+  <data key="d8">DHEA/cortisol ratio reflects adrenal balance</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="tsh" target="bmr">
+  <data key="d4">modulates</data>
+  <data key="d5">+</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Thyroid hormones regulate metabolic rate</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="t4_livre" target="bmr">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">Free T4 directly drives metabolic rate</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="t4_livre" target="weight">
+  <data key="d4">modulates</data>
+  <data key="d5">-</data>
+  <data key="d6">0.4</data>
+  <data key="d7">strong</data>
+  <data key="d8">Higher T4 increases energy expenditure</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="ast" target="hepatic_steatosis">
+  <data key="d4">indicates</data>
+  <data key="d5">+</data>
+  <data key="d6">0.4</data>
+  <data key="d7">moderate</data>
+  <data key="d8">AST less specific than ALT for liver</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="ast" target="overtraining">
+  <data key="d4">indicates</data>
+  <data key="d5">+</data>
+  <data key="d6">0.3</data>
+  <data key="d7">weak</data>
+  <data key="d8">Exercise can elevate AST</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="alt" target="hepatic_steatosis">
+  <data key="d4">indicates</data>
+  <data key="d5">+</data>
+  <data key="d6">0.6</data>
+  <data key="d7">moderate</data>
+  <data key="d8">ALT elevation suggests hepatocyte damage</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="ggt" target="hepatic_steatosis">
+  <data key="d4">indicates</data>
+  <data key="d5">+</data>
+  <data key="d6">0.5</data>
+  <data key="d7">moderate</data>
+  <data key="d8">GGT reflects hepatobiliary function</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="creatinine" target="gfr">
+  <data key="d4">inversely_related</data>
+  <data key="d5">-</data>
+  <data key="d6">0.9</data>
+  <data key="d7">strong</data>
+  <data key="d8">Higher creatinine = lower GFR</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="crp" target="cardiovascular_risk">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.5</data>
+  <data key="d7">strong</data>
+  <data key="d8">Inflammatory marker for CVD risk</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="vitamin_d" target="testosterone">
+  <data key="d4">supports</data>
+  <data key="d5">+</data>
+  <data key="d6">0.3</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Vitamin D supports testosterone production</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="vitamin_d" target="bone_mass">
+  <data key="d4">supports</data>
+  <data key="d5">+</data>
+  <data key="d6">0.5</data>
+  <data key="d7">strong</data>
+  <data key="d8">Essential for calcium absorption and bone health</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="vitamin_d" target="insulin_resistance">
+  <data key="d4">modulates</data>
+  <data key="d5">-</data>
+  <data key="d6">0.3</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Vitamin D deficiency associated with IR</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="iron" target="ferritin">
+  <data key="d4">stored_as</data>
+  <data key="d5">+</data>
+  <data key="d6">0.8</data>
+  <data key="d7">strong</data>
+  <data key="d8">Ferritin reflects iron stores</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="magnesium" target="sleep_quality">
+  <data key="d4">supports</data>
+  <data key="d5">+</data>
+  <data key="d6">0.4</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Magnesium supports GABA-mediated sleep</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="magnesium" target="insulin">
+  <data key="d4">modulates</data>
+  <data key="d5">-</data>
+  <data key="d6">0.3</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Magnesium cofactor in insulin signaling</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="magnesium" target="testosterone">
+  <data key="d4">supports</data>
+  <data key="d5">+</data>
+  <data key="d6">0.3</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Magnesium supports testosterone production</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="zinc" target="testosterone">
+  <data key="d4">supports</data>
+  <data key="d5">+</data>
+  <data key="d6">0.4</data>
+  <data key="d7">moderate</data>
+  <data key="d8">Zinc essential for testosterone synthesis</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="ck" target="overtraining">
+  <data key="d4">indicates</data>
+  <data key="d5">+</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Very high CK suggests excessive muscle damage</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="ck" target="recovery_status">
+  <data key="d4">inversely_related</data>
+  <data key="d5">-</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">Elevated CK means incomplete recovery</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="insulin_resistance" target="visceral_fat">
+  <data key="d4">promotes</data>
+  <data key="d5">+</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">IR promotes fat storage</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="insulin_resistance" target="triglycerides">
+  <data key="d4">increases</data>
+  <data key="d5">+</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">IR increases hepatic VLDL production</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="insulin_resistance" target="hdl">
+  <data key="d4">reduces</data>
+  <data key="d5">-</data>
+  <data key="d6">0.6</data>
+  <data key="d7">strong</data>
+  <data key="d8">IR pattern: high TG, low HDL</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="insulin_resistance" target="hepatic_steatosis">
+  <data key="d4">promotes</data>
+  <data key="d5">+</data>
+  <data key="d6">0.7</data>
+  <data key="d7">strong</data>
+  <data key="d8">IR drives hepatic fat accumulation</data>
+  <data key="d9">0.0</data>
+</edge>
+<edge source="insulin_resistance" target="metabolic_syndrome">
+  <data key="d4">component</data>
+  <data key="d5">+</data>
+  <data key="d6">0.8</data>
+  <data key="d7">strong</data>
+  <data key="d8">Core component of metabolic syndrome</data>
+  <data key="d9">0.0</data>
+</edge>
+</graph></graphml>
